@@ -1,5 +1,26 @@
 [
   {
+    "league": "Jupiler Pro League",
+    "homeTeam": "Cercle Brugge",
+    "awayTeam": "KV Mechelen",
+    "tip": "Over 3.5",
+    "odds": "",
+    "halftimeScore": "2:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-11-28T17:15:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:1 | xG: 1.78 | Shots: 12/4 | winXG: 1.44 | losingXG: 0.34 losingSOT: 1 | @HT | Pre O2.5: 1.79",
+    "apiFixtureId": 1558690,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "Serie A",
     "homeTeam": "Torino",
     "awayTeam": "Lazio",
