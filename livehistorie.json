@@ -1,5 +1,26 @@
 [
   {
+    "league": "Segunda División",
+    "homeTeam": "Eibar",
+    "awayTeam": "Burgos",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-11-28T17:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.58 | Shots: 11/5 | winXG: 1.32 | losingXG: 0.26 losingSOT: 2 | @HT | Pre O2.5: 2.06",
+    "apiFixtureId": 1570039,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Jupiler Pro League",
     "homeTeam": "Cercle Brugge",
     "awayTeam": "KV Mechelen",
