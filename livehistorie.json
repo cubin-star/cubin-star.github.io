@@ -1,5 +1,26 @@
 [
   {
+    "league": "Thai League 1",
+    "homeTeam": "Port FC",
+    "awayTeam": "Prachuap",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-11-29T12:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 1.03 | Shots: 10/4 | winXG: 0.70 | losingXG: 0.33 losingSOT: 2 | @HT | Pre O2.5: 1.67",
+    "apiFixtureId": 1598088,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "J1 League",
     "homeTeam": "Machida Zelvia",
     "awayTeam": "Tokyo Verdy",
