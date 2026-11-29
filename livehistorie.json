@@ -1,5 +1,26 @@
 [
   {
+    "league": "Division Profesional - Clausura",
+    "homeTeam": "Club Sp. San Lorenzo",
+    "awayTeam": "Sportivo Ameliano",
+    "tip": "Over 3.5",
+    "odds": "",
+    "halftimeScore": "2:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-11-29T23:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:1 | xG: 2.80 | Shots: 15/5 | winXG: 1.47 | losingXG: 1.33 losingSOT: 2 | @HT | Pre O2.5: 1.775",
+    "apiFixtureId": 1632071,
+    "tipSource": "C",
+    "tipEvalA": false,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "Serie A",
     "homeTeam": "Atletico-MG",
     "awayTeam": "Vasco DA Gama",
