@@ -1,5 +1,26 @@
 [
   {
+    "league": "Serie A",
+    "homeTeam": "Mirassol",
+    "awayTeam": "Atletico Paranaense",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-11-29T21:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.78 | Shots: 13/4 | winXG: 1.36 | losingXG: 0.42 losingSOT: 0 | @HT | Pre O2.5: 2.045",
+    "apiFixtureId": 1492477,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "La Liga",
     "homeTeam": "Real Sociedad",
     "awayTeam": "Sevilla",
