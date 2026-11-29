@@ -1,5 +1,26 @@
 [
   {
+    "league": "Czech Liga",
+    "homeTeam": "Zlin",
+    "awayTeam": "Sparta Praha",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "0:2",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-11-29T17:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 1.24 | Shots: 10/5 | winXG: 0.85 | losingXG: 0.39 losingSOT: 1 | @HT | Pre O2.5: 1.65",
+    "apiFixtureId": 1560088,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Thai League 1",
     "homeTeam": "Port FC",
     "awayTeam": "Prachuap",
