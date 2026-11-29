@@ -1,54 +1,54 @@
 [
   {
-    "fixtureId": 1556165,
-    "league": "J1 League",
-    "match": "Machida Zelvia - Tokyo Verdy",
-    "kickoff": "2026-11-29T08:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.20",
-    "group": 1
-  },
-  {
-    "fixtureId": 1576544,
-    "league": "Segunda Liga",
-    "match": "Lusitânia Lourosa - Vizela",
-    "kickoff": "2026-11-28T19:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.05",
-    "group": 1
-  },
-  {
-    "fixtureId": 1552832,
-    "league": "Ligue 1",
-    "match": "Le Mans - Lille",
-    "kickoff": "2026-11-28T20:45:00+01:00",
+    "fixtureId": 1593371,
+    "league": "Super League 1",
+    "match": "OFI - Levadiakos",
+    "kickoff": "2026-11-29T16:30:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.15",
-    "group": 2
+    "group": 1
   },
   {
-    "fixtureId": 1593369,
-    "league": "Super League 1",
-    "match": "Iraklis 1908 - Panetolikos",
-    "kickoff": "2026-11-28T16:00:00+01:00",
+    "fixtureId": 1584477,
+    "league": "Süper Lig",
+    "match": "Çorum FK - Kocaelispor",
+    "kickoff": "2026-11-29T11:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.07",
-    "group": 2
+    "odds": "1.97",
+    "group": 1
   },
   {
-    "fixtureId": 1650268,
+    "fixtureId": 1650278,
     "league": "Coupe de France",
-    "match": "Epinal - Amiens",
-    "kickoff": "2026-11-28T15:00:00+01:00",
+    "match": "Limonest - Hauts Lyonnais",
+    "kickoff": "2026-11-29T15:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.10",
+    "odds": "2.00",
+    "group": 2
+  },
+  {
+    "fixtureId": 1649815,
+    "league": "Sultan Cup",
+    "match": "Ibri - Al-Shabab",
+    "kickoff": "2026-11-29T14:55:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.05",
+    "group": 2
+  },
+  {
+    "fixtureId": 1637003,
+    "league": "Super League 2",
+    "match": "Panionios - Nestos Chrisoupolis",
+    "kickoff": "2026-11-29T14:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.99",
     "group": 3
   },
   {
-    "fixtureId": 1570039,
-    "league": "Segunda División",
-    "match": "Eibar - Burgos",
-    "kickoff": "2026-11-28T18:30:00+01:00",
+    "fixtureId": 1576543,
+    "league": "Segunda Liga",
+    "match": "Felgueiras 1932 - FC Porto B",
+    "kickoff": "2026-11-29T15:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.10",
     "group": 3
