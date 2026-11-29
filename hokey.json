@@ -1,16 +1,16 @@
 [
   {
-    "league": "ELJ",
-    "match": "Kometa Brno U20 vs Mlada Boleslav U20",
+    "league": "Swiss League",
+    "match": "La Chaux-de-Fonds vs Arosa",
     "tip": "Over 5.5",
-    "odds": "1.95",
+    "odds": "1.8",
     "qualified15": true
   },
   {
-    "league": "SHL",
-    "match": "HV 71 vs IF Bjorkloven",
+    "league": "HockeyEttan Sodra",
+    "match": "Troja/Ljungby vs Nykoping",
     "tip": "Over 5.5",
     "odds": "1.94",
-    "qualified15": true
+    "qualified13": true
   }
 ]
