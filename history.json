@@ -1,6 +1,46 @@
 [
   {
     "sport": "basketball",
+    "league": "NCAA",
+    "match": "NC Wilmington vs Liberty",
+    "tip": "Over 141.5",
+    "odds": "1.30",
+    "date": "2026-11-28T20:00:00+00:00",
+    "score": "83:80",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Czech Liga",
+    "match": "Hradec Králové vs Bohemians 1905",
+    "tip": "Over 1.5",
+    "odds": "1.22",
+    "date": "2026-11-28T17:00:00+00:00",
+    "score": "1:2",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "SHL",
+    "match": "Vaxjo vs Frölunda",
+    "tip": "Over 3.5",
+    "odds": "1.29",
+    "date": "2026-11-28T17:00:00+00:00",
+    "score": "2:1",
+    "result": "✗"
+  },
+  {
+    "sport": "football",
+    "league": "J1 League",
+    "match": "Kashima vs Fagiano Okayama",
+    "tip": "Over 1.5",
+    "odds": "1.28",
+    "date": "2026-11-28T06:00:00+00:00",
+    "score": "1:1",
+    "result": "✓"
+  },
+  {
+    "sport": "basketball",
     "league": "World Cup",
     "match": "Netherlands vs Israel",
     "tip": "Over 153.5",
@@ -1958,45 +1998,5 @@
     "date": "2026-09-26T01:00:00+00:00",
     "score": "4:2",
     "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Hockey Allsvenskan",
-    "match": "Oskarshamn vs Ostersund",
-    "tip": "Over 3.5",
-    "odds": "1.23",
-    "date": "2026-09-25T17:00:00+00:00",
-    "score": "4:1",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Liga de Expansión MX",
-    "match": "Mineros de Zacatecas vs Piratas",
-    "tip": "Over 1.5",
-    "odds": "1.22",
-    "date": "2026-09-25T01:00:00+00:00",
-    "score": "3:0",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "SHL",
-    "match": "HV 71 vs Skellefteå",
-    "tip": "Over 3.5",
-    "odds": "1.22",
-    "date": "2026-09-24T17:00:00+00:00",
-    "score": "4:3",
-    "result": "✓"
-  },
-  {
-    "sport": "basketball",
-    "league": "Basketligaen",
-    "match": "Team FOG Naestved vs Holbaek-Stenhus",
-    "tip": "Over 173.5",
-    "odds": "1.30",
-    "date": "2026-09-24T17:00:00+00:00",
-    "score": "117:56",
-    "result": "✗"
   }
 ]
