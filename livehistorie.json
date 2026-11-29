@@ -1,5 +1,26 @@
 [
   {
+    "league": "J1 League",
+    "homeTeam": "Machida Zelvia",
+    "awayTeam": "Tokyo Verdy",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-11-29T07:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 2.68 | Shots: 18/5 | winXG: 2.40 | losingXG: 0.28 losingSOT: 2 | @HT | Pre O2.5: 2.15",
+    "apiFixtureId": 1556165,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Segunda División",
     "homeTeam": "Eibar",
     "awayTeam": "Burgos",
