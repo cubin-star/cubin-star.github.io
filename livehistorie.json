@@ -1,5 +1,26 @@
 [
   {
+    "league": "Serie B",
+    "homeTeam": "Catanzaro",
+    "awayTeam": "Avellino",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-11-30T19:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.51 | Shots: 8/3 | winXG: 0.39 | losingXG: 0.12 losingSOT: 1 | @HT | Pre O2.5: 1.86",
+    "apiFixtureId": 1601626,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Division Profesional - Clausura",
     "homeTeam": "Club Sp. San Lorenzo",
     "awayTeam": "Sportivo Ameliano",
