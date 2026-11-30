@@ -1,16 +1,9 @@
 [
   {
-    "league": "Swiss League",
-    "match": "La Chaux-de-Fonds vs Arosa",
+    "league": "National League",
+    "match": "Zug vs Ambri-Piotta",
     "tip": "Over 5.5",
-    "odds": "1.8",
+    "odds": "1.82",
     "qualified15": true
-  },
-  {
-    "league": "HockeyEttan Sodra",
-    "match": "Troja/Ljungby vs Nykoping",
-    "tip": "Over 5.5",
-    "odds": "1.94",
-    "qualified13": true
   }
 ]
