@@ -1,5 +1,35 @@
 [
   {
+    "sport": "football",
+    "league": "Serie A",
+    "match": "Cagliari vs AC Milan",
+    "tip": "Over 1.5",
+    "odds": "1.30",
+    "date": "2026-11-30T19:45:00+00:00",
+    "score": "0:1",
+    "result": "✗"
+  },
+  {
+    "sport": "hockey",
+    "league": "National League",
+    "match": "Zug vs Ambri-Piotta",
+    "tip": "Over 3.5",
+    "odds": "1.22",
+    "date": "2026-11-30T18:45:00+00:00",
+    "score": "7:2",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Ekstraklasa",
+    "match": "Korona Kielce vs Cracovia Krakow",
+    "tip": "Over 1.5",
+    "odds": "1.24",
+    "date": "2026-11-30T18:00:00+00:00",
+    "score": "0:1",
+    "result": "✗"
+  },
+  {
     "sport": "basketball",
     "league": "World Cup",
     "match": "Panama vs Bahamas",
@@ -1967,36 +1997,6 @@
     "odds": "1.20",
     "date": "2026-09-28T03:10:00+00:00",
     "score": "2:4",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Segunda División",
-    "match": "Mallorca vs Almeria",
-    "tip": "Over 1.5",
-    "odds": "1.28",
-    "date": "2026-09-27T14:15:00+00:00",
-    "score": "0:1",
-    "result": "✗"
-  },
-  {
-    "sport": "hockey",
-    "league": "Swiss League",
-    "match": "Basel vs Olten",
-    "tip": "Over 3.5",
-    "odds": "1.18",
-    "date": "2026-09-27T14:00:00+00:00",
-    "score": "4:2",
-    "result": "✓"
-  },
-  {
-    "sport": "basketball",
-    "league": "NBL",
-    "match": "Sydney vs Illawarra Hawks",
-    "tip": "Over 173.5",
-    "odds": "1.18",
-    "date": "2026-09-27T08:00:00+00:00",
-    "score": "121:100",
     "result": "✓"
   }
 ]
