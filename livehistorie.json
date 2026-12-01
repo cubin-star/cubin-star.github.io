@@ -1,5 +1,26 @@
 [
   {
+    "league": "DFB Pokal",
+    "homeTeam": "Holstein Kiel",
+    "awayTeam": "1. FC Köln",
+    "tip": "Over 3.5",
+    "odds": "",
+    "halftimeScore": "2:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-01T17:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:1 | xG: 1.44 | Shots: 11/5 | winXG: 0.59 | losingXG: 0.85 losingSOT: 1 | @HT | Pre O2.5: 1.61",
+    "apiFixtureId": 1648356,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "Serie B",
     "homeTeam": "Catanzaro",
     "awayTeam": "Avellino",
