@@ -692,12 +692,12 @@
     "type": "League",
     "tier": 4,
     "season": 2026,
-    "played": 22,
-    "avgGoals": 3.82,
+    "played": 23,
+    "avgGoals": 3.78,
     "over15Rate": 100,
-    "over25Rate": 90.9,
-    "over35Rate": 54.5,
-    "bttsRate": 77.3
+    "over25Rate": 91.3,
+    "over35Rate": 52.2,
+    "bttsRate": 78.3
   },
   {
     "id": 1078,
@@ -716,7 +716,7 @@
   {
     "id": 969,
     "name": "Primeira Divisão",
-    "country": "Macao",
+    "country": "Macau",
     "type": "League",
     "tier": 4,
     "season": 2026,
@@ -1134,6 +1134,20 @@
     "bttsRate": 70.8
   },
   {
+    "id": 749,
+    "name": "Oberliga - Bremen",
+    "country": "Germany",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 120,
+    "avgGoals": 4.47,
+    "over15Rate": 92.5,
+    "over25Rate": 79.2,
+    "over35Rate": 66.7,
+    "bttsRate": 59.2
+  },
+  {
     "id": 954,
     "name": "National League - Central",
     "country": "New-Zealand",
@@ -1216,20 +1230,6 @@
     "over25Rate": 78.3,
     "over35Rate": 64.3,
     "bttsRate": 73.4
-  },
-  {
-    "id": 749,
-    "name": "Oberliga - Bremen",
-    "country": "Germany",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 120,
-    "avgGoals": 4.46,
-    "over15Rate": 92.5,
-    "over25Rate": 78.3,
-    "over35Rate": 65.8,
-    "bttsRate": 59.2
   },
   {
     "id": 775,
@@ -1554,6 +1554,20 @@
     "bttsRate": 65.9
   },
   {
+    "id": 588,
+    "name": "National League",
+    "country": "Myanmar",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 45,
+    "avgGoals": 3.67,
+    "over15Rate": 88.9,
+    "over25Rate": 75.6,
+    "over35Rate": 53.3,
+    "bttsRate": 64.4
+  },
+  {
     "id": 347,
     "name": "Cup",
     "country": "Czech-Republic",
@@ -1622,20 +1636,6 @@
     "over25Rate": 75,
     "over35Rate": 50,
     "bttsRate": 43.8
-  },
-  {
-    "id": 588,
-    "name": "National League",
-    "country": "Myanmar",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 44,
-    "avgGoals": 3.61,
-    "over15Rate": 88.6,
-    "over25Rate": 75,
-    "over35Rate": 52.3,
-    "bttsRate": 63.6
   },
   {
     "id": 658,
@@ -1982,9 +1982,9 @@
     "season": 2026,
     "played": 120,
     "avgGoals": 3.44,
-    "over15Rate": 90,
+    "over15Rate": 90.8,
     "over25Rate": 72.5,
-    "over35Rate": 40.8,
+    "over35Rate": 40,
     "bttsRate": 73.3
   },
   {
@@ -2338,6 +2338,20 @@
     "bttsRate": 63.3
   },
   {
+    "id": 1250,
+    "name": "League Cup Indonesia",
+    "country": "Indonesia",
+    "type": "Cup",
+    "tier": 4,
+    "season": 2026,
+    "played": 24,
+    "avgGoals": 4.04,
+    "over15Rate": 100,
+    "over25Rate": 70.8,
+    "over35Rate": 58.3,
+    "bttsRate": 58.3
+  },
+  {
     "id": 680,
     "name": "Cup",
     "country": "Slovakia",
@@ -2667,11 +2681,11 @@
     "tier": 4,
     "season": 2026,
     "played": 90,
-    "avgGoals": 3.82,
-    "over15Rate": 85.6,
+    "avgGoals": 3.83,
+    "over15Rate": 86.7,
     "over25Rate": 68.9,
     "over35Rate": 47.8,
-    "bttsRate": 58.9
+    "bttsRate": 60
   },
   {
     "id": 1090,
@@ -2728,20 +2742,6 @@
     "over25Rate": 68.7,
     "over35Rate": 47.3,
     "bttsRate": 58.8
-  },
-  {
-    "id": 748,
-    "name": "Oberliga - Niedersachsen",
-    "country": "Germany",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 121,
-    "avgGoals": 3.49,
-    "over15Rate": 89.3,
-    "over25Rate": 68.6,
-    "over35Rate": 51.2,
-    "bttsRate": 57.9
   },
   {
     "id": 375,
@@ -2898,6 +2898,20 @@
     "bttsRate": 58.7
   },
   {
+    "id": 748,
+    "name": "Oberliga - Niedersachsen",
+    "country": "Germany",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 122,
+    "avgGoals": 3.47,
+    "over15Rate": 89.3,
+    "over25Rate": 68,
+    "over35Rate": 50.8,
+    "bttsRate": 58.2
+  },
+  {
     "id": 84,
     "name": "Regionalliga - Nord",
     "country": "Germany",
@@ -2982,20 +2996,6 @@
     "bttsRate": 29.4
   },
   {
-    "id": 58,
-    "name": "Non League Premier - Isthmian",
-    "country": "England",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 206,
-    "avgGoals": 3.39,
-    "over15Rate": 85.9,
-    "over25Rate": 67.5,
-    "over35Rate": 46.1,
-    "bttsRate": 60.7
-  },
-  {
     "id": 158,
     "name": "Provincial - Luxembourg",
     "country": "Belgium",
@@ -3064,6 +3064,20 @@
     "over25Rate": 67.2,
     "over35Rate": 37.5,
     "bttsRate": 40.6
+  },
+  {
+    "id": 58,
+    "name": "Non League Premier - Isthmian",
+    "country": "England",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 207,
+    "avgGoals": 3.4,
+    "over15Rate": 85.5,
+    "over25Rate": 67.1,
+    "over35Rate": 46.4,
+    "bttsRate": 60.9
   },
   {
     "id": 225,
@@ -3703,11 +3717,11 @@
     "tier": 4,
     "season": 2026,
     "played": 67,
-    "avgGoals": 3.4,
-    "over15Rate": 80.6,
+    "avgGoals": 3.37,
+    "over15Rate": 79.1,
     "over25Rate": 65.7,
     "over35Rate": 49.3,
-    "bttsRate": 58.2
+    "bttsRate": 56.7
   },
   {
     "id": 687,
@@ -3836,6 +3850,20 @@
     "bttsRate": 61.3
   },
   {
+    "id": 330,
+    "name": "Premier League",
+    "country": "Kuwait",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 49,
+    "avgGoals": 3.33,
+    "over15Rate": 83.7,
+    "over25Rate": 65.3,
+    "over35Rate": 38.8,
+    "bttsRate": 55.1
+  },
+  {
     "id": 846,
     "name": "Somali Premier League",
     "country": "Somalia",
@@ -3876,20 +3904,6 @@
     "over25Rate": 65.2,
     "over35Rate": 44.6,
     "bttsRate": 60.7
-  },
-  {
-    "id": 103,
-    "name": "Eliteserien",
-    "country": "Norway",
-    "type": "League",
-    "tier": 1,
-    "season": 2026,
-    "played": 223,
-    "avgGoals": 3.38,
-    "over15Rate": 87.4,
-    "over25Rate": 65,
-    "over35Rate": 40.4,
-    "bttsRate": 61
   },
   {
     "id": 215,
@@ -3988,6 +4002,20 @@
     "over25Rate": 64.7,
     "over35Rate": 42.6,
     "bttsRate": 48.5
+  },
+  {
+    "id": 103,
+    "name": "Eliteserien",
+    "country": "Norway",
+    "type": "League",
+    "tier": 1,
+    "season": 2026,
+    "played": 224,
+    "avgGoals": 3.37,
+    "over15Rate": 87.5,
+    "over25Rate": 64.7,
+    "over35Rate": 40.2,
+    "bttsRate": 60.7
   },
   {
     "id": 600,
@@ -4354,20 +4382,6 @@
     "bttsRate": 63
   },
   {
-    "id": 330,
-    "name": "Premier League",
-    "country": "Kuwait",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 47,
-    "avgGoals": 3.23,
-    "over15Rate": 83,
-    "over25Rate": 63.8,
-    "over35Rate": 36.2,
-    "bttsRate": 53.2
-  },
-  {
     "id": 185,
     "name": "League Cup",
     "country": "Scotland",
@@ -4506,6 +4520,20 @@
     "over25Rate": 63.4,
     "over35Rate": 45,
     "bttsRate": 66.8
+  },
+  {
+    "id": 382,
+    "name": "Liga Leumit",
+    "country": "Israel",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 112,
+    "avgGoals": 3.18,
+    "over15Rate": 80.4,
+    "over25Rate": 63.4,
+    "over35Rate": 40.2,
+    "bttsRate": 54.5
   },
   {
     "id": 111,
@@ -4676,6 +4704,20 @@
     "bttsRate": 47.4
   },
   {
+    "id": 750,
+    "name": "Oberliga - Hessen",
+    "country": "Germany",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 176,
+    "avgGoals": 3.3,
+    "over15Rate": 85.8,
+    "over25Rate": 63.1,
+    "over35Rate": 40.3,
+    "bttsRate": 59.1
+  },
+  {
     "id": 1239,
     "name": "Regionalliga - North",
     "country": "Austria",
@@ -4688,6 +4730,20 @@
     "over25Rate": 63.1,
     "over35Rate": 44.1,
     "bttsRate": 53.2
+  },
+  {
+    "id": 411,
+    "name": "Elite One",
+    "country": "Cameroon",
+    "type": "League",
+    "tier": 4,
+    "season": 2027,
+    "played": 46,
+    "avgGoals": 3,
+    "over15Rate": 89.1,
+    "over25Rate": 63,
+    "over35Rate": 37,
+    "bttsRate": 65.2
   },
   {
     "id": 1222,
@@ -4802,20 +4858,6 @@
     "bttsRate": 46.9
   },
   {
-    "id": 750,
-    "name": "Oberliga - Hessen",
-    "country": "Germany",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 176,
-    "avgGoals": 3.28,
-    "over15Rate": 85.2,
-    "over25Rate": 62.5,
-    "over35Rate": 40.3,
-    "bttsRate": 58.5
-  },
-  {
     "id": 806,
     "name": "OFC Nations Cup",
     "country": "World",
@@ -4870,20 +4912,6 @@
     "over25Rate": 62.4,
     "over35Rate": 38.5,
     "bttsRate": 48.7
-  },
-  {
-    "id": 382,
-    "name": "Liga Leumit",
-    "country": "Israel",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 109,
-    "avgGoals": 3.14,
-    "over15Rate": 79.8,
-    "over25Rate": 62.4,
-    "over35Rate": 39.4,
-    "bttsRate": 55
   },
   {
     "id": 226,
@@ -5138,6 +5166,20 @@
     "bttsRate": 53.3
   },
   {
+    "id": 275,
+    "name": "Liga 2",
+    "country": "Indonesia",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 109,
+    "avgGoals": 3.05,
+    "over15Rate": 81.7,
+    "over25Rate": 61.5,
+    "over35Rate": 35.8,
+    "bttsRate": 56.9
+  },
+  {
     "id": 454,
     "name": "Tercera División RFEF - Group 16",
     "country": "Spain",
@@ -5145,7 +5187,7 @@
     "tier": 4,
     "season": 2026,
     "played": 117,
-    "avgGoals": 2.91,
+    "avgGoals": 2.92,
     "over15Rate": 77.8,
     "over25Rate": 61.5,
     "over35Rate": 31.6,
@@ -5306,6 +5348,20 @@
     "bttsRate": 62
   },
   {
+    "id": 422,
+    "name": "Premier League",
+    "country": "Barbados",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 90,
+    "avgGoals": 3.52,
+    "over15Rate": 75.6,
+    "over25Rate": 61.1,
+    "over35Rate": 37.8,
+    "bttsRate": 56.7
+  },
+  {
     "id": 586,
     "name": "West Bank Premier League",
     "country": "Palestine",
@@ -5346,34 +5402,6 @@
     "over25Rate": 61.1,
     "over35Rate": 36.1,
     "bttsRate": 61.1
-  },
-  {
-    "id": 203,
-    "name": "Süper Lig",
-    "country": "Turkey",
-    "type": "League",
-    "tier": 1,
-    "season": 2026,
-    "played": 115,
-    "avgGoals": 3.04,
-    "over15Rate": 78.3,
-    "over25Rate": 60.9,
-    "over35Rate": 33,
-    "bttsRate": 47.8
-  },
-  {
-    "id": 568,
-    "name": "Eerste Divisie",
-    "country": "Suriname",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 46,
-    "avgGoals": 3.17,
-    "over15Rate": 84.8,
-    "over25Rate": 60.9,
-    "over35Rate": 37,
-    "bttsRate": 43.5
   },
   {
     "id": 210,
@@ -5460,32 +5488,18 @@
     "bttsRate": 56.1
   },
   {
-    "id": 275,
-    "name": "Liga 2",
-    "country": "Indonesia",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 107,
-    "avgGoals": 3.04,
-    "over15Rate": 81.3,
-    "over25Rate": 60.7,
-    "over35Rate": 35.5,
-    "bttsRate": 57
-  },
-  {
-    "id": 422,
+    "id": 342,
     "name": "Premier League",
-    "country": "Barbados",
+    "country": "Armenia",
     "type": "League",
-    "tier": 4,
+    "tier": 3,
     "season": 2026,
     "played": 89,
-    "avgGoals": 3.49,
-    "over15Rate": 75.3,
+    "avgGoals": 2.99,
+    "over15Rate": 82,
     "over25Rate": 60.7,
-    "over35Rate": 37.1,
-    "bttsRate": 56.2
+    "over35Rate": 30.3,
+    "bttsRate": 47.2
   },
   {
     "id": 783,
@@ -5600,20 +5614,6 @@
     "bttsRate": 63.7
   },
   {
-    "id": 411,
-    "name": "Elite One",
-    "country": "Cameroon",
-    "type": "League",
-    "tier": 4,
-    "season": 2027,
-    "played": 43,
-    "avgGoals": 2.91,
-    "over15Rate": 88.4,
-    "over25Rate": 60.5,
-    "over35Rate": 34.9,
-    "bttsRate": 62.8
-  },
-  {
     "id": 263,
     "name": "Liga de Expansión MX",
     "country": "Mexico",
@@ -5626,20 +5626,6 @@
     "over25Rate": 60.4,
     "over35Rate": 41,
     "bttsRate": 59.7
-  },
-  {
-    "id": 106,
-    "name": "Ekstraklasa",
-    "country": "Poland",
-    "type": "League",
-    "tier": 1,
-    "season": 2026,
-    "played": 141,
-    "avgGoals": 2.93,
-    "over15Rate": 82.3,
-    "over25Rate": 60.3,
-    "over35Rate": 31.9,
-    "bttsRate": 63.1
   },
   {
     "id": 459,
@@ -5670,20 +5656,6 @@
     "bttsRate": 47.3
   },
   {
-    "id": 135,
-    "name": "Serie A",
-    "country": "Italy",
-    "type": "League",
-    "tier": 1,
-    "season": 2026,
-    "played": 128,
-    "avgGoals": 3.1,
-    "over15Rate": 84.4,
-    "over25Rate": 60.2,
-    "over35Rate": 32,
-    "bttsRate": 53.9
-  },
-  {
     "id": 86,
     "name": "Regionalliga - SudWest",
     "country": "Germany",
@@ -5698,6 +5670,20 @@
     "bttsRate": 59.5
   },
   {
+    "id": 135,
+    "name": "Serie A",
+    "country": "Italy",
+    "type": "League",
+    "tier": 1,
+    "season": 2026,
+    "played": 130,
+    "avgGoals": 3.08,
+    "over15Rate": 83.8,
+    "over25Rate": 60,
+    "over35Rate": 31.5,
+    "bttsRate": 53.8
+  },
+  {
     "id": 188,
     "name": "A-League",
     "country": "Australia",
@@ -5705,7 +5691,7 @@
     "tier": 3,
     "season": 2026,
     "played": 30,
-    "avgGoals": 2.8,
+    "avgGoals": 2.77,
     "over15Rate": 83.3,
     "over25Rate": 60,
     "over35Rate": 26.7,
@@ -5796,6 +5782,20 @@
     "bttsRate": 40
   },
   {
+    "id": 106,
+    "name": "Ekstraklasa",
+    "country": "Poland",
+    "type": "League",
+    "tier": 1,
+    "season": 2026,
+    "played": 142,
+    "avgGoals": 2.92,
+    "over15Rate": 81.7,
+    "over25Rate": 59.9,
+    "over35Rate": 31.7,
+    "bttsRate": 62.7
+  },
+  {
     "id": 3,
     "name": "UEFA Europa League",
     "country": "World",
@@ -5810,18 +5810,18 @@
     "bttsRate": 49.4
   },
   {
-    "id": 342,
-    "name": "Premier League",
-    "country": "Armenia",
+    "id": 203,
+    "name": "Süper Lig",
+    "country": "Turkey",
     "type": "League",
-    "tier": 3,
+    "tier": 1,
     "season": 2026,
-    "played": 87,
-    "avgGoals": 2.94,
-    "over15Rate": 81.6,
+    "played": 117,
+    "avgGoals": 3.02,
+    "over15Rate": 77.8,
     "over25Rate": 59.8,
-    "over35Rate": 28.7,
-    "bttsRate": 48.3
+    "over35Rate": 32.5,
+    "bttsRate": 47.9
   },
   {
     "id": 479,
@@ -5864,6 +5864,20 @@
     "over25Rate": 59.6,
     "over35Rate": 33.8,
     "bttsRate": 57.4
+  },
+  {
+    "id": 568,
+    "name": "Eerste Divisie",
+    "country": "Suriname",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 47,
+    "avgGoals": 3.15,
+    "over15Rate": 85.1,
+    "over25Rate": 59.6,
+    "over35Rate": 36.2,
+    "bttsRate": 42.6
   },
   {
     "id": 183,
@@ -6188,6 +6202,20 @@
     "bttsRate": 61.8
   },
   {
+    "id": 383,
+    "name": "Ligat Ha'al",
+    "country": "Israel",
+    "type": "League",
+    "tier": 2,
+    "season": 2026,
+    "played": 77,
+    "avgGoals": 2.96,
+    "over15Rate": 79.2,
+    "over25Rate": 58.4,
+    "over35Rate": 33.8,
+    "bttsRate": 55.8
+  },
+  {
     "id": 782,
     "name": "III Liga - Group 3",
     "country": "Poland",
@@ -6258,20 +6286,6 @@
     "bttsRate": 55.1
   },
   {
-    "id": 760,
-    "name": "LFA First Division",
-    "country": "Liberia",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 98,
-    "avgGoals": 2.96,
-    "over15Rate": 78.6,
-    "over25Rate": 58.2,
-    "over35Rate": 33.7,
-    "bttsRate": 58.2
-  },
-  {
     "id": 312,
     "name": "1a Divisió",
     "country": "Andorra",
@@ -6312,20 +6326,6 @@
     "over25Rate": 57.9,
     "over35Rate": 34.3,
     "bttsRate": 58.8
-  },
-  {
-    "id": 318,
-    "name": "1. Division",
-    "country": "Cyprus",
-    "type": "League",
-    "tier": 2,
-    "season": 2026,
-    "played": 76,
-    "avgGoals": 2.86,
-    "over15Rate": 77.6,
-    "over25Rate": 57.9,
-    "over35Rate": 35.5,
-    "bttsRate": 59.2
   },
   {
     "id": 54,
@@ -6538,6 +6538,20 @@
     "bttsRate": 48.7
   },
   {
+    "id": 318,
+    "name": "1. Division",
+    "country": "Cyprus",
+    "type": "League",
+    "tier": 2,
+    "season": 2026,
+    "played": 77,
+    "avgGoals": 2.84,
+    "over15Rate": 77.9,
+    "over25Rate": 57.1,
+    "over35Rate": 35.1,
+    "bttsRate": 58.4
+  },
+  {
     "id": 341,
     "name": "Cup",
     "country": "Vietnam",
@@ -6564,6 +6578,20 @@
     "over25Rate": 57.1,
     "over35Rate": 35.8,
     "bttsRate": 57.5
+  },
+  {
+    "id": 760,
+    "name": "LFA First Division",
+    "country": "Liberia",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 105,
+    "avgGoals": 2.96,
+    "over15Rate": 78.1,
+    "over25Rate": 57.1,
+    "over35Rate": 34.3,
+    "bttsRate": 57.1
   },
   {
     "id": 1028,
@@ -6606,6 +6634,20 @@
     "over25Rate": 57,
     "over35Rate": 35.5,
     "bttsRate": 52.7
+  },
+  {
+    "id": 284,
+    "name": "Liga II",
+    "country": "Romania",
+    "type": "League",
+    "tier": 2,
+    "season": 2026,
+    "played": 165,
+    "avgGoals": 2.96,
+    "over15Rate": 80,
+    "over25Rate": 57,
+    "over35Rate": 34.5,
+    "bttsRate": 53.3
   },
   {
     "id": 224,
@@ -6692,6 +6734,20 @@
     "bttsRate": 54.2
   },
   {
+    "id": 272,
+    "name": "NB II",
+    "country": "Hungary",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 120,
+    "avgGoals": 2.83,
+    "over15Rate": 77.5,
+    "over25Rate": 56.7,
+    "over35Rate": 28.3,
+    "bttsRate": 54.2
+  },
+  {
     "id": 374,
     "name": "2. SNL",
     "country": "Slovenia",
@@ -6718,20 +6774,6 @@
     "over25Rate": 56.7,
     "over35Rate": 35.6,
     "bttsRate": 56.7
-  },
-  {
-    "id": 383,
-    "name": "Ligat Ha'al",
-    "country": "Israel",
-    "type": "League",
-    "tier": 2,
-    "season": 2026,
-    "played": 76,
-    "avgGoals": 2.93,
-    "over15Rate": 78.9,
-    "over25Rate": 56.6,
-    "over35Rate": 32.9,
-    "bttsRate": 57.9
   },
   {
     "id": 469,
@@ -6776,34 +6818,6 @@
     "bttsRate": 60.2
   },
   {
-    "id": 140,
-    "name": "La Liga",
-    "country": "Spain",
-    "type": "League",
-    "tier": 1,
-    "season": 2026,
-    "played": 138,
-    "avgGoals": 2.96,
-    "over15Rate": 76.1,
-    "over25Rate": 56.5,
-    "over35Rate": 33.3,
-    "bttsRate": 58
-  },
-  {
-    "id": 284,
-    "name": "Liga II",
-    "country": "Romania",
-    "type": "League",
-    "tier": 2,
-    "season": 2026,
-    "played": 163,
-    "avgGoals": 2.95,
-    "over15Rate": 79.8,
-    "over25Rate": 56.4,
-    "over35Rate": 34.4,
-    "bttsRate": 52.8
-  },
-  {
     "id": 98,
     "name": "J1 League",
     "country": "Japan",
@@ -6816,6 +6830,20 @@
     "over25Rate": 56.3,
     "over35Rate": 34.1,
     "bttsRate": 55.7
+  },
+  {
+    "id": 119,
+    "name": "Superliga",
+    "country": "Denmark",
+    "type": "League",
+    "tier": 1,
+    "season": 2026,
+    "played": 96,
+    "avgGoals": 3.01,
+    "over15Rate": 82.3,
+    "over25Rate": 56.3,
+    "over35Rate": 36.5,
+    "bttsRate": 59.4
   },
   {
     "id": 214,
@@ -6832,20 +6860,6 @@
     "bttsRate": 49.6
   },
   {
-    "id": 272,
-    "name": "NB II",
-    "country": "Hungary",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 119,
-    "avgGoals": 2.83,
-    "over15Rate": 77.3,
-    "over25Rate": 56.3,
-    "over35Rate": 28.6,
-    "bttsRate": 54.6
-  },
-  {
     "id": 408,
     "name": "Premiership",
     "country": "Northern-Ireland",
@@ -6858,6 +6872,20 @@
     "over25Rate": 56.2,
     "over35Rate": 28.6,
     "bttsRate": 52.4
+  },
+  {
+    "id": 140,
+    "name": "La Liga",
+    "country": "Spain",
+    "type": "League",
+    "tier": 1,
+    "season": 2026,
+    "played": 139,
+    "avgGoals": 2.94,
+    "over15Rate": 75.5,
+    "over25Rate": 56.1,
+    "over35Rate": 33.1,
+    "bttsRate": 57.6
   },
   {
     "id": 307,
@@ -6886,20 +6914,6 @@
     "over25Rate": 56.1,
     "over35Rate": 26.8,
     "bttsRate": 61
-  },
-  {
-    "id": 119,
-    "name": "Superliga",
-    "country": "Denmark",
-    "type": "League",
-    "tier": 1,
-    "season": 2026,
-    "played": 95,
-    "avgGoals": 3.01,
-    "over15Rate": 82.1,
-    "over25Rate": 55.8,
-    "over35Rate": 36.8,
-    "bttsRate": 58.9
   },
   {
     "id": 377,
@@ -7196,6 +7210,20 @@
     "bttsRate": 53.6
   },
   {
+    "id": 442,
+    "name": "Tercera División RFEF - Group 4",
+    "country": "Spain",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 117,
+    "avgGoals": 2.96,
+    "over15Rate": 81.2,
+    "over25Rate": 54.7,
+    "over35Rate": 30.8,
+    "bttsRate": 53.8
+  },
+  {
     "id": 496,
     "name": "Liga Alef",
     "country": "Israel",
@@ -7238,18 +7266,18 @@
     "bttsRate": 58
   },
   {
-    "id": 322,
-    "name": "Premier League",
-    "country": "Jamaica",
+    "id": 327,
+    "name": "Erovnuli Liga",
+    "country": "Georgia",
     "type": "League",
-    "tier": 4,
+    "tier": 3,
     "season": 2026,
-    "played": 70,
-    "avgGoals": 2.9,
-    "over15Rate": 80,
+    "played": 173,
+    "avgGoals": 2.71,
+    "over15Rate": 74,
     "over25Rate": 54.3,
-    "over35Rate": 31.4,
-    "bttsRate": 50
+    "over35Rate": 26.6,
+    "bttsRate": 56.6
   },
   {
     "id": 848,
@@ -7264,20 +7292,6 @@
     "over25Rate": 54.3,
     "over35Rate": 35.1,
     "bttsRate": 52
-  },
-  {
-    "id": 10,
-    "name": "Friendlies",
-    "country": "World",
-    "type": "Cup",
-    "tier": 4,
-    "season": 2026,
-    "played": 869,
-    "avgGoals": 2.86,
-    "over15Rate": 77.3,
-    "over25Rate": 54.2,
-    "over35Rate": 31.9,
-    "bttsRate": 49.4
   },
   {
     "id": 643,
@@ -7378,6 +7392,20 @@
     "bttsRate": 47.5
   },
   {
+    "id": 10,
+    "name": "Friendlies",
+    "country": "World",
+    "type": "Cup",
+    "tier": 4,
+    "season": 2026,
+    "played": 877,
+    "avgGoals": 2.86,
+    "over15Rate": 77,
+    "over25Rate": 53.9,
+    "over35Rate": 31.7,
+    "bttsRate": 49.1
+  },
+  {
     "id": 754,
     "name": "Oberliga - Nordost-Nord",
     "country": "Germany",
@@ -7385,8 +7413,8 @@
     "tier": 4,
     "season": 2026,
     "played": 102,
-    "avgGoals": 2.77,
-    "over15Rate": 79.4,
+    "avgGoals": 2.79,
+    "over15Rate": 80.4,
     "over25Rate": 53.9,
     "over35Rate": 27.5,
     "bttsRate": 56.9
@@ -7406,20 +7434,6 @@
     "bttsRate": 53.8
   },
   {
-    "id": 327,
-    "name": "Erovnuli Liga",
-    "country": "Georgia",
-    "type": "League",
-    "tier": 3,
-    "season": 2026,
-    "played": 171,
-    "avgGoals": 2.67,
-    "over15Rate": 73.7,
-    "over25Rate": 53.8,
-    "over35Rate": 26.3,
-    "bttsRate": 56.1
-  },
-  {
     "id": 404,
     "name": "Campionato",
     "country": "San-Marino",
@@ -7434,6 +7448,20 @@
     "bttsRate": 47.5
   },
   {
+    "id": 440,
+    "name": "Tercera División RFEF - Group 2",
+    "country": "Spain",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 117,
+    "avgGoals": 2.81,
+    "over15Rate": 76.1,
+    "over25Rate": 53.8,
+    "over35Rate": 30.8,
+    "bttsRate": 52.1
+  },
+  {
     "id": 441,
     "name": "Tercera División RFEF - Group 3",
     "country": "Spain",
@@ -7441,11 +7469,11 @@
     "tier": 4,
     "season": 2026,
     "played": 117,
-    "avgGoals": 2.7,
-    "over15Rate": 77.8,
+    "avgGoals": 2.73,
+    "over15Rate": 78.6,
     "over25Rate": 53.8,
-    "over35Rate": 30.8,
-    "bttsRate": 46.2
+    "over35Rate": 31.6,
+    "bttsRate": 47.9
   },
   {
     "id": 875,
@@ -7490,6 +7518,20 @@
     "bttsRate": 49.4
   },
   {
+    "id": 322,
+    "name": "Premier League",
+    "country": "Jamaica",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 71,
+    "avgGoals": 2.86,
+    "over15Rate": 78.9,
+    "over25Rate": 53.5,
+    "over35Rate": 31,
+    "bttsRate": 49.3
+  },
+  {
     "id": 41,
     "name": "League One",
     "country": "England",
@@ -7504,18 +7546,18 @@
     "bttsRate": 57.1
   },
   {
-    "id": 440,
-    "name": "Tercera División RFEF - Group 2",
-    "country": "Spain",
+    "id": 664,
+    "name": "Superliga",
+    "country": "Kosovo",
     "type": "League",
-    "tier": 4,
+    "tier": 3,
     "season": 2026,
-    "played": 116,
-    "avgGoals": 2.81,
-    "over15Rate": 75.9,
+    "played": 73,
+    "avgGoals": 2.62,
+    "over15Rate": 68.5,
     "over25Rate": 53.4,
-    "over35Rate": 31,
-    "bttsRate": 51.7
+    "over35Rate": 28.8,
+    "bttsRate": 43.8
   },
   {
     "id": 316,
@@ -7616,6 +7658,20 @@
     "bttsRate": 55.4
   },
   {
+    "id": 636,
+    "name": "Ýokary Liga",
+    "country": "Turkmenistan",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 109,
+    "avgGoals": 2.96,
+    "over15Rate": 71.6,
+    "over25Rate": 53.2,
+    "over35Rate": 33.9,
+    "bttsRate": 37.6
+  },
+  {
     "id": 943,
     "name": "Serie C - Girone C",
     "country": "Italy",
@@ -7656,20 +7712,6 @@
     "over25Rate": 53,
     "over35Rate": 33.7,
     "bttsRate": 60.8
-  },
-  {
-    "id": 442,
-    "name": "Tercera División RFEF - Group 4",
-    "country": "Spain",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 117,
-    "avgGoals": 2.87,
-    "over15Rate": 80.3,
-    "over25Rate": 53,
-    "over35Rate": 29.1,
-    "bttsRate": 51.3
   },
   {
     "id": 520,
@@ -7726,20 +7768,6 @@
     "over25Rate": 52.6,
     "over35Rate": 33.5,
     "bttsRate": 60.3
-  },
-  {
-    "id": 297,
-    "name": "Thai League 2",
-    "country": "Thailand",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 116,
-    "avgGoals": 2.84,
-    "over15Rate": 77.6,
-    "over25Rate": 52.6,
-    "over35Rate": 30.2,
-    "bttsRate": 51.7
   },
   {
     "id": 502,
@@ -7826,20 +7854,6 @@
     "bttsRate": 27.5
   },
   {
-    "id": 94,
-    "name": "Primeira Liga",
-    "country": "Portugal",
-    "type": "League",
-    "tier": 1,
-    "season": 2026,
-    "played": 105,
-    "avgGoals": 2.62,
-    "over15Rate": 72.4,
-    "over25Rate": 52.4,
-    "over35Rate": 30.5,
-    "bttsRate": 47.6
-  },
-  {
     "id": 553,
     "name": "3. Lig - Group 2",
     "country": "Turkey",
@@ -7854,20 +7868,6 @@
     "bttsRate": 46.8
   },
   {
-    "id": 636,
-    "name": "Ýokary Liga",
-    "country": "Turkmenistan",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 105,
-    "avgGoals": 2.95,
-    "over15Rate": 69.5,
-    "over25Rate": 52.4,
-    "over35Rate": 34.3,
-    "bttsRate": 36.2
-  },
-  {
     "id": 997,
     "name": "Serie D - Promotion - Play-offs",
     "country": "Italy",
@@ -7880,6 +7880,34 @@
     "over25Rate": 52.4,
     "over35Rate": 28.6,
     "bttsRate": 52.4
+  },
+  {
+    "id": 94,
+    "name": "Primeira Liga",
+    "country": "Portugal",
+    "type": "League",
+    "tier": 1,
+    "season": 2026,
+    "played": 107,
+    "avgGoals": 2.63,
+    "over15Rate": 72.9,
+    "over25Rate": 52.3,
+    "over35Rate": 30.8,
+    "bttsRate": 47.7
+  },
+  {
+    "id": 306,
+    "name": "Second Division",
+    "country": "Qatar",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 44,
+    "avgGoals": 2.82,
+    "over15Rate": 77.3,
+    "over25Rate": 52.3,
+    "over35Rate": 31.8,
+    "bttsRate": 50
   },
   {
     "id": 418,
@@ -7924,6 +7952,20 @@
     "bttsRate": 39.1
   },
   {
+    "id": 262,
+    "name": "Liga MX",
+    "country": "Mexico",
+    "type": "League",
+    "tier": 2,
+    "season": 2026,
+    "played": 161,
+    "avgGoals": 2.98,
+    "over15Rate": 79.5,
+    "over25Rate": 52.2,
+    "over35Rate": 34.2,
+    "bttsRate": 59
+  },
+  {
     "id": 470,
     "name": "National 3 - Group K",
     "country": "France",
@@ -7950,6 +7992,20 @@
     "over25Rate": 52.1,
     "over35Rate": 29.2,
     "bttsRate": 60.4
+  },
+  {
+    "id": 297,
+    "name": "Thai League 2",
+    "country": "Thailand",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 117,
+    "avgGoals": 2.84,
+    "over15Rate": 77.8,
+    "over25Rate": 52.1,
+    "over35Rate": 29.9,
+    "bttsRate": 52.1
   },
   {
     "id": 417,
@@ -7980,18 +8036,18 @@
     "bttsRate": 55.6
   },
   {
-    "id": 664,
-    "name": "Superliga",
-    "country": "Kosovo",
-    "type": "League",
-    "tier": 3,
+    "id": 930,
+    "name": "Copa Uruguay",
+    "country": "Uruguay",
+    "type": "Cup",
+    "tier": 4,
     "season": 2026,
-    "played": 71,
-    "avgGoals": 2.59,
-    "over15Rate": 67.6,
-    "over25Rate": 52.1,
-    "over35Rate": 28.2,
-    "bttsRate": 43.7
+    "played": 54,
+    "avgGoals": 2.8,
+    "over15Rate": 77.8,
+    "over25Rate": 51.9,
+    "over35Rate": 27.8,
+    "bttsRate": 42.6
   },
   {
     "id": 682,
@@ -8064,20 +8120,6 @@
     "bttsRate": 51.6
   },
   {
-    "id": 262,
-    "name": "Liga MX",
-    "country": "Mexico",
-    "type": "League",
-    "tier": 2,
-    "season": 2026,
-    "played": 159,
-    "avgGoals": 2.96,
-    "over15Rate": 79.2,
-    "over25Rate": 51.6,
-    "over35Rate": 33.3,
-    "bttsRate": 58.5
-  },
-  {
     "id": 432,
     "name": "Serie D - Girone G",
     "country": "Italy",
@@ -8104,6 +8146,20 @@
     "over25Rate": 51.5,
     "over35Rate": 25.8,
     "bttsRate": 53
+  },
+  {
+    "id": 141,
+    "name": "Segunda División",
+    "country": "Spain",
+    "type": "League",
+    "tier": 2,
+    "season": 2026,
+    "played": 173,
+    "avgGoals": 2.72,
+    "over15Rate": 75.7,
+    "over25Rate": 51.4,
+    "over35Rate": 32.4,
+    "bttsRate": 52.6
   },
   {
     "id": 616,
@@ -8176,20 +8232,6 @@
     "bttsRate": 53.8
   },
   {
-    "id": 141,
-    "name": "Segunda División",
-    "country": "Spain",
-    "type": "League",
-    "tier": 2,
-    "season": 2026,
-    "played": 172,
-    "avgGoals": 2.72,
-    "over15Rate": 75.6,
-    "over25Rate": 51.2,
-    "over35Rate": 32,
-    "bttsRate": 52.3
-  },
-  {
     "id": 393,
     "name": "Premier League",
     "country": "Malta",
@@ -8260,18 +8302,18 @@
     "bttsRate": 38.8
   },
   {
-    "id": 930,
-    "name": "Copa Uruguay",
-    "country": "Uruguay",
-    "type": "Cup",
+    "id": 1253,
+    "name": "Liga Nusantara",
+    "country": "Indonesia",
+    "type": "League",
     "tier": 4,
     "season": 2026,
-    "played": 53,
-    "avgGoals": 2.77,
-    "over15Rate": 77.4,
+    "played": 55,
+    "avgGoals": 2.89,
+    "over15Rate": 72.7,
     "over25Rate": 50.9,
-    "over35Rate": 26.4,
-    "bttsRate": 41.5
+    "over35Rate": 30.9,
+    "bttsRate": 58.2
   },
   {
     "id": 170,
@@ -8470,18 +8512,18 @@
     "bttsRate": 25
   },
   {
-    "id": 95,
-    "name": "Segunda Liga",
-    "country": "Portugal",
+    "id": 107,
+    "name": "I Liga",
+    "country": "Poland",
     "type": "League",
     "tier": 2,
     "season": 2026,
-    "played": 104,
-    "avgGoals": 2.54,
-    "over15Rate": 73.1,
+    "played": 144,
+    "avgGoals": 2.69,
+    "over15Rate": 76.4,
     "over25Rate": 50,
-    "over35Rate": 24,
-    "bttsRate": 52.9
+    "over35Rate": 25.7,
+    "bttsRate": 55.6
   },
   {
     "id": 130,
@@ -8496,6 +8538,34 @@
     "over25Rate": 50,
     "over35Rate": 23.9,
     "bttsRate": 28.3
+  },
+  {
+    "id": 136,
+    "name": "Serie B",
+    "country": "Italy",
+    "type": "League",
+    "tier": 2,
+    "season": 2026,
+    "played": 140,
+    "avgGoals": 2.66,
+    "over15Rate": 79.3,
+    "over25Rate": 50,
+    "over35Rate": 26.4,
+    "bttsRate": 57.9
+  },
+  {
+    "id": 173,
+    "name": "Second League",
+    "country": "Bulgaria",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 156,
+    "avgGoals": 2.79,
+    "over15Rate": 76.3,
+    "over25Rate": 50,
+    "over35Rate": 30.1,
+    "bttsRate": 51.9
   },
   {
     "id": 199,
@@ -8552,20 +8622,6 @@
     "over25Rate": 50,
     "over35Rate": 32.5,
     "bttsRate": 56.5
-  },
-  {
-    "id": 306,
-    "name": "Second Division",
-    "country": "Qatar",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 42,
-    "avgGoals": 2.76,
-    "over15Rate": 76.2,
-    "over25Rate": 50,
-    "over35Rate": 28.6,
-    "bttsRate": 47.6
   },
   {
     "id": 499,
@@ -8960,46 +9016,18 @@
     "bttsRate": 54.3
   },
   {
-    "id": 107,
-    "name": "I Liga",
-    "country": "Poland",
+    "id": 286,
+    "name": "Super Liga",
+    "country": "Serbia",
     "type": "League",
-    "tier": 2,
+    "tier": 1,
     "season": 2026,
-    "played": 143,
-    "avgGoals": 2.69,
-    "over15Rate": 76.2,
-    "over25Rate": 49.7,
-    "over35Rate": 25.9,
-    "bttsRate": 55.2
-  },
-  {
-    "id": 173,
-    "name": "Second League",
-    "country": "Bulgaria",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 155,
-    "avgGoals": 2.79,
-    "over15Rate": 76.1,
-    "over25Rate": 49.7,
-    "over35Rate": 30.3,
-    "bttsRate": 51.6
-  },
-  {
-    "id": 136,
-    "name": "Serie B",
-    "country": "Italy",
-    "type": "League",
-    "tier": 2,
-    "season": 2026,
-    "played": 139,
-    "avgGoals": 2.66,
-    "over15Rate": 79.1,
+    "played": 119,
+    "avgGoals": 2.64,
+    "over15Rate": 73.9,
     "over25Rate": 49.6,
-    "over35Rate": 26.6,
-    "bttsRate": 57.6
+    "over35Rate": 26.9,
+    "bttsRate": 44.5
   },
   {
     "id": 320,
@@ -9044,6 +9072,20 @@
     "bttsRate": 54.4
   },
   {
+    "id": 95,
+    "name": "Segunda Liga",
+    "country": "Portugal",
+    "type": "League",
+    "tier": 2,
+    "season": 2026,
+    "played": 105,
+    "avgGoals": 2.51,
+    "over15Rate": 72.4,
+    "over25Rate": 49.5,
+    "over35Rate": 23.8,
+    "bttsRate": 52.4
+  },
+  {
     "id": 295,
     "name": "K3 League",
     "country": "South-Korea",
@@ -9084,20 +9126,6 @@
     "over25Rate": 49.2,
     "over35Rate": 34.2,
     "bttsRate": 49.2
-  },
-  {
-    "id": 286,
-    "name": "Super Liga",
-    "country": "Serbia",
-    "type": "League",
-    "tier": 1,
-    "season": 2026,
-    "played": 118,
-    "avgGoals": 2.62,
-    "over15Rate": 73.7,
-    "over25Rate": 49.2,
-    "over35Rate": 26.3,
-    "bttsRate": 44.1
   },
   {
     "id": 457,
@@ -9224,6 +9252,20 @@
     "over25Rate": 48.7,
     "over35Rate": 29.1,
     "bttsRate": 54.7
+  },
+  {
+    "id": 323,
+    "name": "Indian Super League",
+    "country": "India",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 39,
+    "avgGoals": 2.77,
+    "over15Rate": 79.5,
+    "over25Rate": 48.7,
+    "over35Rate": 25.6,
+    "bttsRate": 59
   },
   {
     "id": 419,
@@ -9415,7 +9457,7 @@
     "tier": 4,
     "season": 2026,
     "played": 117,
-    "avgGoals": 2.65,
+    "avgGoals": 2.64,
     "over15Rate": 72.6,
     "over25Rate": 47.9,
     "over35Rate": 30.8,
@@ -9447,6 +9489,20 @@
     "over15Rate": 71.7,
     "over25Rate": 47.8,
     "over35Rate": 21.7,
+    "bttsRate": 47.8
+  },
+  {
+    "id": 283,
+    "name": "Liga I",
+    "country": "Romania",
+    "type": "League",
+    "tier": 1,
+    "season": 2026,
+    "played": 136,
+    "avgGoals": 2.68,
+    "over15Rate": 70.6,
+    "over25Rate": 47.8,
+    "over35Rate": 33.8,
     "bttsRate": 47.8
   },
   {
@@ -9540,40 +9596,12 @@
     "type": "League",
     "tier": 4,
     "season": 2026,
-    "played": 158,
-    "avgGoals": 2.61,
-    "over15Rate": 76.6,
+    "played": 160,
+    "avgGoals": 2.62,
+    "over15Rate": 76.9,
     "over25Rate": 47.5,
-    "over35Rate": 25.9,
-    "bttsRate": 55.7
-  },
-  {
-    "id": 283,
-    "name": "Liga I",
-    "country": "Romania",
-    "type": "League",
-    "tier": 1,
-    "season": 2026,
-    "played": 135,
-    "avgGoals": 2.67,
-    "over15Rate": 70.4,
-    "over25Rate": 47.4,
-    "over35Rate": 33.3,
-    "bttsRate": 47.4
-  },
-  {
-    "id": 323,
-    "name": "Indian Super League",
-    "country": "India",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 38,
-    "avgGoals": 2.76,
-    "over15Rate": 78.9,
-    "over25Rate": 47.4,
     "over35Rate": 26.3,
-    "bttsRate": 60.5
+    "bttsRate": 55.6
   },
   {
     "id": 1231,
@@ -9884,34 +9912,6 @@
     "bttsRate": 50.7
   },
   {
-    "id": 20,
-    "name": "CAF Confederation Cup",
-    "country": "World",
-    "type": "Cup",
-    "tier": 3,
-    "season": 2026,
-    "played": 80,
-    "avgGoals": 2.55,
-    "over15Rate": 70,
-    "over25Rate": 46.3,
-    "over35Rate": 31.3,
-    "bttsRate": 43.8
-  },
-  {
-    "id": 36,
-    "name": "Africa Cup of Nations - Qualification",
-    "country": "World",
-    "type": "Cup",
-    "tier": 2,
-    "season": 2027,
-    "played": 108,
-    "avgGoals": 2.57,
-    "over15Rate": 74.1,
-    "over25Rate": 46.3,
-    "over35Rate": 28.7,
-    "bttsRate": 48.1
-  },
-  {
     "id": 264,
     "name": "Copa MX",
     "country": "Mexico",
@@ -10066,6 +10066,20 @@
     "bttsRate": 38
   },
   {
+    "id": 36,
+    "name": "Africa Cup of Nations - Qualification",
+    "country": "World",
+    "type": "Cup",
+    "tier": 2,
+    "season": 2027,
+    "played": 107,
+    "avgGoals": 2.56,
+    "over15Rate": 73.8,
+    "over25Rate": 45.8,
+    "over35Rate": 28,
+    "bttsRate": 47.7
+  },
+  {
     "id": 1219,
     "name": "Copa Presidente",
     "country": "El-Salvador",
@@ -10092,6 +10106,34 @@
     "over25Rate": 45.7,
     "over35Rate": 15.2,
     "bttsRate": 56.5
+  },
+  {
+    "id": 20,
+    "name": "CAF Confederation Cup",
+    "country": "World",
+    "type": "Cup",
+    "tier": 3,
+    "season": 2026,
+    "played": 81,
+    "avgGoals": 2.52,
+    "over15Rate": 69.1,
+    "over25Rate": 45.7,
+    "over35Rate": 30.9,
+    "bttsRate": 43.2
+  },
+  {
+    "id": 813,
+    "name": "Elite Two",
+    "country": "Cameroon",
+    "type": "League",
+    "tier": 4,
+    "season": 2027,
+    "played": 35,
+    "avgGoals": 2.34,
+    "over15Rate": 65.7,
+    "over25Rate": 45.7,
+    "over35Rate": 17.1,
+    "bttsRate": 54.3
   },
   {
     "id": 590,
@@ -10360,6 +10402,20 @@
     "bttsRate": 52.7
   },
   {
+    "id": 326,
+    "name": "Erovnuli Liga 2",
+    "country": "Georgia",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 175,
+    "avgGoals": 2.43,
+    "over15Rate": 70.3,
+    "over25Rate": 44.6,
+    "over35Rate": 21.7,
+    "bttsRate": 50.9
+  },
+  {
     "id": 9,
     "name": "Copa America",
     "country": "World",
@@ -10374,6 +10430,20 @@
     "bttsRate": 33.3
   },
   {
+    "id": 426,
+    "name": "Serie D - Girone A",
+    "country": "Italy",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 126,
+    "avgGoals": 2.47,
+    "over15Rate": 73.8,
+    "over25Rate": 44.4,
+    "over35Rate": 21.4,
+    "bttsRate": 49.2
+  },
+  {
     "id": 444,
     "name": "Tercera División RFEF - Group 6",
     "country": "Spain",
@@ -10386,6 +10456,20 @@
     "over25Rate": 44.4,
     "over35Rate": 22.2,
     "bttsRate": 54.7
+  },
+  {
+    "id": 453,
+    "name": "Tercera División RFEF - Group 15",
+    "country": "Spain",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 117,
+    "avgGoals": 2.61,
+    "over15Rate": 69.2,
+    "over25Rate": 44.4,
+    "over35Rate": 29.9,
+    "bttsRate": 45.3
   },
   {
     "id": 463,
@@ -10472,34 +10556,6 @@
     "bttsRate": 48.6
   },
   {
-    "id": 326,
-    "name": "Erovnuli Liga 2",
-    "country": "Georgia",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 170,
-    "avgGoals": 2.43,
-    "over15Rate": 70.6,
-    "over25Rate": 44.1,
-    "over35Rate": 21.2,
-    "bttsRate": 50.6
-  },
-  {
-    "id": 426,
-    "name": "Serie D - Girone A",
-    "country": "Italy",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 125,
-    "avgGoals": 2.46,
-    "over15Rate": 73.6,
-    "over25Rate": 44,
-    "over35Rate": 21.6,
-    "bttsRate": 48.8
-  },
-  {
     "id": 560,
     "name": "Presidents Cup",
     "country": "United-Arab-Emirates",
@@ -10526,34 +10582,6 @@
     "over25Rate": 43.7,
     "over35Rate": 25.6,
     "bttsRate": 37.4
-  },
-  {
-    "id": 453,
-    "name": "Tercera División RFEF - Group 15",
-    "country": "Spain",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 117,
-    "avgGoals": 2.56,
-    "over15Rate": 69.2,
-    "over25Rate": 43.6,
-    "over35Rate": 29.1,
-    "bttsRate": 45.3
-  },
-  {
-    "id": 584,
-    "name": "Premier League",
-    "country": "Libya",
-    "type": "League",
-    "tier": 4,
-    "season": 2025,
-    "played": 321,
-    "avgGoals": 2.32,
-    "over15Rate": 65.7,
-    "over25Rate": 43.6,
-    "over35Rate": 21.2,
-    "bttsRate": 44.5
   },
   {
     "id": 268,
@@ -10626,6 +10654,20 @@
     "bttsRate": 46.6
   },
   {
+    "id": 446,
+    "name": "Tercera División RFEF - Group 8",
+    "country": "Spain",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 116,
+    "avgGoals": 2.58,
+    "over15Rate": 73.3,
+    "over25Rate": 43.1,
+    "over35Rate": 25,
+    "bttsRate": 48.3
+  },
+  {
     "id": 876,
     "name": "Segunda División RFEF - Group 2",
     "country": "Spain",
@@ -10666,20 +10708,6 @@
     "over25Rate": 42.9,
     "over35Rate": 35.7,
     "bttsRate": 57.1
-  },
-  {
-    "id": 813,
-    "name": "Elite Two",
-    "country": "Cameroon",
-    "type": "League",
-    "tier": 4,
-    "season": 2027,
-    "played": 35,
-    "avgGoals": 2.29,
-    "over15Rate": 62.9,
-    "over25Rate": 42.9,
-    "over35Rate": 20,
-    "bttsRate": 51.4
   },
   {
     "id": 935,
@@ -10808,20 +10836,6 @@
     "bttsRate": 48
   },
   {
-    "id": 446,
-    "name": "Tercera División RFEF - Group 8",
-    "country": "Spain",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 115,
-    "avgGoals": 2.57,
-    "over15Rate": 73,
-    "over25Rate": 42.6,
-    "over35Rate": 25.2,
-    "bttsRate": 47.8
-  },
-  {
     "id": 623,
     "name": "Sul-Matogrossense",
     "country": "Brazil",
@@ -10878,20 +10892,6 @@
     "bttsRate": 50
   },
   {
-    "id": 308,
-    "name": "Division 1",
-    "country": "Saudi-Arabia",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 106,
-    "avgGoals": 2.52,
-    "over15Rate": 69.8,
-    "over25Rate": 42.5,
-    "over35Rate": 27.4,
-    "bttsRate": 50.9
-  },
-  {
     "id": 767,
     "name": "CONCACAF League",
     "country": "World",
@@ -10920,6 +10920,34 @@
     "bttsRate": 48.8
   },
   {
+    "id": 242,
+    "name": "Liga Pro",
+    "country": "Ecuador",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 300,
+    "avgGoals": 2.35,
+    "over15Rate": 68,
+    "over25Rate": 42.3,
+    "over35Rate": 19.7,
+    "bttsRate": 48.3
+  },
+  {
+    "id": 308,
+    "name": "Division 1",
+    "country": "Saudi-Arabia",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 109,
+    "avgGoals": 2.52,
+    "over15Rate": 69.7,
+    "over25Rate": 42.2,
+    "over35Rate": 27.5,
+    "bttsRate": 51.4
+  },
+  {
     "id": 372,
     "name": "Second League",
     "country": "Macedonia",
@@ -10932,20 +10960,6 @@
     "over25Rate": 42.2,
     "over35Rate": 27.8,
     "bttsRate": 38.9
-  },
-  {
-    "id": 242,
-    "name": "Liga Pro",
-    "country": "Ecuador",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 299,
-    "avgGoals": 2.35,
-    "over15Rate": 67.9,
-    "over25Rate": 42.1,
-    "over35Rate": 19.4,
-    "bttsRate": 48.2
   },
   {
     "id": 603,
@@ -11046,6 +11060,20 @@
     "bttsRate": 33.3
   },
   {
+    "id": 494,
+    "name": "Super League 2",
+    "country": "Greece",
+    "type": "League",
+    "tier": 2,
+    "season": 2026,
+    "played": 104,
+    "avgGoals": 2.35,
+    "over15Rate": 70.2,
+    "over25Rate": 41.3,
+    "over35Rate": 18.3,
+    "bttsRate": 46.2
+  },
+  {
     "id": 976,
     "name": "Serie C - Promotion - Play-offs",
     "country": "Italy",
@@ -11072,20 +11100,6 @@
     "over25Rate": 40.8,
     "over35Rate": 16.9,
     "bttsRate": 40.8
-  },
-  {
-    "id": 494,
-    "name": "Super League 2",
-    "country": "Greece",
-    "type": "League",
-    "tier": 2,
-    "season": 2026,
-    "played": 103,
-    "avgGoals": 2.34,
-    "over15Rate": 69.9,
-    "over25Rate": 40.8,
-    "over35Rate": 18.4,
-    "bttsRate": 45.6
   },
   {
     "id": 577,
@@ -11158,20 +11172,6 @@
     "bttsRate": 35.1
   },
   {
-    "id": 571,
-    "name": "Vysshaya Liga",
-    "country": "Tajikistan",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 126,
-    "avgGoals": 2.51,
-    "over15Rate": 68.3,
-    "over25Rate": 40.5,
-    "over35Rate": 26.2,
-    "bttsRate": 49.2
-  },
-  {
     "id": 75,
     "name": "Serie C",
     "country": "Brazil",
@@ -11200,18 +11200,18 @@
     "bttsRate": 44.8
   },
   {
-    "id": 828,
-    "name": "Ligue 2",
-    "country": "Tunisia",
+    "id": 571,
+    "name": "Vysshaya Liga",
+    "country": "Tajikistan",
     "type": "League",
     "tier": 4,
     "season": 2026,
-    "played": 137,
-    "avgGoals": 2.08,
-    "over15Rate": 60.6,
-    "over25Rate": 40.1,
-    "over35Rate": 14.6,
-    "bttsRate": 43.1
+    "played": 130,
+    "avgGoals": 2.49,
+    "over15Rate": 66.9,
+    "over25Rate": 40,
+    "over35Rate": 26.9,
+    "bttsRate": 48.5
   },
   {
     "id": 575,
@@ -11368,18 +11368,18 @@
     "bttsRate": 52.6
   },
   {
-    "id": 847,
-    "name": "Premier League",
-    "country": "Eswatini",
+    "id": 828,
+    "name": "Ligue 2",
+    "country": "Tunisia",
     "type": "League",
     "tier": 4,
     "season": 2026,
-    "played": 53,
-    "avgGoals": 2.3,
-    "over15Rate": 60.4,
+    "played": 139,
+    "avgGoals": 2.06,
+    "over15Rate": 59.7,
     "over25Rate": 39.6,
-    "over35Rate": 22.6,
-    "bttsRate": 45.3
+    "over35Rate": 14.4,
+    "bttsRate": 42.4
   },
   {
     "id": 311,
@@ -11438,20 +11438,6 @@
     "bttsRate": 41.3
   },
   {
-    "id": 425,
-    "name": "Premier League",
-    "country": "Syria",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 46,
-    "avgGoals": 2.13,
-    "over15Rate": 56.5,
-    "over25Rate": 39.1,
-    "over35Rate": 21.7,
-    "bttsRate": 39.1
-  },
-  {
     "id": 437,
     "name": "Primera División RFEF - Group 3",
     "country": "Spain",
@@ -11494,18 +11480,18 @@
     "bttsRate": 47.5
   },
   {
-    "id": 355,
-    "name": "First League",
-    "country": "Montenegro",
+    "id": 276,
+    "name": "FKF Premier League",
+    "country": "Kenya",
     "type": "League",
-    "tier": 3,
+    "tier": 4,
     "season": 2026,
     "played": 83,
-    "avgGoals": 2.24,
-    "over15Rate": 57.8,
+    "avgGoals": 2.02,
+    "over15Rate": 59,
     "over25Rate": 38.6,
-    "over35Rate": 22.9,
-    "bttsRate": 36.1
+    "over35Rate": 16.9,
+    "bttsRate": 48.2
   },
   {
     "id": 629,
@@ -11536,18 +11522,18 @@
     "bttsRate": 42.3
   },
   {
-    "id": 415,
-    "name": "Championnat National",
-    "country": "Benin",
+    "id": 425,
+    "name": "Premier League",
+    "country": "Syria",
     "type": "League",
     "tier": 4,
     "season": 2026,
-    "played": 86,
-    "avgGoals": 2.05,
-    "over15Rate": 64,
-    "over25Rate": 38.4,
-    "over35Rate": 12.8,
-    "bttsRate": 43
+    "played": 47,
+    "avgGoals": 2.13,
+    "over15Rate": 57.4,
+    "over25Rate": 38.3,
+    "over35Rate": 21.3,
+    "bttsRate": 38.3
   },
   {
     "id": 692,
@@ -11564,18 +11550,18 @@
     "bttsRate": 43.5
   },
   {
-    "id": 276,
-    "name": "FKF Premier League",
-    "country": "Kenya",
+    "id": 355,
+    "name": "First League",
+    "country": "Montenegro",
     "type": "League",
-    "tier": 4,
+    "tier": 3,
     "season": 2026,
-    "played": 79,
-    "avgGoals": 2,
-    "over15Rate": 58.2,
-    "over25Rate": 38,
-    "over35Rate": 15.2,
-    "bttsRate": 48.1
+    "played": 84,
+    "avgGoals": 2.24,
+    "over15Rate": 58.3,
+    "over25Rate": 38.1,
+    "over35Rate": 22.6,
+    "bttsRate": 36.9
   },
   {
     "id": 570,
@@ -11590,6 +11576,20 @@
     "over25Rate": 38,
     "over35Rate": 14.8,
     "bttsRate": 40.7
+  },
+  {
+    "id": 415,
+    "name": "Championnat National",
+    "country": "Benin",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 90,
+    "avgGoals": 2.03,
+    "over15Rate": 63.3,
+    "over25Rate": 37.8,
+    "over35Rate": 12.2,
+    "bttsRate": 42.2
   },
   {
     "id": 681,
@@ -11634,6 +11634,20 @@
     "bttsRate": 25
   },
   {
+    "id": 584,
+    "name": "Premier League",
+    "country": "Libya",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 64,
+    "avgGoals": 2.36,
+    "over15Rate": 60.9,
+    "over25Rate": 37.5,
+    "over35Rate": 21.9,
+    "bttsRate": 34.4
+  },
+  {
     "id": 615,
     "name": "Rondoniense",
     "country": "Brazil",
@@ -11646,6 +11660,20 @@
     "over25Rate": 37.5,
     "over35Rate": 25,
     "bttsRate": 35.4
+  },
+  {
+    "id": 847,
+    "name": "Premier League",
+    "country": "Eswatini",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 56,
+    "avgGoals": 2.25,
+    "over15Rate": 58.9,
+    "over25Rate": 37.5,
+    "over35Rate": 21.4,
+    "bttsRate": 42.9
   },
   {
     "id": 1007,
@@ -11760,6 +11788,20 @@
     "bttsRate": 19.5
   },
   {
+    "id": 412,
+    "name": "Premier League",
+    "country": "Botswana",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 85,
+    "avgGoals": 2.31,
+    "over15Rate": 67.1,
+    "over25Rate": 36.5,
+    "over35Rate": 17.6,
+    "bttsRate": 51.8
+  },
+  {
     "id": 133,
     "name": "Primera D",
     "country": "Argentina",
@@ -11856,34 +11898,6 @@
     "over25Rate": 36.2,
     "over35Rate": 22.3,
     "bttsRate": 30.9
-  },
-  {
-    "id": 200,
-    "name": "Botola Pro",
-    "country": "Morocco",
-    "type": "League",
-    "tier": 3,
-    "season": 2026,
-    "played": 56,
-    "avgGoals": 2.23,
-    "over15Rate": 58.9,
-    "over25Rate": 35.7,
-    "over35Rate": 19.6,
-    "bttsRate": 48.2
-  },
-  {
-    "id": 412,
-    "name": "Premier League",
-    "country": "Botswana",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 84,
-    "avgGoals": 2.29,
-    "over15Rate": 66.7,
-    "over25Rate": 35.7,
-    "over35Rate": 16.7,
-    "bttsRate": 51.2
   },
   {
     "id": 535,
@@ -12012,6 +12026,20 @@
     "bttsRate": 37.6
   },
   {
+    "id": 200,
+    "name": "Botola Pro",
+    "country": "Morocco",
+    "type": "League",
+    "tier": 3,
+    "season": 2026,
+    "played": 58,
+    "avgGoals": 2.21,
+    "over15Rate": 58.6,
+    "over25Rate": 34.5,
+    "over35Rate": 19,
+    "bttsRate": 46.6
+  },
+  {
     "id": 277,
     "name": "Super League",
     "country": "Kenya",
@@ -12040,20 +12068,6 @@
     "bttsRate": 44.8
   },
   {
-    "id": 290,
-    "name": "Persian Gulf Pro League",
-    "country": "Iran",
-    "type": "League",
-    "tier": 3,
-    "season": 2026,
-    "played": 119,
-    "avgGoals": 2.03,
-    "over15Rate": 64.7,
-    "over25Rate": 33.6,
-    "over35Rate": 13.4,
-    "bttsRate": 41.2
-  },
-  {
     "id": 13,
     "name": "CONMEBOL Libertadores",
     "country": "World",
@@ -12080,6 +12094,20 @@
     "over25Rate": 33.3,
     "over35Rate": 16.7,
     "bttsRate": 16.7
+  },
+  {
+    "id": 290,
+    "name": "Persian Gulf Pro League",
+    "country": "Iran",
+    "type": "League",
+    "tier": 3,
+    "season": 2026,
+    "played": 120,
+    "avgGoals": 2.02,
+    "over15Rate": 65,
+    "over25Rate": 33.3,
+    "over35Rate": 13.3,
+    "bttsRate": 41.7
   },
   {
     "id": 458,
@@ -12398,10 +12426,10 @@
     "season": 2026,
     "played": 521,
     "avgGoals": 1.92,
-    "over15Rate": 55.1,
+    "over15Rate": 55.3,
     "over25Rate": 31.1,
     "over35Rate": 14.6,
-    "bttsRate": 33.4
+    "bttsRate": 33.6
   },
   {
     "id": 387,
@@ -12466,12 +12494,12 @@
     "type": "League",
     "tier": 4,
     "season": 2026,
-    "played": 88,
-    "avgGoals": 1.8,
-    "over15Rate": 48.9,
-    "over25Rate": 30.7,
-    "over35Rate": 12.5,
-    "bttsRate": 36.4
+    "played": 92,
+    "avgGoals": 1.79,
+    "over15Rate": 50,
+    "over25Rate": 30.4,
+    "over35Rate": 12,
+    "bttsRate": 37
   },
   {
     "id": 998,
@@ -12558,20 +12586,6 @@
     "bttsRate": 48.2
   },
   {
-    "id": 424,
-    "name": "Ligue 1",
-    "country": "Congo-DR",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 84,
-    "avgGoals": 1.75,
-    "over15Rate": 50,
-    "over25Rate": 28.6,
-    "over35Rate": 8.3,
-    "bttsRate": 35.7
-  },
-  {
     "id": 1018,
     "name": "Federation Cup",
     "country": "Lebanon",
@@ -12598,6 +12612,20 @@
     "over25Rate": 28.4,
     "over35Rate": 9.9,
     "bttsRate": 34.6
+  },
+  {
+    "id": 424,
+    "name": "Ligue 1",
+    "country": "Congo-DR",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 85,
+    "avgGoals": 1.75,
+    "over15Rate": 49.4,
+    "over25Rate": 28.2,
+    "over35Rate": 8.2,
+    "bttsRate": 35.3
   },
   {
     "id": 608,
@@ -12656,20 +12684,6 @@
     "bttsRate": 36.6
   },
   {
-    "id": 363,
-    "name": "Premier League",
-    "country": "Ethiopia",
-    "type": "League",
-    "tier": 4,
-    "season": 2026,
-    "played": 56,
-    "avgGoals": 1.82,
-    "over15Rate": 55.4,
-    "over25Rate": 26.8,
-    "over35Rate": 12.5,
-    "bttsRate": 42.9
-  },
-  {
     "id": 598,
     "name": "Première Division",
     "country": "Mali",
@@ -12682,6 +12696,20 @@
     "over25Rate": 26.5,
     "over35Rate": 11.8,
     "bttsRate": 44.1
+  },
+  {
+    "id": 363,
+    "name": "Premier League",
+    "country": "Ethiopia",
+    "type": "League",
+    "tier": 4,
+    "season": 2026,
+    "played": 58,
+    "avgGoals": 1.79,
+    "over15Rate": 53.4,
+    "over25Rate": 25.9,
+    "over35Rate": 12.1,
+    "bttsRate": 41.4
   },
   {
     "id": 583,
@@ -12718,11 +12746,11 @@
     "type": "League",
     "tier": 3,
     "season": 2026,
-    "played": 77,
-    "avgGoals": 1.94,
-    "over15Rate": 55.8,
-    "over25Rate": 23.4,
-    "over35Rate": 15.6,
+    "played": 80,
+    "avgGoals": 1.91,
+    "over15Rate": 56.3,
+    "over25Rate": 22.5,
+    "over35Rate": 15,
     "bttsRate": 33.8
   },
   {

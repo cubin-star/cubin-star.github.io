@@ -1,9 +1,9 @@
 {
   "version": 1,
   "createdFrom": "league-goals.json",
-  "lastSuccessfulUpdate": "2026-11-30T03:14:20.748Z",
-  "lastMode": "weekly",
-  "lastProcessedDate": "2026-11-29",
+  "lastSuccessfulUpdate": "2026-12-01T02:25:35.070Z",
+  "lastMode": "monthly",
+  "lastProcessedDate": "2026-11-30",
   "leagues": {
     "1": {
       "id": 1,
@@ -96,7 +96,7 @@
       "type": "Cup",
       "tier": 1,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-17",
+      "seasonEnd": "2027-03-30",
       "lastFixtureDate": "2026-11-17",
       "status": "active",
       "seasons": {
@@ -170,17 +170,17 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-17",
+      "seasonEnd": "2026-12-13",
       "lastFixtureDate": "2026-11-19",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 869,
-          "goals": 2486,
-          "o15": 672,
-          "o25": 471,
-          "o35": 277,
-          "btts": 429
+          "played": 877,
+          "goals": 2504,
+          "o15": 675,
+          "o25": 473,
+          "o35": 278,
+          "btts": 431
         }
       }
     },
@@ -364,7 +364,7 @@
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 80,
+          "played": 81,
           "goals": 204,
           "o15": 56,
           "o25": 37,
@@ -527,7 +527,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2023-07-04",
+      "seasonEnd": "2026-11-17",
       "lastFixtureDate": "2026-11-17",
       "status": "active",
       "seasons": {
@@ -708,12 +708,12 @@
       "status": "active",
       "seasons": {
         "2027": {
-          "played": 108,
-          "goals": 278,
-          "o15": 80,
-          "o25": 50,
-          "o35": 31,
-          "btts": 52
+          "played": 107,
+          "goals": 274,
+          "o15": 79,
+          "o25": 49,
+          "o35": 30,
+          "btts": 51
         }
       }
     },
@@ -850,7 +850,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-09",
+      "seasonEnd": "2026-12-05",
       "lastFixtureDate": "2026-11-08",
       "status": "active",
       "seasons": {
@@ -871,7 +871,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-24",
+      "seasonEnd": "2026-12-08",
       "lastFixtureDate": "2026-11-25",
       "status": "active",
       "seasons": {
@@ -892,7 +892,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2026-12-12",
       "lastFixtureDate": "2026-11-14",
       "status": "active",
       "seasons": {
@@ -913,7 +913,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-12-14",
+      "seasonEnd": "2026-12-15",
       "lastFixtureDate": "2026-10-29",
       "status": "active",
       "seasons": {
@@ -1124,16 +1124,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-04-17",
-      "lastFixtureDate": "2026-11-28",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 206,
-          "goals": 698,
+          "played": 207,
+          "goals": 704,
           "o15": 177,
           "o25": 139,
-          "o35": 95,
-          "btts": 125
+          "o35": 96,
+          "btts": 126
         }
       }
     },
@@ -1270,7 +1270,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -1384,7 +1384,7 @@
       "type": "League",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-12-02",
+      "seasonEnd": "2026-12-03",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -1405,7 +1405,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2026-11-28",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -1426,7 +1426,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-12-06",
       "lastFixtureDate": "2026-11-07",
       "status": "active",
       "seasons": {
@@ -1489,9 +1489,9 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-07",
+      "seasonEnd": "2027-02-06",
       "lastFixtureDate": "2026-03-07",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 34,
@@ -1573,7 +1573,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-28",
+      "seasonEnd": "2026-12-02",
       "lastFixtureDate": "2026-10-28",
       "status": "active",
       "seasons": {
@@ -1741,7 +1741,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-29",
+      "seasonEnd": "2026-12-17",
       "lastFixtureDate": "2026-10-29",
       "status": "active",
       "seasons": {
@@ -1784,16 +1784,16 @@
       "tier": 1,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-16",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 105,
-          "goals": 275,
-          "o15": 76,
-          "o25": 55,
-          "o35": 32,
-          "btts": 50
+          "played": 107,
+          "goals": 281,
+          "o15": 78,
+          "o25": 56,
+          "o35": 33,
+          "btts": 51
         }
       }
     },
@@ -1805,11 +1805,11 @@
       "tier": 2,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-16",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 104,
+          "played": 105,
           "goals": 264,
           "o15": 76,
           "o25": 52,
@@ -1825,7 +1825,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-21",
+      "seasonEnd": "2026-12-16",
       "lastFixtureDate": "2026-11-22",
       "status": "active",
       "seasons": {
@@ -1930,7 +1930,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-15",
+      "seasonEnd": "2027-03-28",
       "lastFixtureDate": "2026-11-15",
       "status": "active",
       "seasons": {
@@ -1973,13 +1973,13 @@
       "tier": 1,
       "currentSeason": 2026,
       "seasonEnd": "2026-12-13",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 223,
-          "goals": 753,
-          "o15": 195,
+          "played": 224,
+          "goals": 755,
+          "o15": 196,
           "o25": 145,
           "o35": 90,
           "btts": 136
@@ -1993,7 +1993,7 @@
       "type": "League",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -2036,12 +2036,12 @@
       "tier": 1,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-22",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 141,
-          "goals": 413,
+          "played": 142,
+          "goals": 414,
           "o15": 116,
           "o25": 85,
           "o35": 45,
@@ -2057,16 +2057,16 @@
       "tier": 2,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-29",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 143,
-          "goals": 385,
-          "o15": 109,
-          "o25": 71,
+          "played": 144,
+          "goals": 388,
+          "o15": 110,
+          "o25": 72,
           "o35": 37,
-          "btts": 79
+          "btts": 80
         }
       }
     },
@@ -2077,7 +2077,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-28",
+      "seasonEnd": "2026-12-02",
       "lastFixtureDate": "2026-11-25",
       "status": "active",
       "seasons": {
@@ -2172,7 +2172,7 @@
       "country": "Wales",
       "type": "Cup",
       "tier": 3,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2026-12-12",
       "currentSeason": 2026
     },
     "113": {
@@ -2203,7 +2203,7 @@
       "type": "League",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-07",
+      "seasonEnd": "2026-11-28",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -2246,16 +2246,16 @@
       "tier": 1,
       "currentSeason": 2026,
       "seasonEnd": "2027-03-21",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 95,
-          "goals": 286,
-          "o15": 78,
-          "o25": 53,
+          "played": 96,
+          "goals": 289,
+          "o15": 79,
+          "o25": 54,
           "o35": 35,
-          "btts": 56
+          "btts": 57
         }
       }
     },
@@ -2413,7 +2413,7 @@
       "type": "League",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -2434,7 +2434,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-31",
+      "seasonEnd": "2026-12-12",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -2455,7 +2455,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-25",
+      "seasonEnd": "2026-12-02",
       "lastFixtureDate": "2026-11-14",
       "status": "active",
       "seasons": {
@@ -2476,7 +2476,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-24",
+      "seasonEnd": "2026-12-05",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -2497,7 +2497,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-28",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -2539,17 +2539,17 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
         "2026": {
           "played": 521,
-          "goals": 998,
-          "o15": 287,
+          "goals": 1000,
+          "o15": 288,
           "o25": 162,
           "o35": 76,
-          "btts": 174
+          "btts": 175
         }
       }
     },
@@ -2561,16 +2561,16 @@
       "tier": 1,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-30",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 128,
-          "goals": 397,
-          "o15": 108,
-          "o25": 77,
+          "played": 130,
+          "goals": 401,
+          "o15": 109,
+          "o25": 78,
           "o35": 41,
-          "btts": 69
+          "btts": 70
         }
       }
     },
@@ -2582,16 +2582,16 @@
       "tier": 2,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-14",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 139,
-          "goals": 370,
-          "o15": 110,
-          "o25": 69,
+          "played": 140,
+          "goals": 373,
+          "o15": 111,
+          "o25": 70,
           "o35": 37,
-          "btts": 80
+          "btts": 81
         }
       }
     },
@@ -2602,7 +2602,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-12-02",
+      "seasonEnd": "2027-01-26",
       "lastFixtureDate": "2026-09-15",
       "status": "active",
       "seasons": {
@@ -2645,11 +2645,11 @@
       "tier": 1,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-30",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 138,
+          "played": 139,
           "goals": 408,
           "o15": 105,
           "o25": 78,
@@ -2666,16 +2666,16 @@
       "tier": 2,
       "currentSeason": 2026,
       "seasonEnd": "2027-06-06",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 172,
-          "goals": 467,
-          "o15": 130,
-          "o25": 88,
-          "o35": 55,
-          "btts": 90
+          "played": 173,
+          "goals": 471,
+          "o15": 131,
+          "o25": 89,
+          "o35": 56,
+          "btts": 91
         }
       }
     },
@@ -2686,7 +2686,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-13",
+      "seasonEnd": "2026-12-02",
       "lastFixtureDate": "2026-11-18",
       "status": "active",
       "seasons": {
@@ -2980,7 +2980,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -3127,7 +3127,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-07",
+      "seasonEnd": "2026-11-21",
       "lastFixtureDate": "2026-11-22",
       "status": "active",
       "seasons": {
@@ -3148,7 +3148,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-22",
+      "seasonEnd": "2026-12-06",
       "lastFixtureDate": "2026-11-20",
       "status": "active",
       "seasons": {
@@ -3191,16 +3191,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-29",
-      "lastFixtureDate": "2026-11-28",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 155,
-          "goals": 433,
-          "o15": 118,
-          "o25": 77,
+          "played": 156,
+          "goals": 436,
+          "o15": 119,
+          "o25": 78,
           "o35": 47,
-          "btts": 80
+          "btts": 81
         }
       }
     },
@@ -3211,7 +3211,7 @@
       "type": "Cup",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-16",
+      "seasonEnd": "2026-12-12",
       "lastFixtureDate": "2026-10-19",
       "status": "active",
       "seasons": {
@@ -3259,11 +3259,11 @@
       "seasons": {
         "2026": {
           "played": 67,
-          "goals": 228,
-          "o15": 54,
+          "goals": 226,
+          "o15": 53,
           "o25": 44,
           "o35": 33,
-          "btts": 39
+          "btts": 38
         }
       }
     },
@@ -3295,7 +3295,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-28",
+      "seasonEnd": "2026-12-06",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -3379,7 +3379,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-03",
+      "seasonEnd": "2027-01-12",
       "lastFixtureDate": "2026-11-24",
       "status": "active",
       "seasons": {
@@ -3442,7 +3442,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-31",
+      "seasonEnd": "2026-12-13",
       "lastFixtureDate": "2026-11-01",
       "status": "active",
       "seasons": {
@@ -3464,16 +3464,16 @@
       "tier": 3,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-29",
-      "lastFixtureDate": "2026-11-23",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 77,
-          "goals": 149,
-          "o15": 43,
+          "played": 80,
+          "goals": 153,
+          "o15": 45,
           "o25": 18,
           "o35": 12,
-          "btts": 26
+          "btts": 27
         }
       }
     },
@@ -3484,7 +3484,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-10",
+      "seasonEnd": "2026-12-05",
       "lastFixtureDate": "2026-11-21",
       "status": "active",
       "seasons": {
@@ -3503,7 +3503,7 @@
       "seasons": {
         "2026": {
           "played": 30,
-          "goals": 84,
+          "goals": 83,
           "o15": 25,
           "o25": 18,
           "o35": 8,
@@ -3736,14 +3736,14 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
-      "lastFixtureDate": "2026-11-27",
+      "seasonEnd": "2026-12-13",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 56,
-          "goals": 125,
-          "o15": 33,
+          "played": 58,
+          "goals": 128,
+          "o15": 34,
           "o25": 20,
           "o35": 11,
           "btts": 27
@@ -3800,16 +3800,16 @@
       "tier": 1,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-23",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 115,
-          "goals": 350,
-          "o15": 90,
+          "played": 117,
+          "goals": 353,
+          "o15": 91,
           "o25": 70,
           "o35": 38,
-          "btts": 55
+          "btts": 56
         }
       }
     },
@@ -3862,7 +3862,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-28",
+      "seasonEnd": "2026-12-02",
       "lastFixtureDate": "2026-11-04",
       "status": "active",
       "seasons": {
@@ -3925,7 +3925,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-12-01",
+      "seasonEnd": "2026-12-03",
       "lastFixtureDate": "2026-10-18",
       "status": "active",
       "seasons": {
@@ -4156,7 +4156,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-28",
+      "seasonEnd": "2027-02-10",
       "lastFixtureDate": "2026-10-29",
       "status": "active",
       "seasons": {
@@ -4471,7 +4471,7 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-12",
+      "seasonEnd": "2026-12-03",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -4492,7 +4492,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-15",
+      "seasonEnd": "2026-11-28",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -4513,7 +4513,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-22",
+      "seasonEnd": "2026-11-18",
       "lastFixtureDate": "2026-11-18",
       "status": "active",
       "seasons": {
@@ -4535,16 +4535,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2026-12-13",
-      "lastFixtureDate": "2026-11-28",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 299,
-          "goals": 702,
-          "o15": 203,
-          "o25": 126,
-          "o35": 58,
-          "btts": 144
+          "played": 300,
+          "goals": 706,
+          "o15": 204,
+          "o25": 127,
+          "o35": 59,
+          "btts": 145
         }
       }
     },
@@ -4765,7 +4765,7 @@
       "type": "League",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -4786,7 +4786,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-02",
+      "seasonEnd": "2026-11-21",
       "lastFixtureDate": "2026-11-14",
       "status": "active",
       "seasons": {
@@ -4933,17 +4933,17 @@
       "type": "League",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-23",
-      "lastFixtureDate": "2026-11-29",
+      "seasonEnd": "2026-11-30",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 159,
-          "goals": 470,
-          "o15": 126,
-          "o25": 82,
-          "o35": 53,
-          "btts": 93
+          "played": 161,
+          "goals": 479,
+          "o15": 128,
+          "o25": 84,
+          "o35": 55,
+          "btts": 95
         }
       }
     },
@@ -4954,7 +4954,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-30",
+      "seasonEnd": "2026-11-28",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -5017,7 +5017,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
+      "seasonEnd": "2026-11-28",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -5038,7 +5038,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-04",
+      "seasonEnd": "2026-12-10",
       "lastFixtureDate": "2026-11-24",
       "status": "active",
       "seasons": {
@@ -5059,7 +5059,7 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-02",
+      "seasonEnd": "2026-11-27",
       "lastFixtureDate": "2026-11-23",
       "status": "active",
       "seasons": {
@@ -5080,7 +5080,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
+      "seasonEnd": "2026-12-05",
       "lastFixtureDate": "2026-11-25",
       "status": "active",
       "seasons": {
@@ -5123,14 +5123,14 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-23",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 119,
-          "goals": 337,
-          "o15": 92,
-          "o25": 67,
+          "played": 120,
+          "goals": 340,
+          "o15": 93,
+          "o25": 68,
           "o35": 34,
           "btts": 65
         }
@@ -5186,16 +5186,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-01-31",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 107,
-          "goals": 325,
-          "o15": 87,
-          "o25": 65,
-          "o35": 38,
-          "btts": 61
+          "played": 109,
+          "goals": 332,
+          "o15": 89,
+          "o25": 67,
+          "o35": 39,
+          "btts": 62
         }
       }
     },
@@ -5207,16 +5207,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-16",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 79,
-          "goals": 158,
-          "o15": 46,
-          "o25": 30,
-          "o35": 12,
-          "btts": 38
+          "played": 83,
+          "goals": 168,
+          "o15": 49,
+          "o25": 32,
+          "o35": 14,
+          "btts": 40
         }
       }
     },
@@ -5227,8 +5227,8 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-26",
-      "lastFixtureDate": "2026-11-29",
+      "seasonEnd": "2026-12-06",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2025": {
@@ -5241,11 +5241,11 @@
           "approx": true
         },
         "2026": {
-          "played": 17,
-          "goals": 39,
-          "o15": 10,
-          "o25": 9,
-          "o35": 3,
+          "played": 19,
+          "goals": 44,
+          "o15": 11,
+          "o25": 10,
+          "o35": 4,
           "btts": 6
         }
       }
@@ -5299,7 +5299,7 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2026-12-05",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -5320,7 +5320,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
+      "seasonEnd": "2026-12-09",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -5342,16 +5342,16 @@
       "tier": 1,
       "currentSeason": 2026,
       "seasonEnd": "2027-03-13",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 135,
-          "goals": 360,
-          "o15": 95,
-          "o25": 64,
-          "o35": 45,
-          "btts": 64
+          "played": 136,
+          "goals": 364,
+          "o15": 96,
+          "o25": 65,
+          "o35": 46,
+          "btts": 65
         }
       }
     },
@@ -5363,16 +5363,16 @@
       "tier": 2,
       "currentSeason": 2026,
       "seasonEnd": "2027-03-13",
-      "lastFixtureDate": "2026-11-28",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 163,
-          "goals": 481,
-          "o15": 130,
-          "o25": 92,
-          "o35": 56,
-          "btts": 86
+          "played": 165,
+          "goals": 488,
+          "o15": 132,
+          "o25": 94,
+          "o35": 57,
+          "btts": 88
         }
       }
     },
@@ -5405,16 +5405,16 @@
       "tier": 1,
       "currentSeason": 2026,
       "seasonEnd": "2027-04-03",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 118,
-          "goals": 309,
-          "o15": 87,
-          "o25": 58,
-          "o35": 31,
-          "btts": 52
+          "played": 119,
+          "goals": 314,
+          "o15": 88,
+          "o25": 59,
+          "o35": 32,
+          "btts": 53
         }
       }
     },
@@ -5488,17 +5488,17 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
-      "lastFixtureDate": "2026-11-28",
+      "seasonEnd": "2026-12-25",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 119,
-          "goals": 241,
-          "o15": 77,
+          "played": 120,
+          "goals": 243,
+          "o15": 78,
           "o25": 40,
           "o35": 16,
-          "btts": 49
+          "btts": 50
         }
       }
     },
@@ -5509,17 +5509,17 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-24",
-      "lastFixtureDate": "2026-11-24",
+      "seasonEnd": "2026-12-23",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 88,
-          "goals": 158,
-          "o15": 43,
-          "o25": 27,
+          "played": 92,
+          "goals": 165,
+          "o15": 46,
+          "o25": 28,
           "o35": 11,
-          "btts": 32
+          "btts": 34
         }
       }
     },
@@ -5636,16 +5636,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-04-25",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 116,
-          "goals": 330,
-          "o15": 90,
+          "played": 117,
+          "goals": 332,
+          "o15": 91,
           "o25": 61,
           "o35": 35,
-          "btts": 60
+          "btts": 61
         }
       }
     },
@@ -5667,7 +5667,7 @@
       "country": "Thailand",
       "type": "Cup",
       "tier": 4,
-      "seasonEnd": "2026-10-21",
+      "seasonEnd": "2027-02-03",
       "currentSeason": 2026
     },
     "299": {
@@ -5677,7 +5677,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-22",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -5698,7 +5698,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-12-06",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -5719,7 +5719,7 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-12-30",
+      "seasonEnd": "2027-02-21",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -5740,7 +5740,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-15",
+      "seasonEnd": "2027-01-12",
       "lastFixtureDate": "2026-11-15",
       "status": "active",
       "seasons": {
@@ -5782,7 +5782,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-28",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -5803,7 +5803,7 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-12-03",
+      "seasonEnd": "2027-04-09",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -5824,17 +5824,17 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2027-01-16",
-      "lastFixtureDate": "2026-11-26",
+      "seasonEnd": "2027-03-18",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 42,
-          "goals": 116,
-          "o15": 32,
-          "o25": 21,
-          "o35": 12,
-          "btts": 20
+          "played": 44,
+          "goals": 124,
+          "o15": 34,
+          "o25": 23,
+          "o35": 14,
+          "btts": 22
         }
       }
     },
@@ -5867,16 +5867,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-01-05",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 106,
-          "goals": 267,
-          "o15": 74,
-          "o25": 45,
-          "o35": 29,
-          "btts": 54
+          "played": 109,
+          "goals": 275,
+          "o15": 76,
+          "o25": 46,
+          "o35": 30,
+          "btts": 56
         }
       }
     },
@@ -6003,7 +6003,7 @@
       "country": "Bosnia",
       "type": "Cup",
       "tier": 3,
-      "seasonEnd": "2026-10-28",
+      "seasonEnd": "2027-01-30",
       "currentSeason": 2026
     },
     "315": {
@@ -6077,13 +6077,13 @@
       "tier": 2,
       "currentSeason": 2026,
       "seasonEnd": "2027-03-06",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 76,
-          "goals": 217,
-          "o15": 59,
+          "played": 77,
+          "goals": 219,
+          "o15": 60,
           "o25": 44,
           "o35": 27,
           "btts": 45
@@ -6150,7 +6150,7 @@
       "country": "Cyprus",
       "type": "Cup",
       "tier": 3,
-      "seasonEnd": "2026-10-14",
+      "seasonEnd": "2026-11-25",
       "currentSeason": 2026
     },
     "322": {
@@ -6160,12 +6160,12 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-27",
-      "lastFixtureDate": "2026-11-29",
+      "seasonEnd": "2026-12-01",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 70,
+          "played": 71,
           "goals": 203,
           "o15": 56,
           "o25": 38,
@@ -6181,15 +6181,15 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2027-01-17",
-      "lastFixtureDate": "2026-11-29",
+      "seasonEnd": "2027-04-18",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 38,
-          "goals": 105,
-          "o15": 30,
-          "o25": 18,
+          "played": 39,
+          "goals": 108,
+          "o15": 31,
+          "o25": 19,
           "o35": 10,
           "btts": 23
         }
@@ -6202,8 +6202,8 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2027-01-10",
-      "lastFixtureDate": "2026-11-29",
+      "seasonEnd": "2027-03-20",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2025": {
@@ -6216,12 +6216,12 @@
           "approx": true
         },
         "2026": {
-          "played": 26,
-          "goals": 81,
-          "o15": 22,
-          "o25": 17,
-          "o35": 10,
-          "btts": 19
+          "played": 28,
+          "goals": 88,
+          "o15": 24,
+          "o25": 19,
+          "o35": 11,
+          "btts": 21
         }
       }
     },
@@ -6254,16 +6254,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2026-12-05",
-      "lastFixtureDate": "2026-11-26",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 170,
-          "goals": 413,
-          "o15": 120,
-          "o25": 75,
-          "o35": 36,
-          "btts": 86
+          "played": 175,
+          "goals": 426,
+          "o15": 123,
+          "o25": 78,
+          "o35": 38,
+          "btts": 89
         }
       }
     },
@@ -6275,16 +6275,16 @@
       "tier": 3,
       "currentSeason": 2026,
       "seasonEnd": "2026-12-05",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 171,
-          "goals": 457,
-          "o15": 126,
-          "o25": 92,
-          "o35": 45,
-          "btts": 96
+          "played": 173,
+          "goals": 468,
+          "o15": 128,
+          "o25": 94,
+          "o35": 46,
+          "btts": 98
         }
       }
     },
@@ -6295,7 +6295,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-28",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -6316,7 +6316,7 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-07",
+      "seasonEnd": "2026-11-28",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -6338,16 +6338,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-30",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 47,
-          "goals": 152,
-          "o15": 39,
-          "o25": 30,
-          "o35": 17,
-          "btts": 25
+          "played": 49,
+          "goals": 163,
+          "o15": 41,
+          "o25": 32,
+          "o35": 19,
+          "btts": 27
         }
       }
     },
@@ -6358,7 +6358,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-19",
+      "seasonEnd": "2027-05-06",
       "lastFixtureDate": "2026-11-04",
       "status": "active",
       "seasons": {
@@ -6421,7 +6421,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-22",
+      "seasonEnd": "2026-12-06",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -6442,7 +6442,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2027,
-      "seasonEnd": "2026-12-25",
+      "seasonEnd": "2027-05-09",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -6485,15 +6485,15 @@
       "tier": 3,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-28",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 87,
-          "goals": 256,
-          "o15": 71,
-          "o25": 52,
-          "o35": 25,
+          "played": 89,
+          "goals": 266,
+          "o15": 73,
+          "o25": 54,
+          "o35": 27,
           "btts": 42
         }
       }
@@ -6526,7 +6526,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-12-04",
+      "seasonEnd": "2026-12-07",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -6610,7 +6610,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2027-06-05",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -6652,7 +6652,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2027-06-12",
       "lastFixtureDate": "2026-11-15",
       "status": "active",
       "seasons": {
@@ -6673,7 +6673,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2027-06-12",
       "lastFixtureDate": "2026-11-14",
       "status": "active",
       "seasons": {
@@ -6694,7 +6694,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2027-06-12",
       "lastFixtureDate": "2026-11-15",
       "status": "active",
       "seasons": {
@@ -6758,16 +6758,16 @@
       "tier": 3,
       "currentSeason": 2026,
       "seasonEnd": "2026-12-09",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 83,
-          "goals": 186,
-          "o15": 48,
+          "played": 84,
+          "goals": 188,
+          "o15": 49,
           "o25": 32,
           "o35": 19,
-          "btts": 30
+          "btts": 31
         }
       }
     },
@@ -6799,7 +6799,7 @@
       "type": "League",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-30",
+      "seasonEnd": "2026-11-07",
       "lastFixtureDate": "2026-11-07",
       "status": "active",
       "seasons": {
@@ -6883,7 +6883,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-22",
       "lastFixtureDate": "2026-11-22",
       "status": "active",
       "seasons": {
@@ -6904,7 +6904,7 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-07",
+      "seasonEnd": "2026-11-21",
       "lastFixtureDate": "2026-11-21",
       "status": "active",
       "seasons": {
@@ -6926,12 +6926,12 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-05-29",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 56,
-          "goals": 102,
+          "played": 58,
+          "goals": 104,
           "o15": 31,
           "o25": 15,
           "o35": 7,
@@ -6967,7 +6967,7 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-14",
       "lastFixtureDate": "2026-11-14",
       "status": "active",
       "seasons": {
@@ -7072,7 +7072,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-21",
+      "seasonEnd": "2026-11-28",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -7325,16 +7325,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-03-19",
-      "lastFixtureDate": "2026-11-27",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 109,
-          "goals": 342,
-          "o15": 87,
-          "o25": 68,
-          "o35": 43,
-          "btts": 60
+          "played": 112,
+          "goals": 356,
+          "o15": 90,
+          "o25": 71,
+          "o35": 45,
+          "btts": 61
         }
       }
     },
@@ -7346,16 +7346,16 @@
       "tier": 2,
       "currentSeason": 2026,
       "seasonEnd": "2027-03-06",
-      "lastFixtureDate": "2026-11-28",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 76,
-          "goals": 223,
-          "o15": 60,
-          "o25": 43,
-          "o35": 25,
-          "btts": 44
+          "played": 77,
+          "goals": 228,
+          "o15": 61,
+          "o25": 45,
+          "o35": 26,
+          "btts": 43
         }
       }
     },
@@ -7408,7 +7408,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -7429,7 +7429,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-28",
+      "seasonEnd": "2026-12-31",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -7555,7 +7555,7 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-31",
+      "seasonEnd": "2026-12-12",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -7618,7 +7618,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-02",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -7723,7 +7723,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-22",
       "lastFixtureDate": "2026-11-25",
       "status": "active",
       "seasons": {
@@ -7744,8 +7744,8 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2027,
-      "seasonEnd": "2026-06-10",
-      "lastFixtureDate": "2026-11-29",
+      "seasonEnd": "2026-12-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
@@ -7757,12 +7757,12 @@
           "btts": 64
         },
         "2027": {
-          "played": 19,
-          "goals": 52,
-          "o15": 16,
-          "o25": 9,
-          "o35": 5,
-          "btts": 10
+          "played": 28,
+          "goals": 72,
+          "o15": 22,
+          "o25": 13,
+          "o35": 6,
+          "btts": 14
         }
       }
     },
@@ -7784,7 +7784,7 @@
       "country": "Senegal",
       "type": "League",
       "tier": 4,
-      "seasonEnd": "2026-11-02",
+      "seasonEnd": "2026-11-28",
       "currentSeason": 2026
     },
     "404": {
@@ -7942,7 +7942,7 @@
       "tier": 4,
       "currentSeason": 2027,
       "seasonEnd": "2027-05-16",
-      "lastFixtureDate": "2026-11-28",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
@@ -7955,12 +7955,12 @@
           "approx": true
         },
         "2027": {
-          "played": 43,
-          "goals": 125,
-          "o15": 38,
-          "o25": 26,
-          "o35": 15,
-          "btts": 27
+          "played": 46,
+          "goals": 138,
+          "o15": 41,
+          "o25": 29,
+          "o35": 17,
+          "btts": 30
         }
       }
     },
@@ -7976,12 +7976,12 @@
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 84,
-          "goals": 192,
-          "o15": 56,
-          "o25": 30,
-          "o35": 14,
-          "btts": 43
+          "played": 85,
+          "goals": 196,
+          "o15": 57,
+          "o25": 31,
+          "o35": 15,
+          "btts": 44
         }
       }
     },
@@ -8014,16 +8014,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-06-06",
-      "lastFixtureDate": "2026-11-28",
+      "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 86,
-          "goals": 176,
-          "o15": 55,
-          "o25": 33,
+          "played": 90,
+          "goals": 183,
+          "o15": 57,
+          "o25": 34,
           "o35": 11,
-          "btts": 37
+          "btts": 38
         }
       }
     },
@@ -8055,7 +8055,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-29",
+      "seasonEnd": "2026-12-27",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -8118,7 +8118,7 @@
       "type": "Cup",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-27",
+      "seasonEnd": "2026-12-01",
       "lastFixtureDate": "2026-10-29",
       "status": "active",
       "seasons": {
@@ -8149,7 +8149,7 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2026-12-22",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2025": {
@@ -8162,12 +8162,12 @@
           "approx": true
         },
         "2026": {
-          "played": 26,
-          "goals": 101,
-          "o15": 23,
-          "o25": 17,
-          "o35": 14,
-          "btts": 18
+          "played": 27,
+          "goals": 107,
+          "o15": 24,
+          "o25": 18,
+          "o35": 15,
+          "btts": 19
         }
       }
     },
@@ -8183,12 +8183,12 @@
       "status": "inactive",
       "seasons": {
         "2026": {
-          "played": 89,
-          "goals": 311,
-          "o15": 67,
-          "o25": 54,
-          "o35": 33,
-          "btts": 50
+          "played": 90,
+          "goals": 317,
+          "o15": 68,
+          "o25": 55,
+          "o35": 34,
+          "btts": 51
         }
       }
     },
@@ -8199,7 +8199,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
+      "seasonEnd": "2027-05-15",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -8217,15 +8217,15 @@
       "id": 424,
       "seasons": {
         "2026": {
-          "played": 84,
-          "goals": 147,
+          "played": 85,
+          "goals": 149,
           "o15": 42,
           "o25": 24,
           "o35": 7,
           "btts": 30
         }
       },
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "name": "Ligue 1",
       "country": "Congo-DR",
@@ -8242,13 +8242,13 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2026-12-28",
-      "lastFixtureDate": "2026-11-28",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 46,
-          "goals": 98,
-          "o15": 26,
+          "played": 47,
+          "goals": 100,
+          "o15": 27,
           "o25": 18,
           "o35": 10,
           "btts": 18
@@ -8267,12 +8267,12 @@
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 125,
-          "goals": 308,
-          "o15": 92,
-          "o25": 55,
+          "played": 126,
+          "goals": 311,
+          "o15": 93,
+          "o25": 56,
           "o35": 27,
-          "btts": 61
+          "btts": 62
         }
       }
     },
@@ -8561,12 +8561,12 @@
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 116,
-          "goals": 326,
-          "o15": 88,
-          "o25": 62,
+          "played": 117,
+          "goals": 329,
+          "o15": 89,
+          "o25": 63,
           "o35": 36,
-          "btts": 60
+          "btts": 61
         }
       }
     },
@@ -8583,11 +8583,11 @@
       "seasons": {
         "2026": {
           "played": 117,
-          "goals": 316,
-          "o15": 91,
+          "goals": 319,
+          "o15": 92,
           "o25": 63,
-          "o35": 36,
-          "btts": 54
+          "o35": 37,
+          "btts": 56
         }
       }
     },
@@ -8604,11 +8604,11 @@
       "seasons": {
         "2026": {
           "played": 117,
-          "goals": 336,
-          "o15": 94,
-          "o25": 62,
-          "o35": 34,
-          "btts": 60
+          "goals": 346,
+          "o15": 95,
+          "o25": 64,
+          "o35": 36,
+          "btts": 63
         }
       }
     },
@@ -8687,12 +8687,12 @@
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 115,
-          "goals": 296,
-          "o15": 84,
-          "o25": 49,
+          "played": 116,
+          "goals": 299,
+          "o15": 85,
+          "o25": 50,
           "o35": 29,
-          "btts": 55
+          "btts": 56
         }
       }
     },
@@ -8814,7 +8814,7 @@
       "seasons": {
         "2026": {
           "played": 117,
-          "goals": 310,
+          "goals": 309,
           "o15": 85,
           "o25": 56,
           "o35": 36,
@@ -8835,10 +8835,10 @@
       "seasons": {
         "2026": {
           "played": 117,
-          "goals": 300,
+          "goals": 305,
           "o15": 81,
-          "o25": 51,
-          "o35": 34,
+          "o25": 52,
+          "o35": 35,
           "btts": 53
         }
       }
@@ -8856,7 +8856,7 @@
       "seasons": {
         "2026": {
           "played": 117,
-          "goals": 341,
+          "goals": 342,
           "o15": 91,
           "o25": 72,
           "o35": 37,
@@ -9291,9 +9291,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-08",
+      "seasonEnd": "2027-02-14",
       "lastFixtureDate": "2026-03-08",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 71,
@@ -9333,7 +9333,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-07",
+      "seasonEnd": "2026-11-21",
       "lastFixtureDate": "2026-11-21",
       "status": "active",
       "seasons": {
@@ -9438,7 +9438,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-02",
+      "seasonEnd": "2026-11-15",
       "lastFixtureDate": "2026-11-15",
       "status": "active",
       "seasons": {
@@ -9502,16 +9502,16 @@
       "tier": 2,
       "currentSeason": 2026,
       "seasonEnd": "2027-04-11",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 103,
-          "goals": 241,
-          "o15": 72,
-          "o25": 42,
+          "played": 104,
+          "goals": 244,
+          "o15": 73,
+          "o25": 43,
           "o35": 19,
-          "btts": 47
+          "btts": 48
         }
       }
     },
@@ -9627,7 +9627,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-07",
+      "seasonEnd": "2027-01-16",
       "lastFixtureDate": "2026-11-08",
       "status": "active",
       "seasons": {
@@ -9648,7 +9648,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-28",
+      "seasonEnd": "2026-12-06",
       "lastFixtureDate": "2026-11-26",
       "status": "active",
       "seasons": {
@@ -9690,7 +9690,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2025-11-30",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -9782,9 +9782,9 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2025,
-      "seasonEnd": "2026-05-02",
+      "seasonEnd": "2026-12-01",
       "lastFixtureDate": "2026-05-02",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2025": {
           "played": 25,
@@ -9803,7 +9803,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-28",
+      "seasonEnd": "2026-12-12",
       "lastFixtureDate": "2026-11-21",
       "status": "active",
       "seasons": {
@@ -9959,9 +9959,9 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2025,
-      "seasonEnd": "2026-01-17",
+      "seasonEnd": "2027-01-02",
       "lastFixtureDate": "2026-01-17",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2025": {
           "played": 1,
@@ -10012,9 +10012,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-22",
+      "seasonEnd": "2027-02-27",
       "lastFixtureDate": "2026-03-22",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 34,
@@ -10054,9 +10054,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-21",
+      "seasonEnd": "2027-02-17",
       "lastFixtureDate": "2026-03-21",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 37,
@@ -10285,7 +10285,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2025,
-      "seasonEnd": "2026-11-18",
+      "seasonEnd": "2027-06-09",
       "lastFixtureDate": "2026-11-18",
       "status": "active",
       "seasons": {
@@ -10422,9 +10422,9 @@
       "type": "Cup",
       "tier": 3,
       "currentSeason": 2025,
-      "seasonEnd": "2026-01-31",
+      "seasonEnd": "2027-01-30",
       "lastFixtureDate": "2026-01-31",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2025": {
           "played": 1,
@@ -10496,9 +10496,9 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2025,
-      "seasonEnd": "2026-01-10",
+      "seasonEnd": "2027-01-04",
       "lastFixtureDate": "2026-01-10",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2025": {
           "played": 3,
@@ -10645,7 +10645,7 @@
       "country": "Northern-Ireland",
       "type": "Cup",
       "tier": 3,
-      "seasonEnd": "2026-11-24",
+      "seasonEnd": "2026-12-15",
       "currentSeason": 2026
     },
     "560": {
@@ -10739,7 +10739,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-12-13",
+      "seasonEnd": "2026-12-19",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -10786,9 +10786,9 @@
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 46,
-          "goals": 146,
-          "o15": 39,
+          "played": 47,
+          "goals": 148,
+          "o15": 40,
           "o25": 28,
           "o35": 17,
           "btts": 20
@@ -10802,7 +10802,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-04",
+      "seasonEnd": "2026-11-08",
       "lastFixtureDate": "2026-11-08",
       "status": "active",
       "seasons": {
@@ -10844,17 +10844,17 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-07",
+      "seasonEnd": "2026-11-27",
       "lastFixtureDate": "2026-11-27",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 126,
-          "goals": 316,
-          "o15": 86,
-          "o25": 51,
-          "o35": 33,
-          "btts": 62
+          "played": 130,
+          "goals": 324,
+          "o15": 87,
+          "o25": 52,
+          "o35": 35,
+          "btts": 63
         }
       }
     },
@@ -11117,7 +11117,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-07-01",
+      "seasonEnd": "2027-01-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -11130,12 +11130,12 @@
           "btts": 143
         },
         "2026": {
-          "played": 29,
-          "goals": 72,
-          "o15": 17,
-          "o25": 13,
-          "o35": 7,
-          "btts": 12
+          "played": 64,
+          "goals": 151,
+          "o15": 39,
+          "o25": 24,
+          "o35": 14,
+          "btts": 22
         }
       }
     },
@@ -11189,16 +11189,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2026-12-21",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 44,
-          "goals": 159,
-          "o15": 39,
-          "o25": 33,
-          "o35": 23,
-          "btts": 28
+          "played": 45,
+          "goals": 165,
+          "o15": 40,
+          "o25": 34,
+          "o35": 24,
+          "btts": 29
         }
       }
     },
@@ -11251,9 +11251,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-04-06",
+      "seasonEnd": "2026-12-04",
       "lastFixtureDate": "2026-03-29",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 130,
@@ -11398,7 +11398,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-02",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -11435,9 +11435,9 @@
         "2026": {
           "played": 120,
           "goals": 413,
-          "o15": 108,
+          "o15": 109,
           "o25": 87,
-          "o35": 49,
+          "o35": 48,
           "btts": 88
         }
       }
@@ -11513,9 +11513,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-22",
+      "seasonEnd": "2027-01-16",
       "lastFixtureDate": "2026-03-21",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 50,
@@ -11534,9 +11534,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-08",
+      "seasonEnd": "2027-02-21",
       "lastFixtureDate": "2026-03-08",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 67,
@@ -11555,9 +11555,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-07",
+      "seasonEnd": "2027-01-23",
       "lastFixtureDate": "2026-02-28",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 51,
@@ -11597,9 +11597,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-02-25",
+      "seasonEnd": "2027-02-14",
       "lastFixtureDate": "2026-03-01",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 36,
@@ -11640,9 +11640,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-21",
+      "seasonEnd": "2027-02-27",
       "lastFixtureDate": "2026-03-15",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 49,
@@ -11661,9 +11661,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-28",
+      "seasonEnd": "2027-02-20",
       "lastFixtureDate": "2026-03-28",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 58,
@@ -11703,9 +11703,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-28",
+      "seasonEnd": "2027-02-14",
       "lastFixtureDate": "2026-03-28",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 48,
@@ -11745,9 +11745,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-21",
+      "seasonEnd": "2027-02-20",
       "lastFixtureDate": "2026-03-21",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 34,
@@ -11777,7 +11777,7 @@
       "country": "Brazil",
       "type": "League",
       "tier": 4,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-29",
       "currentSeason": 2027
     },
     "623": {
@@ -11787,9 +11787,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-04-02",
+      "seasonEnd": "2027-02-24",
       "lastFixtureDate": "2026-04-02",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 54,
@@ -11850,9 +11850,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-08",
+      "seasonEnd": "2027-02-14",
       "lastFixtureDate": "2026-03-08",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 43,
@@ -11871,9 +11871,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-15",
+      "seasonEnd": "2027-02-06",
       "lastFixtureDate": "2026-03-15",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 67,
@@ -11892,9 +11892,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-08",
+      "seasonEnd": "2027-01-23",
       "lastFixtureDate": "2026-03-08",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 57,
@@ -11913,9 +11913,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-03-08",
+      "seasonEnd": "2027-02-17",
       "lastFixtureDate": "2026-03-01",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 50,
@@ -11934,9 +11934,9 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-04-05",
+      "seasonEnd": "2027-02-20",
       "lastFixtureDate": "2026-04-05",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 33,
@@ -12040,16 +12040,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2026-12-19",
-      "lastFixtureDate": "2026-11-25",
+      "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 105,
-          "goals": 310,
-          "o15": 73,
-          "o25": 55,
-          "o35": 36,
-          "btts": 38
+          "played": 109,
+          "goals": 323,
+          "o15": 78,
+          "o25": 58,
+          "o35": 37,
+          "btts": 41
         }
       }
     },
@@ -12060,7 +12060,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2027,
-      "seasonEnd": "2026-12-19",
+      "seasonEnd": "2027-05-08",
       "lastFixtureDate": "2026-11-28",
       "status": "active",
       "seasons": {
@@ -12260,9 +12260,9 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2025,
-      "seasonEnd": "2026-05-24",
+      "seasonEnd": "2027-01-10",
       "lastFixtureDate": "2026-05-23",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2025": {
           "played": 11,
@@ -12302,7 +12302,7 @@
       "type": "Cup",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-22",
+      "seasonEnd": "2026-11-04",
       "lastFixtureDate": "2026-11-04",
       "status": "active",
       "seasons": {
@@ -12407,17 +12407,17 @@
       "type": "League",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-04",
-      "lastFixtureDate": "2026-11-29",
+      "seasonEnd": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 71,
-          "goals": 184,
-          "o15": 48,
-          "o25": 37,
-          "o35": 20,
-          "btts": 31
+          "played": 73,
+          "goals": 191,
+          "o15": 50,
+          "o25": 39,
+          "o35": 21,
+          "btts": 32
         }
       }
     },
@@ -12617,7 +12617,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2027-06-05",
       "lastFixtureDate": "2026-11-17",
       "status": "active",
       "seasons": {
@@ -12806,7 +12806,7 @@
       "type": "Cup",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-18",
+      "seasonEnd": "2027-01-09",
       "lastFixtureDate": "2026-11-18",
       "status": "active",
       "seasons": {
@@ -12827,9 +12827,9 @@
       "type": "Cup",
       "tier": 3,
       "currentSeason": 2025,
-      "seasonEnd": "2025-12-28",
+      "seasonEnd": "2026-12-27",
       "lastFixtureDate": "2025-12-28",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2025": {
           "played": 1,
@@ -12869,7 +12869,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -12932,7 +12932,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-05-10",
+      "seasonEnd": "2027-01-10",
       "lastFixtureDate": "2026-11-19",
       "status": "active",
       "seasons": {
@@ -13045,7 +13045,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-26",
+      "seasonEnd": "2027-03-13",
       "lastFixtureDate": "2026-11-26",
       "status": "active",
       "seasons": {
@@ -13066,7 +13066,7 @@
       "type": "Cup",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-12-13",
       "lastFixtureDate": "2026-11-08",
       "status": "active",
       "seasons": {
@@ -13119,7 +13119,7 @@
       "country": "Montenegro",
       "type": "Cup",
       "tier": 3,
-      "seasonEnd": "2026-10-13",
+      "seasonEnd": "2027-02-10",
       "currentSeason": 2026
     },
     "726": {
@@ -13140,7 +13140,7 @@
       "country": "Oman",
       "type": "Cup",
       "tier": 4,
-      "seasonEnd": "2026-10-31",
+      "seasonEnd": "2026-11-29",
       "currentSeason": 2026
     },
     "727": {
@@ -13234,7 +13234,7 @@
       "type": "Cup",
       "tier": 2,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-28",
+      "seasonEnd": "2026-12-02",
       "lastFixtureDate": "2026-11-18",
       "status": "active",
       "seasons": {
@@ -13449,12 +13449,12 @@
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 121,
-          "goals": 422,
-          "o15": 108,
+          "played": 122,
+          "goals": 423,
+          "o15": 109,
           "o25": 83,
           "o35": 62,
-          "btts": 70
+          "btts": 71
         }
       }
     },
@@ -13471,10 +13471,10 @@
       "seasons": {
         "2026": {
           "played": 120,
-          "goals": 535,
+          "goals": 537,
           "o15": 111,
-          "o25": 94,
-          "o35": 79,
+          "o25": 95,
+          "o35": 80,
           "btts": 71
         }
       }
@@ -13492,11 +13492,11 @@
       "seasons": {
         "2026": {
           "played": 176,
-          "goals": 578,
-          "o15": 150,
-          "o25": 110,
+          "goals": 581,
+          "o15": 151,
+          "o25": 111,
           "o35": 71,
-          "btts": 103
+          "btts": 104
         }
       }
     },
@@ -13576,8 +13576,8 @@
       "seasons": {
         "2026": {
           "played": 102,
-          "goals": 283,
-          "o15": 81,
+          "goals": 285,
+          "o15": 82,
           "o25": 55,
           "o35": 28,
           "btts": 58
@@ -13633,9 +13633,9 @@
       "type": "Cup",
       "tier": 3,
       "currentSeason": 2025,
-      "seasonEnd": "2026-05-02",
+      "seasonEnd": "2026-12-05",
       "lastFixtureDate": "2026-05-02",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2025": {
           "played": 30,
@@ -13675,7 +13675,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-07",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-22",
       "status": "active",
       "seasons": {
@@ -13696,8 +13696,8 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-29",
-      "lastFixtureDate": "2026-11-26",
+      "seasonEnd": "2026-11-26",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2025": {
@@ -13710,12 +13710,12 @@
           "approx": true
         },
         "2026": {
-          "played": 98,
-          "goals": 290,
-          "o15": 77,
-          "o25": 57,
-          "o35": 33,
-          "btts": 57
+          "played": 105,
+          "goals": 311,
+          "o15": 82,
+          "o25": 60,
+          "o35": 36,
+          "btts": 60
         }
       }
     },
@@ -13726,7 +13726,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-27",
+      "seasonEnd": "2027-04-06",
       "lastFixtureDate": "2026-11-03",
       "status": "active",
       "seasons": {
@@ -14236,11 +14236,11 @@
       "seasons": {
         "2026": {
           "played": 90,
-          "goals": 344,
-          "o15": 77,
+          "goals": 345,
+          "o15": 78,
           "o25": 62,
           "o35": 43,
-          "btts": 53
+          "btts": 54
         }
       }
     },
@@ -14377,7 +14377,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2027-05-22",
       "lastFixtureDate": "2026-11-15",
       "status": "active",
       "seasons": {
@@ -14545,7 +14545,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-12-30",
+      "seasonEnd": "2026-12-09",
       "lastFixtureDate": "2026-11-24",
       "status": "active",
       "seasons": {
@@ -14739,11 +14739,11 @@
         },
         "2027": {
           "played": 35,
-          "goals": 80,
-          "o15": 22,
-          "o25": 15,
-          "o35": 7,
-          "btts": 18
+          "goals": 82,
+          "o15": 23,
+          "o25": 16,
+          "o35": 6,
+          "btts": 19
         }
       }
     },
@@ -14754,9 +14754,9 @@
       "type": "Cup",
       "tier": 3,
       "currentSeason": 2026,
-      "seasonEnd": "2026-02-25",
+      "seasonEnd": "2027-01-23",
       "lastFixtureDate": "2026-02-25",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 17,
@@ -14849,7 +14849,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-02-25",
+      "seasonEnd": "2027-02-16",
       "lastFixtureDate": "2026-11-22",
       "status": "active",
       "seasons": {
@@ -14878,9 +14878,9 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2025,
-      "seasonEnd": "2026-05-24",
+      "seasonEnd": "2026-12-19",
       "lastFixtureDate": "2026-05-23",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2025": {
           "played": 32,
@@ -15004,13 +15004,13 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
-      "lastFixtureDate": "2026-11-29",
+      "seasonEnd": "2026-11-30",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 137,
-          "goals": 285,
+          "played": 139,
+          "goals": 287,
           "o15": 83,
           "o25": 55,
           "o35": 20,
@@ -15267,7 +15267,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2025-12-21",
+      "seasonEnd": "2027-02-07",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -15338,14 +15338,14 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-25",
-      "lastFixtureDate": "2026-11-28",
+      "seasonEnd": "2026-11-29",
+      "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 53,
-          "goals": 122,
-          "o15": 32,
+          "played": 56,
+          "goals": 126,
+          "o15": 33,
           "o25": 21,
           "o35": 12,
           "btts": 24
@@ -15611,7 +15611,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-10",
+      "seasonEnd": "2026-11-19",
       "lastFixtureDate": "2026-11-21",
       "status": "active",
       "seasons": {
@@ -16052,7 +16052,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-04",
+      "seasonEnd": "2026-12-09",
       "lastFixtureDate": "2026-11-18",
       "status": "active",
       "seasons": {
@@ -16124,9 +16124,9 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2025,
-      "seasonEnd": "2026-05-24",
+      "seasonEnd": "2026-12-30",
       "lastFixtureDate": "2026-05-24",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2025": {
           "played": 40,
@@ -16366,7 +16366,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2025,
-      "seasonEnd": "2026-10-28",
+      "seasonEnd": "2026-12-02",
       "lastFixtureDate": "2026-11-06",
       "status": "active",
       "seasons": {
@@ -16492,17 +16492,17 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-06",
-      "lastFixtureDate": "2026-11-27",
+      "seasonEnd": "2026-11-19",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 53,
-          "goals": 147,
-          "o15": 41,
-          "o25": 27,
-          "o35": 14,
-          "btts": 22
+          "played": 54,
+          "goals": 151,
+          "o15": 42,
+          "o25": 28,
+          "o35": 15,
+          "btts": 23
         }
       }
     },
@@ -16645,7 +16645,7 @@
       "seasons": {
         "2026": {
           "played": 179,
-          "goals": 587,
+          "goals": 588,
           "o15": 151,
           "o25": 110,
           "o35": 78,
@@ -16703,16 +16703,16 @@
       "tier": 4,
       "currentSeason": 2026,
       "seasonEnd": "2027-04-25",
-      "lastFixtureDate": "2026-11-29",
+      "lastFixtureDate": "2026-11-30",
       "status": "active",
       "seasons": {
         "2026": {
-          "played": 158,
-          "goals": 412,
-          "o15": 121,
-          "o25": 75,
-          "o35": 41,
-          "btts": 88
+          "played": 160,
+          "goals": 419,
+          "o15": 123,
+          "o25": 76,
+          "o35": 42,
+          "btts": 89
         }
       }
     },
@@ -16944,7 +16944,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-25",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-29",
       "status": "active",
       "seasons": {
@@ -16965,7 +16965,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-05",
+      "seasonEnd": "2026-11-25",
       "lastFixtureDate": "2026-11-25",
       "status": "active",
       "seasons": {
@@ -17039,13 +17039,13 @@
       "country": "Gabon",
       "type": "League",
       "tier": 4,
-      "seasonEnd": "2026-10-11",
+      "seasonEnd": "2027-05-29",
       "currentSeason": 2026
     },
     "969": {
       "id": 969,
       "name": "Primeira Divisão",
-      "country": "Macao",
+      "country": "Macau",
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
@@ -18111,7 +18111,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-22",
       "status": "active",
       "seasons": {
@@ -18132,7 +18132,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2025-09-07",
+      "seasonEnd": "2026-11-17",
       "lastFixtureDate": "2026-11-17",
       "status": "active",
       "seasons": {
@@ -18221,12 +18221,12 @@
       "id": 1048,
       "seasons": {
         "2026": {
-          "played": 22,
-          "goals": 84,
-          "o15": 22,
-          "o25": 20,
+          "played": 23,
+          "goals": 87,
+          "o15": 23,
+          "o25": 21,
           "o35": 12,
-          "btts": 17
+          "btts": 18
         }
       },
       "lastFixtureDate": "2026-11-29",
@@ -18235,7 +18235,7 @@
       "country": "Antigua-And-Barbuda",
       "type": "League",
       "tier": 4,
-      "seasonEnd": "2026-10-30",
+      "seasonEnd": "2026-12-30",
       "currentSeason": 2026
     },
     "1049": {
@@ -18245,7 +18245,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-02",
+      "seasonEnd": "2027-02-01",
       "lastFixtureDate": "2026-11-02",
       "status": "active",
       "seasons": {
@@ -18389,7 +18389,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2025-11-22",
+      "seasonEnd": "2026-11-21",
       "lastFixtureDate": "2026-11-21",
       "status": "active",
       "seasons": {
@@ -18513,7 +18513,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-11",
+      "seasonEnd": "2026-11-26",
       "lastFixtureDate": "2026-11-26",
       "status": "active",
       "seasons": {
@@ -18860,9 +18860,9 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2025,
-      "seasonEnd": "2025-12-15",
+      "seasonEnd": "2026-12-17",
       "lastFixtureDate": "2026-03-18",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2025": {
           "played": 1,
@@ -18902,7 +18902,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-18",
+      "seasonEnd": "2026-12-02",
       "lastFixtureDate": "2026-11-25",
       "status": "active",
       "seasons": {
@@ -18986,9 +18986,9 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-01-25",
+      "seasonEnd": "2026-12-20",
       "lastFixtureDate": "2026-01-24",
-      "status": "inactive",
+      "status": "active",
       "seasons": {
         "2026": {
           "played": 2,
@@ -19007,7 +19007,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-08",
+      "seasonEnd": "2026-11-27",
       "lastFixtureDate": "2026-11-21",
       "status": "active",
       "seasons": {
@@ -19154,7 +19154,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-03",
+      "seasonEnd": "2027-01-19",
       "lastFixtureDate": "2026-11-03",
       "status": "active",
       "seasons": {
@@ -19279,7 +19279,7 @@
       "country": "Brazil",
       "type": "Cup",
       "tier": 4,
-      "seasonEnd": "2026-11-21",
+      "seasonEnd": "2026-11-30",
       "currentSeason": 2026
     },
     "1166": {
@@ -19659,7 +19659,7 @@
       "type": "League",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-01",
+      "seasonEnd": "2026-11-26",
       "lastFixtureDate": "2026-11-26",
       "status": "active",
       "seasons": {
@@ -19701,7 +19701,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-10-02",
+      "seasonEnd": "2026-11-29",
       "lastFixtureDate": "2026-11-13",
       "status": "active",
       "seasons": {
@@ -19722,7 +19722,7 @@
       "type": "Cup",
       "tier": 4,
       "currentSeason": 2026,
-      "seasonEnd": "2026-11-14",
+      "seasonEnd": "2026-12-06",
       "lastFixtureDate": "2026-11-15",
       "status": "active",
       "seasons": {
@@ -19775,7 +19775,7 @@
       "country": "Australia",
       "type": "Cup",
       "tier": 4,
-      "seasonEnd": "2026-11-22",
+      "seasonEnd": "2026-12-05",
       "currentSeason": 2026
     },
     "1207": {
@@ -20335,10 +20335,51 @@
       "tier": 3,
       "seasonEnd": "2027-02-07",
       "currentSeason": 2026
+    },
+    "1250": {
+      "id": 1250,
+      "seasons": {
+        "2026": {
+          "played": 24,
+          "goals": 97,
+          "o15": 24,
+          "o25": 17,
+          "o35": 14,
+          "btts": 14
+        }
+      },
+      "lastFixtureDate": "2026-11-25",
+      "status": "active",
+      "name": "League Cup Indonesia",
+      "country": "Indonesia",
+      "type": "Cup",
+      "tier": 4,
+      "seasonEnd": "2026-12-03",
+      "currentSeason": 2026
+    },
+    "1253": {
+      "id": 1253,
+      "seasons": {
+        "2026": {
+          "played": 55,
+          "goals": 159,
+          "o15": 40,
+          "o25": 28,
+          "o35": 17,
+          "btts": 32
+        }
+      },
+      "lastFixtureDate": "2026-11-30",
+      "status": "active",
+      "name": "Liga Nusantara",
+      "country": "Indonesia",
+      "type": "League",
+      "tier": 4,
+      "seasonEnd": "2027-01-21",
+      "currentSeason": 2026
     }
   },
   "seen": {
-    "1490570": "2026-10-26",
     "1490571": "2026-10-28",
     "1490572": "2026-10-28",
     "1490573": "2026-10-28",
@@ -20384,8 +20425,6 @@
     "1490613": "2026-11-08",
     "1490614": "2026-11-08",
     "1492312": "2026-11-14",
-    "1492421": "2026-10-26",
-    "1492423": "2026-10-26",
     "1492430": "2026-10-29",
     "1492431": "2026-10-29",
     "1492432": "2026-10-28",
@@ -20442,10 +20481,7 @@
     "1492794": "2026-10-30",
     "1492795": "2026-10-30",
     "1493198": "2026-10-27",
-    "1493200": "2026-10-26",
-    "1493201": "2026-10-26",
     "1493205": "2026-10-27",
-    "1493211": "2026-10-26",
     "1493212": "2026-11-03",
     "1493213": "2026-11-01",
     "1493214": "2026-11-01",
@@ -20543,6 +20579,7 @@
     "1494812": "2026-11-28",
     "1494813": "2026-11-29",
     "1494814": "2026-11-29",
+    "1494815": "2026-11-30",
     "1494816": "2026-11-28",
     "1494817": "2026-11-29",
     "1494818": "2026-11-29",
@@ -20577,7 +20614,6 @@
     "1496376": "2026-10-31",
     "1496377": "2026-10-31",
     "1496378": "2026-10-31",
-    "1496553": "2026-10-26",
     "1496554": "2026-10-31",
     "1496555": "2026-11-01",
     "1496556": "2026-11-01",
@@ -20585,8 +20621,6 @@
     "1496558": "2026-11-01",
     "1496559": "2026-11-01",
     "1496560": "2026-11-01",
-    "1496730": "2026-10-26",
-    "1496734": "2026-10-26",
     "1496736": "2026-11-01",
     "1496737": "2026-11-01",
     "1496738": "2026-11-01",
@@ -20594,8 +20628,6 @@
     "1496740": "2026-11-01",
     "1496741": "2026-11-01",
     "1496742": "2026-11-01",
-    "1496911": "2026-10-26",
-    "1496916": "2026-10-26",
     "1496918": "2026-11-01",
     "1496919": "2026-11-01",
     "1496920": "2026-11-01",
@@ -20603,7 +20635,6 @@
     "1496922": "2026-11-01",
     "1496923": "2026-10-31",
     "1496924": "2026-11-01",
-    "1497097": "2026-10-26",
     "1497100": "2026-11-01",
     "1497101": "2026-11-01",
     "1497102": "2026-11-01",
@@ -20618,8 +20649,6 @@
     "1497286": "2026-11-01",
     "1497287": "2026-11-01",
     "1497288": "2026-11-01",
-    "1497461": "2026-10-26",
-    "1497463": "2026-10-26",
     "1497464": "2026-11-01",
     "1497465": "2026-11-01",
     "1497466": "2026-11-01",
@@ -20628,7 +20657,6 @@
     "1497469": "2026-11-01",
     "1497470": "2026-11-01",
     "1497731": "2026-10-27",
-    "1497734": "2026-10-26",
     "1497737": "2026-10-31",
     "1497738": "2026-11-02",
     "1497739": "2026-10-31",
@@ -20645,8 +20673,6 @@
     "1497750": "2026-11-07",
     "1497751": "2026-11-07",
     "1497752": "2026-11-07",
-    "1498908": "2026-10-26",
-    "1498914": "2026-10-26",
     "1498919": "2026-10-31",
     "1498920": "2026-10-31",
     "1498921": "2026-11-02",
@@ -20665,8 +20691,6 @@
     "1498934": "2026-10-31",
     "1498935": "2026-10-31",
     "1498936": "2026-10-31",
-    "1499696": "2026-10-26",
-    "1499703": "2026-10-26",
     "1499705": "2026-11-02",
     "1499706": "2026-11-02",
     "1499707": "2026-11-02",
@@ -20711,7 +20735,6 @@
     "1505329": "2026-11-08",
     "1505330": "2026-11-08",
     "1505537": "2026-10-28",
-    "1505544": "2026-10-26",
     "1505547": "2026-11-01",
     "1505548": "2026-10-30",
     "1505549": "2026-10-30",
@@ -20769,6 +20792,11 @@
     "1507261": "2026-11-26",
     "1507262": "2026-11-26",
     "1507263": "2026-11-26",
+    "1507264": "2026-11-30",
+    "1507265": "2026-11-30",
+    "1507266": "2026-11-30",
+    "1507267": "2026-11-30",
+    "1507268": "2026-11-30",
     "1507474": "2026-10-30",
     "1507475": "2026-10-30",
     "1507476": "2026-10-30",
@@ -20801,7 +20829,6 @@
     "1507503": "2026-11-28",
     "1507504": "2026-11-27",
     "1507505": "2026-11-27",
-    "1509204": "2026-10-26",
     "1509208": "2026-11-01",
     "1509209": "2026-10-31",
     "1509210": "2026-11-01",
@@ -20818,6 +20845,8 @@
     "1509221": "2026-11-21",
     "1509222": "2026-11-20",
     "1509225": "2026-11-29",
+    "1509226": "2026-11-30",
+    "1509227": "2026-11-30",
     "1509228": "2026-11-27",
     "1509229": "2026-11-24",
     "1509230": "2026-11-25",
@@ -20877,7 +20906,6 @@
     "1513671": "2026-11-07",
     "1513672": "2026-11-07",
     "1513673": "2026-11-07",
-    "1515941": "2026-10-26",
     "1515944": "2026-11-01",
     "1515945": "2026-11-01",
     "1515946": "2026-11-01",
@@ -20887,7 +20915,6 @@
     "1515950": "2026-11-08",
     "1515952": "2026-11-08",
     "1515953": "2026-11-08",
-    "1516168": "2026-10-26",
     "1516169": "2026-10-30",
     "1516170": "2026-11-01",
     "1516171": "2026-10-31",
@@ -20921,7 +20948,6 @@
     "1516199": "2026-11-29",
     "1516200": "2026-11-29",
     "1519659": "2026-11-01",
-    "1519669": "2026-10-26",
     "1519673": "2026-10-29",
     "1519674": "2026-10-31",
     "1519675": "2026-11-01",
@@ -20944,9 +20970,7 @@
     "1520585": "2026-11-07",
     "1520586": "2026-11-07",
     "1520587": "2026-11-07",
-    "1520940": "2026-10-26",
     "1520943": "2026-10-27",
-    "1520945": "2026-10-26",
     "1520950": "2026-11-02",
     "1520951": "2026-10-31",
     "1520952": "2026-10-30",
@@ -20977,7 +21001,6 @@
     "1520977": "2026-11-12",
     "1520978": "2026-11-12",
     "1520979": "2026-11-14",
-    "1521718": "2026-10-26",
     "1521719": "2026-10-31",
     "1521720": "2026-10-31",
     "1521721": "2026-10-31",
@@ -20997,6 +21020,9 @@
     "1523297": "2026-11-08",
     "1523298": "2026-11-08",
     "1526253": "2026-11-26",
+    "1527745": "2026-11-07",
+    "1527748": "2026-11-06",
+    "1527749": "2026-11-06",
     "1527750": "2026-11-05",
     "1527752": "2026-11-23",
     "1527756": "2026-10-29",
@@ -21095,12 +21121,10 @@
     "1529664": "2026-11-07",
     "1529665": "2026-11-07",
     "1531000": "2026-10-29",
-    "1531012": "2026-10-26",
     "1531014": "2026-10-27",
     "1531016": "2026-11-01",
     "1531017": "2026-11-09",
     "1531018": "2026-11-09",
-    "1531118": "2026-10-26",
     "1531121": "2026-11-01",
     "1531122": "2026-11-02",
     "1531123": "2026-11-01",
@@ -21217,7 +21241,6 @@
     "1547076": "2026-11-07",
     "1547083": "2026-11-28",
     "1547134": "2026-11-28",
-    "1547644": "2026-10-26",
     "1547649": "2026-10-31",
     "1547650": "2026-10-31",
     "1547651": "2026-10-31",
@@ -21227,7 +21250,6 @@
     "1547657": "2026-11-08",
     "1547658": "2026-11-08",
     "1548547": "2026-10-27",
-    "1548549": "2026-10-26",
     "1548552": "2026-10-31",
     "1548553": "2026-11-01",
     "1548554": "2026-11-01",
@@ -21248,7 +21270,6 @@
     "1548569": "2026-11-27",
     "1548570": "2026-11-28",
     "1548571": "2026-11-28",
-    "1549041": "2026-10-26",
     "1549046": "2026-11-01",
     "1549047": "2026-10-30",
     "1549048": "2026-11-01",
@@ -21269,6 +21290,7 @@
     "1549063": "2026-11-22",
     "1549064": "2026-11-29",
     "1549065": "2026-11-29",
+    "1549066": "2026-11-30",
     "1549067": "2026-11-29",
     "1549068": "2026-11-29",
     "1549069": "2026-11-27",
@@ -21317,8 +21339,6 @@
     "1549731": "2026-10-28",
     "1549732": "2026-10-30",
     "1549822": "2026-10-27",
-    "1549837": "2026-10-26",
-    "1549839": "2026-10-26",
     "1549843": "2026-11-02",
     "1549844": "2026-11-03",
     "1549845": "2026-11-04",
@@ -21389,18 +21409,17 @@
     "1550205": "2026-11-21",
     "1550206": "2026-11-22",
     "1550207": "2026-11-29",
+    "1550208": "2026-11-30",
     "1550209": "2026-11-29",
     "1550210": "2026-11-28",
     "1550211": "2026-11-28",
+    "1550212": "2026-11-30",
     "1550213": "2026-11-29",
     "1550214": "2026-11-28",
     "1550215": "2026-11-29",
     "1550216": "2026-11-27",
     "1550951": "2026-11-14",
     "1550952": "2026-10-29",
-    "1551017": "2026-10-26",
-    "1551018": "2026-10-26",
-    "1551019": "2026-10-26",
     "1551020": "2026-10-31",
     "1551021": "2026-10-31",
     "1551022": "2026-10-31",
@@ -21430,8 +21449,6 @@
     "1551046": "2026-11-23",
     "1551124": "2026-10-27",
     "1551125": "2026-10-27",
-    "1551127": "2026-10-26",
-    "1551129": "2026-10-26",
     "1551131": "2026-11-06",
     "1551132": "2026-11-07",
     "1551133": "2026-11-08",
@@ -21530,7 +21547,6 @@
     "1551608": "2026-11-29",
     "1551609": "2026-11-28",
     "1551610": "2026-11-29",
-    "1551707": "2026-10-26",
     "1551712": "2026-11-01",
     "1551714": "2026-11-01",
     "1551715": "2026-11-01",
@@ -21631,8 +21647,6 @@
     "1552240": "2026-11-28",
     "1552241": "2026-11-29",
     "1552242": "2026-11-29",
-    "1552504": "2026-10-26",
-    "1552508": "2026-10-26",
     "1552513": "2026-10-31",
     "1552514": "2026-10-30",
     "1552515": "2026-10-31",
@@ -21660,7 +21674,6 @@
     "1552537": "2026-11-20",
     "1552538": "2026-11-21",
     "1552539": "2026-11-23",
-    "1552800": "2026-10-26",
     "1552801": "2026-10-30",
     "1552802": "2026-10-30",
     "1552803": "2026-11-02",
@@ -21726,6 +21739,7 @@
     "1553235": "2026-11-21",
     "1553236": "2026-11-27",
     "1553237": "2026-11-29",
+    "1553238": "2026-11-30",
     "1553239": "2026-11-29",
     "1553240": "2026-11-29",
     "1553241": "2026-11-27",
@@ -21789,6 +21803,7 @@
     "1553923": "2026-11-28",
     "1553924": "2026-11-28",
     "1553925": "2026-11-29",
+    "1553926": "2026-11-30",
     "1554065": "2026-11-18",
     "1554204": "2026-11-01",
     "1554205": "2026-11-02",
@@ -21864,7 +21879,10 @@
     "1555209": "2026-11-06",
     "1555210": "2026-11-09",
     "1555211": "2026-11-27",
+    "1555212": "2026-11-30",
     "1555213": "2026-11-27",
+    "1555214": "2026-11-30",
+    "1555215": "2026-11-30",
     "1555216": "2026-11-27",
     "1555217": "2026-11-27",
     "1555218": "2026-11-27",
@@ -21892,7 +21910,6 @@
     "1555434": "2026-11-29",
     "1555435": "2026-11-29",
     "1555436": "2026-11-28",
-    "1555533": "2026-10-26",
     "1555535": "2026-10-31",
     "1555536": "2026-10-31",
     "1555537": "2026-11-02",
@@ -21912,6 +21929,7 @@
     "1555551": "2026-11-28",
     "1555552": "2026-11-27",
     "1555553": "2026-11-28",
+    "1555554": "2026-11-30",
     "1555555": "2026-11-28",
     "1555771": "2026-10-31",
     "1555772": "2026-10-31",
@@ -22032,7 +22050,6 @@
     "1556170": "2026-11-29",
     "1556388": "2026-11-04",
     "1556465": "2026-11-04",
-    "1556484": "2026-10-26",
     "1556485": "2026-10-30",
     "1556486": "2026-10-30",
     "1556487": "2026-10-31",
@@ -22201,7 +22218,6 @@
     "1558051": "2026-11-29",
     "1558052": "2026-11-28",
     "1558053": "2026-11-27",
-    "1558256": "2026-10-26",
     "1558257": "2026-11-03",
     "1558258": "2026-10-30",
     "1558259": "2026-10-31",
@@ -22231,6 +22247,7 @@
     "1558283": "2026-11-22",
     "1558284": "2026-11-28",
     "1558285": "2026-11-27",
+    "1558286": "2026-11-30",
     "1558287": "2026-11-29",
     "1558288": "2026-11-28",
     "1558289": "2026-11-28",
@@ -22260,6 +22277,7 @@
     "1558564": "2026-11-21",
     "1558565": "2026-11-21",
     "1558566": "2026-11-29",
+    "1558567": "2026-11-30",
     "1558569": "2026-11-29",
     "1558570": "2026-11-28",
     "1558657": "2026-11-04",
@@ -22866,7 +22884,6 @@
     "1563773": "2026-11-24",
     "1563780": "2026-10-27",
     "1563787": "2026-11-03",
-    "1563837": "2026-10-26",
     "1563839": "2026-10-31",
     "1563840": "2026-10-31",
     "1563841": "2026-10-31",
@@ -23007,7 +23024,6 @@
     "1564947": "2026-11-27",
     "1564948": "2026-11-28",
     "1564949": "2026-11-27",
-    "1565286": "2026-10-26",
     "1565287": "2026-10-31",
     "1565288": "2026-11-01",
     "1565289": "2026-10-30",
@@ -23039,6 +23055,7 @@
     "1565315": "2026-11-29",
     "1565316": "2026-11-27",
     "1565317": "2026-11-27",
+    "1565318": "2026-11-30",
     "1565760": "2026-10-31",
     "1565761": "2026-10-31",
     "1565762": "2026-10-31",
@@ -23393,7 +23410,6 @@
     "1569867": "2026-11-08",
     "1569868": "2026-11-08",
     "1569869": "2026-11-08",
-    "1569983": "2026-10-26",
     "1569992": "2026-10-31",
     "1569993": "2026-11-01",
     "1569994": "2026-10-31",
@@ -23444,8 +23460,8 @@
     "1570042": "2026-11-28",
     "1570043": "2026-11-27",
     "1570044": "2026-11-29",
+    "1570045": "2026-11-30",
     "1570046": "2026-11-28",
-    "1570431": "2026-10-26",
     "1570433": "2026-11-01",
     "1570434": "2026-10-31",
     "1570435": "2026-10-31",
@@ -23480,6 +23496,7 @@
     "1570464": "2026-11-29",
     "1570465": "2026-11-29",
     "1570466": "2026-11-28",
+    "1570467": "2026-11-30",
     "1570468": "2026-11-27",
     "1570469": "2026-11-28",
     "1570470": "2026-11-28",
@@ -23624,6 +23641,7 @@
     "1571634": "2026-11-22",
     "1571635": "2026-11-21",
     "1571636": "2026-11-21",
+    "1571640": "2026-11-30",
     "1571643": "2026-11-28",
     "1571644": "2026-11-28",
     "1571805": "2026-11-04",
@@ -23655,6 +23673,7 @@
     "1571903": "2026-11-28",
     "1571904": "2026-11-29",
     "1571905": "2026-11-28",
+    "1571906": "2026-11-30",
     "1571907": "2026-11-28",
     "1571908": "2026-11-28",
     "1571909": "2026-11-28",
@@ -24034,7 +24053,6 @@
     "1575236": "2026-11-28",
     "1575237": "2026-11-27",
     "1575238": "2026-11-28",
-    "1575524": "2026-10-26",
     "1575527": "2026-11-01",
     "1575528": "2026-11-01",
     "1575529": "2026-11-02",
@@ -24054,6 +24072,8 @@
     "1575544": "2026-11-08",
     "1575545": "2026-11-28",
     "1575546": "2026-11-28",
+    "1575547": "2026-11-30",
+    "1575548": "2026-11-30",
     "1575549": "2026-11-29",
     "1575550": "2026-11-29",
     "1575551": "2026-11-27",
@@ -24145,7 +24165,6 @@
     "1576248": "2026-11-29",
     "1576249": "2026-11-28",
     "1576250": "2026-11-28",
-    "1576511": "2026-10-26",
     "1576512": "2026-10-31",
     "1576513": "2026-10-31",
     "1576514": "2026-10-31",
@@ -24170,6 +24189,7 @@
     "1576536": "2026-11-15",
     "1576537": "2026-11-15",
     "1576538": "2026-11-22",
+    "1576539": "2026-11-30",
     "1576540": "2026-11-28",
     "1576541": "2026-11-28",
     "1576542": "2026-11-27",
@@ -24610,7 +24630,6 @@
     "1581468": "2026-11-01",
     "1581469": "2026-10-31",
     "1581484": "2026-11-01",
-    "1581545": "2026-10-26",
     "1581551": "2026-11-01",
     "1581552": "2026-10-31",
     "1581553": "2026-10-30",
@@ -24628,12 +24647,12 @@
     "1581566": "2026-11-22",
     "1581567": "2026-11-20",
     "1581568": "2026-11-21",
+    "1581569": "2026-11-30",
     "1581570": "2026-11-28",
     "1581571": "2026-11-29",
+    "1581572": "2026-11-30",
     "1581573": "2026-11-28",
     "1581574": "2026-11-27",
-    "1582302": "2026-10-26",
-    "1582304": "2026-10-26",
     "1582305": "2026-10-31",
     "1582306": "2026-10-31",
     "1582307": "2026-11-01",
@@ -24744,9 +24763,6 @@
     "1584091": "2026-11-29",
     "1584092": "2026-11-29",
     "1584093": "2026-11-28",
-    "1584440": "2026-10-26",
-    "1584442": "2026-10-26",
-    "1584446": "2026-10-26",
     "1584448": "2026-11-01",
     "1584449": "2026-11-01",
     "1584450": "2026-10-31",
@@ -24775,10 +24791,12 @@
     "1584473": "2026-11-22",
     "1584474": "2026-11-22",
     "1584475": "2026-11-27",
+    "1584476": "2026-11-30",
     "1584477": "2026-11-29",
     "1584478": "2026-11-29",
     "1584479": "2026-11-29",
     "1584480": "2026-11-28",
+    "1584481": "2026-11-30",
     "1584482": "2026-11-27",
     "1584483": "2026-11-28",
     "1585305": "2026-10-27",
@@ -24851,7 +24869,6 @@
     "1585373": "2026-11-28",
     "1585375": "2026-11-28",
     "1585376": "2026-11-28",
-    "1585804": "2026-10-26",
     "1585809": "2026-11-01",
     "1585810": "2026-10-31",
     "1585811": "2026-10-30",
@@ -25252,6 +25269,7 @@
     "1588906": "2026-11-10",
     "1588909": "2026-11-10",
     "1588982": "2026-10-28",
+    "1588984": "2026-10-28",
     "1589013": "2026-10-30",
     "1589014": "2026-10-30",
     "1589015": "2026-11-01",
@@ -25388,7 +25406,6 @@
     "1590102": "2026-11-27",
     "1590103": "2026-11-28",
     "1590104": "2026-11-28",
-    "1590197": "2026-10-26",
     "1590202": "2026-10-31",
     "1590203": "2026-10-30",
     "1590204": "2026-11-01",
@@ -25976,11 +25993,13 @@
     "1595996": "2026-11-17",
     "1595997": "2026-11-03",
     "1596000": "2026-10-27",
+    "1596002": "2026-11-10",
     "1596010": "2026-11-03",
     "1596024": "2026-11-03",
     "1596028": "2026-11-17",
     "1596042": "2026-10-27",
     "1596045": "2026-11-17",
+    "1596046": "2026-11-30",
     "1596048": "2026-11-24",
     "1596049": "2026-11-17",
     "1596050": "2026-11-24",
@@ -26554,7 +26573,7 @@
     "1600828": "2026-11-27",
     "1600829": "2026-11-27",
     "1600831": "2026-11-28",
-    "1600835": "2026-11-29",
+    "1600835": "2026-11-26",
     "1601148": "2026-10-30",
     "1601149": "2026-10-31",
     "1601150": "2026-11-01",
@@ -26629,6 +26648,7 @@
     "1601623": "2026-11-29",
     "1601624": "2026-11-28",
     "1601625": "2026-11-28",
+    "1601626": "2026-11-30",
     "1601627": "2026-11-28",
     "1601628": "2026-11-28",
     "1601629": "2026-11-29",
@@ -26695,7 +26715,6 @@
     "1602207": "2026-11-22",
     "1602208": "2026-11-22",
     "1602209": "2026-11-21",
-    "1602525": "2026-10-26",
     "1602530": "2026-10-31",
     "1602531": "2026-10-31",
     "1602532": "2026-11-01",
@@ -26727,14 +26746,15 @@
     "1602561": "2026-11-23",
     "1602562": "2026-11-21",
     "1602563": "2026-11-28",
+    "1602564": "2026-11-30",
     "1602565": "2026-11-28",
     "1602566": "2026-11-28",
     "1602568": "2026-11-26",
+    "1602569": "2026-11-30",
     "1602570": "2026-11-28",
     "1602571": "2026-11-28",
     "1602572": "2026-11-28",
     "1602573": "2026-11-28",
-    "1602717": "2026-10-26",
     "1602718": "2026-10-30",
     "1602719": "2026-10-31",
     "1602720": "2026-10-31",
@@ -26779,6 +26799,7 @@
     "1602759": "2026-11-29",
     "1602760": "2026-11-29",
     "1602761": "2026-11-29",
+    "1602762": "2026-11-30",
     "1603035": "2026-10-27",
     "1603044": "2026-11-20",
     "1603071": "2026-10-30",
@@ -26799,7 +26820,6 @@
     "1603086": "2026-11-27",
     "1603087": "2026-11-27",
     "1603088": "2026-11-27",
-    "1603478": "2026-10-26",
     "1603479": "2026-10-30",
     "1603480": "2026-10-31",
     "1603481": "2026-11-01",
@@ -26812,8 +26832,6 @@
     "1603488": "2026-11-28",
     "1603489": "2026-11-29",
     "1603490": "2026-11-29",
-    "1603585": "2026-10-26",
-    "1603590": "2026-10-26",
     "1603592": "2026-10-31",
     "1603593": "2026-11-01",
     "1603594": "2026-10-30",
@@ -26839,6 +26857,7 @@
     "1603614": "2026-11-27",
     "1603615": "2026-11-28",
     "1603616": "2026-11-28",
+    "1603617": "2026-11-30",
     "1603618": "2026-11-27",
     "1603619": "2026-11-29",
     "1603792": "2026-11-25",
@@ -26900,8 +26919,6 @@
     "1603892": "2026-11-28",
     "1603894": "2026-11-28",
     "1603895": "2026-11-28",
-    "1604037": "2026-10-26",
-    "1604038": "2026-10-26",
     "1604039": "2026-10-27",
     "1604040": "2026-10-27",
     "1604041": "2026-10-27",
@@ -26937,6 +26954,9 @@
     "1604071": "2026-11-25",
     "1604072": "2026-11-29",
     "1604073": "2026-11-29",
+    "1604074": "2026-11-30",
+    "1604076": "2026-11-30",
+    "1604077": "2026-11-30",
     "1604159": "2026-11-04",
     "1604163": "2026-10-30",
     "1604164": "2026-11-07",
@@ -27173,6 +27193,8 @@
     "1606564": "2026-11-26",
     "1606565": "2026-11-26",
     "1606566": "2026-11-26",
+    "1606567": "2026-11-30",
+    "1606570": "2026-11-30",
     "1606726": "2026-10-31",
     "1606727": "2026-10-31",
     "1606728": "2026-10-31",
@@ -27397,14 +27419,14 @@
     "1608761": "2026-11-29",
     "1608762": "2026-11-28",
     "1608763": "2026-11-28",
+    "1608764": "2026-11-30",
     "1608765": "2026-11-29",
     "1608766": "2026-11-28",
     "1608767": "2026-11-29",
+    "1608768": "2026-11-30",
     "1608769": "2026-11-29",
     "1608770": "2026-11-29",
     "1609066": "2026-10-27",
-    "1609094": "2026-10-26",
-    "1609098": "2026-10-26",
     "1609101": "2026-10-31",
     "1609102": "2026-10-31",
     "1609103": "2026-10-31",
@@ -27695,6 +27717,9 @@
     "1611456": "2026-11-20",
     "1611457": "2026-11-19",
     "1611458": "2026-11-18",
+    "1611460": "2026-11-30",
+    "1611462": "2026-11-30",
+    "1611463": "2026-11-30",
     "1612269": "2026-10-28",
     "1612270": "2026-10-28",
     "1612271": "2026-10-29",
@@ -27799,6 +27824,7 @@
     "1613117": "2026-11-29",
     "1613118": "2026-11-29",
     "1613119": "2026-11-29",
+    "1613120": "2026-11-29",
     "1613121": "2026-11-28",
     "1613122": "2026-11-29",
     "1613123": "2026-11-28",
@@ -28074,6 +28100,7 @@
     "1614953": "2026-11-28",
     "1614954": "2026-11-28",
     "1614955": "2026-11-29",
+    "1614956": "2026-11-29",
     "1614957": "2026-11-28",
     "1614958": "2026-11-29",
     "1614959": "2026-11-28",
@@ -28878,7 +28905,10 @@
     "1620745": "2026-11-28",
     "1620746": "2026-11-28",
     "1620747": "2026-11-28",
-    "1621322": "2026-10-26",
+    "1620748": "2026-11-29",
+    "1620749": "2026-11-29",
+    "1620750": "2026-11-29",
+    "1620751": "2026-11-29",
     "1621377": "2026-10-30",
     "1621378": "2026-10-30",
     "1621379": "2026-10-29",
@@ -28937,10 +28967,8 @@
     "1622665": "2026-11-08",
     "1622666": "2026-11-06",
     "1622668": "2026-11-29",
+    "1622670": "2026-11-30",
     "1622807": "2026-11-26",
-    "1622813": "2026-10-26",
-    "1622814": "2026-10-26",
-    "1622815": "2026-10-26",
     "1622816": "2026-10-27",
     "1622817": "2026-10-30",
     "1622818": "2026-10-30",
@@ -28998,6 +29026,7 @@
     "1623172": "2026-11-29",
     "1623173": "2026-11-29",
     "1623174": "2026-11-29",
+    "1624080": "2026-10-28",
     "1624092": "2026-11-01",
     "1624093": "2026-11-01",
     "1624094": "2026-11-01",
@@ -29699,6 +29728,10 @@
     "1629140": "2026-11-25",
     "1629141": "2026-11-29",
     "1629142": "2026-11-29",
+    "1629143": "2026-11-30",
+    "1629144": "2026-11-30",
+    "1629146": "2026-11-30",
+    "1629147": "2026-11-30",
     "1629148": "2026-11-29",
     "1629149": "2026-11-29",
     "1629721": "2026-10-30",
@@ -29733,11 +29766,6 @@
     "1629750": "2026-11-29",
     "1629751": "2026-11-29",
     "1629752": "2026-11-29",
-    "1629943": "2026-10-26",
-    "1629944": "2026-10-26",
-    "1629945": "2026-10-26",
-    "1629947": "2026-10-26",
-    "1629948": "2026-10-26",
     "1629949": "2026-10-27",
     "1629950": "2026-10-27",
     "1629951": "2026-10-27",
@@ -30434,7 +30462,6 @@
     "1634093": "2026-10-28",
     "1634094": "2026-10-27",
     "1634095": "2026-10-28",
-    "1634096": "2026-10-26",
     "1634097": "2026-10-29",
     "1634098": "2026-10-28",
     "1634099": "2026-10-27",
@@ -30567,6 +30594,7 @@
     "1634793": "2026-11-06",
     "1634794": "2026-11-08",
     "1634795": "2026-11-29",
+    "1634796": "2026-11-30",
     "1634844": "2026-11-25",
     "1634853": "2026-10-30",
     "1634854": "2026-10-30",
@@ -30585,6 +30613,7 @@
     "1634867": "2026-11-28",
     "1634868": "2026-11-29",
     "1634869": "2026-11-29",
+    "1634870": "2026-11-30",
     "1634929": "2026-11-01",
     "1634930": "2026-10-31",
     "1634931": "2026-10-31",
@@ -30856,7 +30885,6 @@
     "1636714": "2026-10-27",
     "1636715": "2026-10-28",
     "1636721": "2026-10-28",
-    "1636964": "2026-10-26",
     "1636965": "2026-11-01",
     "1636966": "2026-11-01",
     "1636967": "2026-10-31",
@@ -30890,6 +30918,7 @@
     "1636995": "2026-11-23",
     "1636996": "2026-11-22",
     "1636997": "2026-11-28",
+    "1636998": "2026-11-30",
     "1636999": "2026-11-29",
     "1637000": "2026-11-29",
     "1637001": "2026-11-29",
@@ -30939,6 +30968,8 @@
     "1637726": "2026-11-29",
     "1637727": "2026-11-28",
     "1637728": "2026-11-29",
+    "1637729": "2026-11-30",
+    "1637730": "2026-11-30",
     "1637987": "2026-10-27",
     "1638058": "2026-11-20",
     "1638113": "2026-10-28",
@@ -30961,7 +30992,6 @@
     "1638240": "2026-11-07",
     "1638250": "2026-11-25",
     "1638252": "2026-11-07",
-    "1638480": "2026-10-26",
     "1638484": "2026-11-01",
     "1638485": "2026-11-01",
     "1638486": "2026-11-01",
@@ -31012,6 +31042,7 @@
     "1638918": "2026-11-21",
     "1638920": "2026-11-21",
     "1638922": "2026-11-21",
+    "1638932": "2026-11-18",
     "1638942": "2026-10-31",
     "1638943": "2026-10-31",
     "1638944": "2026-10-31",
@@ -31137,7 +31168,6 @@
     "1639809": "2026-11-28",
     "1639810": "2026-11-28",
     "1639811": "2026-11-28",
-    "1639829": "2026-10-26",
     "1639830": "2026-10-31",
     "1639831": "2026-11-03",
     "1639832": "2026-11-02",
@@ -31149,6 +31179,7 @@
     "1639838": "2026-11-21",
     "1639839": "2026-11-27",
     "1639840": "2026-11-27",
+    "1639841": "2026-11-30",
     "1639856": "2026-10-31",
     "1639857": "2026-11-01",
     "1639858": "2026-11-07",
@@ -31286,10 +31317,6 @@
     "1640570": "2026-10-28",
     "1640572": "2026-10-28",
     "1640573": "2026-10-28",
-    "1640722": "2026-10-26",
-    "1640723": "2026-10-26",
-    "1640724": "2026-10-26",
-    "1640725": "2026-10-26",
     "1640726": "2026-10-27",
     "1640727": "2026-10-27",
     "1640728": "2026-10-27",
@@ -31397,10 +31424,6 @@
     "1641234": "2026-11-29",
     "1641330": "2026-11-25",
     "1641332": "2026-10-27",
-    "1641333": "2026-10-26",
-    "1641335": "2026-10-26",
-    "1641337": "2026-10-26",
-    "1641338": "2026-10-26",
     "1641339": "2026-11-01",
     "1641340": "2026-10-31",
     "1641341": "2026-11-02",
@@ -31425,7 +31448,9 @@
     "1641360": "2026-11-27",
     "1641361": "2026-11-28",
     "1641362": "2026-11-29",
+    "1641363": "2026-11-30",
     "1641364": "2026-11-29",
+    "1641365": "2026-11-30",
     "1641732": "2026-10-28",
     "1641733": "2026-11-08",
     "1641735": "2026-11-08",
@@ -31537,7 +31562,6 @@
     "1642160": "2026-10-30",
     "1642161": "2026-10-30",
     "1642162": "2026-10-31",
-    "1642183": "2026-10-26",
     "1642184": "2026-10-28",
     "1642185": "2026-10-30",
     "1642186": "2026-10-31",
@@ -31559,6 +31583,7 @@
     "1642202": "2026-11-29",
     "1642203": "2026-11-29",
     "1642204": "2026-11-28",
+    "1642205": "2026-11-30",
     "1642247": "2026-11-02",
     "1642277": "2026-11-03",
     "1642278": "2026-10-28",
@@ -31765,7 +31790,6 @@
     "1643331": "2026-11-08",
     "1643332": "2026-11-08",
     "1643333": "2026-11-08",
-    "1643338": "2026-10-26",
     "1643371": "2026-10-29",
     "1643372": "2026-10-30",
     "1643373": "2026-10-30",
@@ -31797,9 +31821,13 @@
     "1644137": "2026-11-07",
     "1644138": "2026-11-07",
     "1644139": "2026-11-08",
+    "1644140": "2026-11-16",
     "1644141": "2026-11-20",
     "1644142": "2026-11-20",
     "1644143": "2026-11-20",
+    "1644144": "2026-11-29",
+    "1644145": "2026-11-29",
+    "1644147": "2026-11-29",
     "1644185": "2026-10-31",
     "1644189": "2026-10-31",
     "1644191": "2026-10-31",
@@ -31874,7 +31902,6 @@
     "1644385": "2026-10-29",
     "1644386": "2026-10-29",
     "1644408": "2026-11-04",
-    "1644498": "2026-10-26",
     "1644690": "2026-11-13",
     "1644691": "2026-11-15",
     "1644692": "2026-11-14",
@@ -31883,11 +31910,6 @@
     "1644695": "2026-11-18",
     "1644696": "2026-11-15",
     "1644697": "2026-11-18",
-    "1644856": "2026-10-26",
-    "1644857": "2026-10-26",
-    "1644858": "2026-10-26",
-    "1644859": "2026-10-26",
-    "1644860": "2026-10-26",
     "1644861": "2026-10-27",
     "1644865": "2026-10-30",
     "1644866": "2026-10-30",
@@ -31923,6 +31945,7 @@
     "1644928": "2026-11-27",
     "1644929": "2026-11-28",
     "1644930": "2026-11-28",
+    "1644932": "2026-11-30",
     "1644934": "2026-11-28",
     "1645197": "2026-11-18",
     "1645198": "2026-11-18",
@@ -31970,9 +31993,8 @@
     "1645281": "2026-11-28",
     "1645282": "2026-11-28",
     "1645283": "2026-11-28",
+    "1645284": "2026-11-29",
     "1645285": "2026-11-29",
-    "1645349": "2026-10-26",
-    "1645350": "2026-10-26",
     "1645351": "2026-10-29",
     "1645352": "2026-10-29",
     "1645380": "2026-11-04",
@@ -32028,7 +32050,6 @@
     "1645455": "2026-11-04",
     "1645456": "2026-11-05",
     "1645457": "2026-11-05",
-    "1645524": "2026-10-26",
     "1645525": "2026-10-27",
     "1645526": "2026-10-30",
     "1645527": "2026-10-31",
@@ -32094,6 +32115,7 @@
     "1645619": "2026-11-25",
     "1645655": "2026-11-08",
     "1645676": "2026-11-02",
+    "1645682": "2026-11-30",
     "1645684": "2026-11-02",
     "1645685": "2026-10-30",
     "1645686": "2026-10-30",
@@ -32170,7 +32192,10 @@
     "1645885": "2026-11-22",
     "1645886": "2026-11-25",
     "1645887": "2026-11-28",
+    "1645888": "2026-11-30",
     "1645889": "2026-11-28",
+    "1645892": "2026-11-30",
+    "1645893": "2026-11-30",
     "1645894": "2026-11-19",
     "1645903": "2026-11-11",
     "1646097": "2026-10-28",
@@ -32187,20 +32212,13 @@
     "1646116": "2026-10-28",
     "1646120": "2026-11-13",
     "1646121": "2026-11-16",
-    "1646143": "2026-10-26",
     "1646144": "2026-10-28",
     "1646145": "2026-10-28",
-    "1646146": "2026-10-26",
     "1646147": "2026-10-28",
     "1646148": "2026-10-28",
     "1646150": "2026-10-28",
     "1646151": "2026-10-28",
-    "1646152": "2026-10-26",
-    "1646153": "2026-10-26",
     "1646154": "2026-10-28",
-    "1646155": "2026-10-26",
-    "1646194": "2026-10-26",
-    "1646197": "2026-10-26",
     "1646198": "2026-10-29",
     "1646199": "2026-10-30",
     "1646200": "2026-10-30",
@@ -32294,7 +32312,6 @@
     "1646484": "2026-11-28",
     "1646485": "2026-11-28",
     "1646486": "2026-11-28",
-    "1646608": "2026-10-26",
     "1646611": "2026-10-27",
     "1646612": "2026-10-27",
     "1646613": "2026-10-30",
@@ -32323,6 +32340,8 @@
     "1646636": "2026-11-25",
     "1646637": "2026-11-25",
     "1646638": "2026-11-29",
+    "1646639": "2026-11-30",
+    "1646640": "2026-11-30",
     "1646749": "2026-11-01",
     "1646750": "2026-11-01",
     "1646751": "2026-10-31",
@@ -32439,15 +32458,7 @@
     "1646947": "2026-10-27",
     "1646948": "2026-10-27",
     "1646949": "2026-10-28",
-    "1646969": "2026-10-26",
-    "1646970": "2026-10-26",
-    "1646971": "2026-10-26",
-    "1646972": "2026-10-26",
-    "1646973": "2026-10-26",
-    "1646974": "2026-10-26",
-    "1646975": "2026-10-26",
     "1646976": "2026-10-27",
-    "1646977": "2026-10-26",
     "1646978": "2026-10-27",
     "1646979": "2026-10-27",
     "1646980": "2026-10-27",
@@ -32478,12 +32489,9 @@
     "1647016": "2026-10-31",
     "1647020": "2026-10-31",
     "1647022": "2026-10-31",
-    "1647029": "2026-10-26",
-    "1647030": "2026-10-26",
     "1647047": "2026-11-21",
     "1647075": "2026-10-28",
     "1647107": "2026-11-24",
-    "1647111": "2026-10-26",
     "1647112": "2026-10-27",
     "1647113": "2026-10-31",
     "1647114": "2026-10-31",
@@ -32506,6 +32514,7 @@
     "1647133": "2026-11-28",
     "1647134": "2026-11-28",
     "1647135": "2026-11-29",
+    "1647136": "2026-11-30",
     "1647164": "2026-11-01",
     "1647165": "2026-10-31",
     "1647166": "2026-10-31",
@@ -32523,8 +32532,6 @@
     "1647184": "2026-11-01",
     "1647185": "2026-11-01",
     "1647186": "2026-11-01",
-    "1647196": "2026-10-26",
-    "1647197": "2026-10-26",
     "1647198": "2026-10-27",
     "1647199": "2026-10-28",
     "1647200": "2026-10-29",
@@ -32552,7 +32559,6 @@
     "1647229": "2026-11-24",
     "1647230": "2026-10-31",
     "1647231": "2026-10-31",
-    "1647232": "2026-10-26",
     "1647233": "2026-10-27",
     "1647234": "2026-10-27",
     "1647235": "2026-10-27",
@@ -32851,6 +32857,7 @@
     "1647721": "2026-11-29",
     "1647722": "2026-11-28",
     "1647723": "2026-11-29",
+    "1647724": "2026-11-28",
     "1647725": "2026-11-29",
     "1647885": "2026-11-16",
     "1647886": "2026-11-16",
@@ -33040,6 +33047,7 @@
     "1648268": "2026-11-08",
     "1648269": "2026-11-08",
     "1648270": "2026-11-09",
+    "1648277": "2026-10-27",
     "1648278": "2026-10-30",
     "1648284": "2026-11-02",
     "1648285": "2026-11-14",
@@ -33064,6 +33072,7 @@
     "1648322": "2026-11-09",
     "1648323": "2026-11-07",
     "1648324": "2026-11-08",
+    "1648325": "2026-11-12",
     "1648326": "2026-11-08",
     "1648327": "2026-11-15",
     "1648328": "2026-11-15",
@@ -33081,6 +33090,30 @@
     "1648348": "2026-11-15",
     "1648349": "2026-11-17",
     "1648350": "2026-11-14",
+    "1648364": "2026-11-03",
+    "1648365": "2026-11-03",
+    "1648366": "2026-11-03",
+    "1648367": "2026-11-03",
+    "1648368": "2026-11-03",
+    "1648369": "2026-11-04",
+    "1648370": "2026-11-03",
+    "1648371": "2026-11-04",
+    "1648372": "2026-11-04",
+    "1648373": "2026-11-04",
+    "1648374": "2026-11-04",
+    "1648375": "2026-11-04",
+    "1648376": "2026-11-24",
+    "1648377": "2026-11-24",
+    "1648378": "2026-11-24",
+    "1648379": "2026-11-24",
+    "1648380": "2026-11-24",
+    "1648381": "2026-11-24",
+    "1648382": "2026-11-25",
+    "1648383": "2026-11-25",
+    "1648384": "2026-11-25",
+    "1648385": "2026-11-25",
+    "1648386": "2026-11-25",
+    "1648387": "2026-11-25",
     "1648400": "2026-11-14",
     "1648401": "2026-11-14",
     "1648402": "2026-11-14",
@@ -33124,6 +33157,10 @@
     "1648445": "2026-11-08",
     "1648447": "2026-11-08",
     "1648448": "2026-11-08",
+    "1648453": "2026-11-30",
+    "1648454": "2026-11-30",
+    "1648455": "2026-11-30",
+    "1648456": "2026-11-30",
     "1648473": "2026-11-04",
     "1648474": "2026-11-04",
     "1648475": "2026-11-04",
@@ -33323,6 +33360,15 @@
     "1649155": "2026-11-24",
     "1649157": "2026-11-24",
     "1649160": "2026-11-24",
+    "1649234": "2026-10-27",
+    "1649235": "2026-10-27",
+    "1649236": "2026-10-27",
+    "1649238": "2026-10-28",
+    "1649239": "2026-10-28",
+    "1649240": "2026-10-28",
+    "1649241": "2026-10-28",
+    "1649242": "2026-10-29",
+    "1649243": "2026-10-29",
     "1649244": "2026-11-02",
     "1649245": "2026-11-03",
     "1649266": "2026-11-06",
@@ -33348,8 +33394,10 @@
     "1649287": "2026-11-29",
     "1649288": "2026-11-28",
     "1649289": "2026-11-27",
+    "1649379": "2026-10-29",
     "1649382": "2026-11-21",
     "1649383": "2026-11-27",
+    "1649391": "2026-10-29",
     "1649394": "2026-11-21",
     "1649395": "2026-11-28",
     "1649404": "2026-11-07",
@@ -33477,6 +33525,7 @@
     "1649598": "2026-11-28",
     "1649599": "2026-11-28",
     "1649600": "2026-11-28",
+    "1649601": "2026-11-30",
     "1649629": "2026-11-22",
     "1649630": "2026-11-28",
     "1649632": "2026-11-26",
@@ -33542,6 +33591,7 @@
     "1649962": "2026-11-14",
     "1649969": "2026-11-19",
     "1649970": "2026-11-22",
+    "1649971": "2026-11-30",
     "1649972": "2026-11-27",
     "1649973": "2026-11-23",
     "1649974": "2026-11-23",
@@ -33574,6 +33624,7 @@
     "1650015": "2026-11-23",
     "1650016": "2026-11-28",
     "1650017": "2026-11-28",
+    "1650018": "2026-11-29",
     "1650019": "2026-11-29",
     "1650036": "2026-11-13",
     "1650037": "2026-11-13",
@@ -33706,6 +33757,8 @@
     "1650506": "2026-11-23",
     "1650507": "2026-11-23",
     "1650508": "2026-11-27",
+    "1650509": "2026-11-30",
+    "1650510": "2026-11-30",
     "1650512": "2026-11-29",
     "1650513": "2026-11-24",
     "1650514": "2026-11-25",
@@ -33750,6 +33803,59 @@
     "1650574": "2026-11-25",
     "1650575": "2026-11-29",
     "1650576": "2026-11-29",
+    "1650676": "2026-11-13",
+    "1650677": "2026-11-13",
+    "1650678": "2026-11-13",
+    "1650679": "2026-11-13",
+    "1650680": "2026-11-13",
+    "1650681": "2026-11-13",
+    "1650682": "2026-11-14",
+    "1650683": "2026-11-14",
+    "1650684": "2026-11-14",
+    "1650685": "2026-11-14",
+    "1650686": "2026-11-17",
+    "1650687": "2026-11-17",
+    "1650688": "2026-11-17",
+    "1650689": "2026-11-18",
+    "1650690": "2026-11-18",
+    "1650691": "2026-11-18",
+    "1650692": "2026-11-18",
+    "1650693": "2026-11-18",
+    "1650694": "2026-11-21",
+    "1650695": "2026-11-21",
+    "1650696": "2026-11-21",
+    "1650697": "2026-11-21",
+    "1650698": "2026-11-22",
+    "1650699": "2026-11-22",
+    "1650700": "2026-11-22",
+    "1650701": "2026-11-22",
+    "1650702": "2026-11-22",
+    "1650703": "2026-11-22",
+    "1650704": "2026-11-25",
+    "1650705": "2026-11-25",
+    "1650706": "2026-11-25",
+    "1650707": "2026-11-26",
+    "1650708": "2026-11-26",
+    "1650709": "2026-11-26",
+    "1650710": "2026-11-26",
+    "1650711": "2026-11-26",
+    "1650712": "2026-11-26",
+    "1650713": "2026-11-26",
+    "1650714": "2026-11-29",
+    "1650715": "2026-11-29",
+    "1650716": "2026-11-30",
+    "1650717": "2026-11-30",
+    "1650718": "2026-11-30",
+    "1650719": "2026-11-30",
+    "1650720": "2026-11-30",
+    "1650721": "2026-11-30",
+    "1650722": "2026-11-30",
+    "1650723": "2026-11-30",
+    "1650814": "2026-11-14",
+    "1650815": "2026-11-18",
+    "1650816": "2026-11-22",
+    "1650817": "2026-11-26",
+    "1650818": "2026-11-30",
     "1650828": "2026-11-20",
     "1650829": "2026-11-21",
     "1650830": "2026-11-21",
@@ -33772,6 +33878,8 @@
     "1650847": "2026-11-22",
     "1650848": "2026-11-22",
     "1650849": "2026-11-23",
+    "1650850": "2026-11-17",
+    "1650851": "2026-11-17",
     "1650862": "2026-11-22",
     "1650863": "2026-11-24",
     "1650875": "2026-11-21",
@@ -33834,6 +33942,8 @@
     "1651505": "2026-11-26",
     "1651506": "2026-11-29",
     "1651507": "2026-11-29",
+    "1651508": "2026-11-30",
+    "1651509": "2026-11-30",
     "1651511": "2026-11-26",
     "1651512": "2026-11-25",
     "1651513": "2026-11-26",
@@ -33850,7 +33960,9 @@
     "1651525": "2026-11-29",
     "1651526": "2026-11-29",
     "1651527": "2026-11-29",
+    "1651528": "2026-11-30",
     "1651529": "2026-11-29",
+    "1651530": "2026-11-30",
     "1651534": "2026-11-29",
     "1651537": "2026-11-29",
     "1651538": "2026-11-29",
@@ -33861,6 +33973,8 @@
     "1651655": "2026-11-25",
     "1651686": "2026-11-29",
     "1651745": "2026-11-27",
+    "1651747": "2026-11-29",
+    "1651748": "2026-11-30",
     "1651811": "2026-11-25",
     "1651812": "2026-11-25",
     "1651813": "2026-11-26",
@@ -33888,6 +34002,9 @@
     "1651844": "2026-11-28",
     "1651845": "2026-11-28",
     "1651846": "2026-11-28",
+    "1651847": "2026-11-29",
+    "1651848": "2026-11-29",
+    "1651849": "2026-11-29",
     "1651850": "2026-11-27",
     "1651851": "2026-11-27",
     "1651852": "2026-11-28",
@@ -33905,6 +34022,8 @@
     "1652053": "2026-11-29",
     "1652054": "2026-11-29",
     "1652055": "2026-11-28",
+    "1652056": "2026-11-30",
+    "1652057": "2026-11-30",
     "1652058": "2026-11-28",
     "1652059": "2026-11-29",
     "1652060": "2026-11-29",
@@ -33930,6 +34049,15 @@
     "1652949": "2026-11-29",
     "1652950": "2026-11-29",
     "1652951": "2026-11-29",
+    "1652952": "2026-11-30",
+    "1652953": "2026-11-30",
+    "1652954": "2026-11-30",
+    "1652955": "2026-11-30",
+    "1652956": "2026-11-30",
+    "1652957": "2026-11-30",
+    "1652958": "2026-11-30",
+    "1652959": "2026-11-30",
+    "1652960": "2026-11-30",
     "1652965": "2026-11-28",
     "1652966": "2026-11-28",
     "1652967": "2026-11-28",
@@ -33943,7 +34071,15 @@
     "1652983": "2026-11-29",
     "1653342": "2026-11-29",
     "1653343": "2026-11-29",
-    "1653344": "2026-11-29"
+    "1653344": "2026-11-29",
+    "1653345": "2026-11-30",
+    "1653481": "2026-11-30",
+    "1653482": "2026-11-30",
+    "1653483": "2026-11-30",
+    "1653484": "2026-11-30",
+    "1653485": "2026-11-30",
+    "1653486": "2026-11-30",
+    "1653487": "2026-11-30"
   },
   "history": [
     {
@@ -34015,6 +34151,16 @@
       "errors": 0,
       "seasonChanges": 4,
       "output": 945
+    },
+    {
+      "at": "2026-12-01T02:25:35.070Z",
+      "mode": "monthly",
+      "requests": 974,
+      "updatedLeagues": 973,
+      "newFixtures": 248,
+      "errors": 0,
+      "seasonChanges": 3,
+      "output": 947
     }
   ]
 }
