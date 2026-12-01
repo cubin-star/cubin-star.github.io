@@ -1,8 +1,8 @@
 [
   {
-    "league": "League Two",
-    "homeTeam": "York",
-    "awayTeam": "Shrewsbury",
+    "league": "League One",
+    "homeTeam": "Cambridge United",
+    "awayTeam": "Leicester",
     "tip": "Over 2.5",
     "odds": "",
     "halftimeScore": "2:0",
@@ -13,8 +13,8 @@
     "kickoff": "2026-12-01T19:45:00.000Z",
     "resolvedAt": "",
     "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.34 | Shots: 10/4 | winXG: 1.15 | losingXG: 0.19 losingSOT: 2 | @HT | Pre O2.5: 1.82",
-    "apiFixtureId": 1563898,
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 2.37 | Shots: 17/5 | winXG: 1.28 | losingXG: 1.09 losingSOT: 2 | @HT | Pre O2.5: 1.68",
+    "apiFixtureId": 1564443,
     "tipSource": "A",
     "tipEvalA": true,
     "tipEvalB": false,
