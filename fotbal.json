@@ -1,24 +1,24 @@
 [
   {
-    "League": "Persha Liga",
-    "Match": "Ahrobiznes Volochysk vs Kolos Kovalivka II",
+    "League": "Copa del Rey",
+    "Match": "Huesca vs Girona",
     "Tip": "Over 2.5",
-    "Odds": "1.92",
-    "Date": "2026-11-30T10:00:00+00:00"
+    "Odds": "1.95",
+    "Date": "2026-12-01T18:30:00+00:00"
   },
   {
-    "League": "Erovnuli Liga",
-    "Match": "Rustavi vs Spaeri",
+    "League": "Cupa României",
+    "Match": "Bihor Oradea vs Arges Pitesti",
     "Tip": "Over 2.5",
-    "Odds": "1.85",
-    "Date": "2026-11-30T15:00:00+00:00"
+    "Odds": "1.90",
+    "Date": "2026-12-01T18:00:00+00:00"
   },
   {
-    "League": "Premier League",
-    "Match": "Shakhtar Donetsk vs Bukovyna",
+    "League": "Schweizer Cup",
+    "Match": "Lausanne vs Grasshoppers",
     "Tip": "Over 2.5",
-    "Odds": "1.77",
-    "Date": "2026-11-30T16:00:00+00:00",
+    "Odds": "1.75",
+    "Date": "2026-12-01T19:30:00+00:00",
     "locked": true
   }
 ]
