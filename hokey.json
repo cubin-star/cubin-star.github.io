@@ -1,9 +1,16 @@
 [
   {
-    "league": "National League",
-    "match": "Zug vs Ambri-Piotta",
+    "league": "Champions League",
+    "match": "Frölunda vs Kolner",
     "tip": "Over 5.5",
-    "odds": "1.82",
+    "odds": "1.84",
     "qualified15": true
+  },
+  {
+    "league": "Ligue Magnus",
+    "match": "Rouen vs Marseille",
+    "tip": "Over 5.5",
+    "odds": "1.87",
+    "qualified13": true
   }
 ]
