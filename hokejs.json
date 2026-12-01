@@ -1,9 +1,16 @@
 [
   {
-    "league": "National League",
-    "match": "Zug vs Ambri-Piotta",
+    "league": "Metal Ligaen",
+    "match": "Sonderjyske Ishockey vs Aalborg",
     "tip": "Over 3.5",
-    "odds": "1.22",
-    "date": "2026-11-30T18:45:00+00:00"
+    "odds": "1.20",
+    "date": "2026-12-01T18:00:00+00:00"
+  },
+  {
+    "league": "NHL",
+    "match": "Detroit Red Wings vs Calgary Flames",
+    "tip": "Over 3.5",
+    "odds": "1.19",
+    "date": "2026-12-02T00:00:00+00:00"
   }
 ]
