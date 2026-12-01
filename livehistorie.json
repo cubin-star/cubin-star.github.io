@@ -1,11 +1,11 @@
 [
   {
     "league": "League Two",
-    "homeTeam": "Barnet",
-    "awayTeam": "Rotherham",
-    "tip": "Over 1.5",
+    "homeTeam": "York",
+    "awayTeam": "Shrewsbury",
+    "tip": "Over 2.5",
     "odds": "",
-    "halftimeScore": "1:0",
+    "halftimeScore": "2:0",
     "liveOdds": "",
     "finalScore": "",
     "result": "",
@@ -13,12 +13,12 @@
     "kickoff": "2026-12-01T19:45:00.000Z",
     "resolvedAt": "",
     "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 1.75 | Shots: 14/6 | winXG: 0.99 | losingXG: 0.76 losingSOT: 2 | @HT | Pre O2.5: 1.6",
-    "apiFixtureId": 1563888,
-    "tipSource": "C",
-    "tipEvalA": false,
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.34 | Shots: 10/4 | winXG: 1.15 | losingXG: 0.19 losingSOT: 2 | @HT | Pre O2.5: 1.82",
+    "apiFixtureId": 1563898,
+    "tipSource": "A",
+    "tipEvalA": true,
     "tipEvalB": false,
-    "tipEvalC": true
+    "tipEvalC": false
   },
   {
     "league": "DFB Pokal",
