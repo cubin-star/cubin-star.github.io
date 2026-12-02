@@ -1,9 +1,23 @@
 [
   {
-    "League": "Non League Premier - Southern South",
-    "Match": "Berkhamsted vs Basingstoke Town",
+    "League": "AFC Champions League Elite",
+    "Match": "Port FC vs Kashima",
     "Tip": "Over 1.5",
-    "Odds": "1.14",
-    "Date": "2026-12-01T19:45:00+00:00"
+    "Odds": "1.12",
+    "Date": "2026-12-02T12:15:00+00:00"
+  },
+  {
+    "League": "Ligat Ha'al",
+    "Match": "Maccabi Haifa vs Beitar Jerusalem",
+    "Tip": "Over 1.5",
+    "Odds": "1.13",
+    "Date": "2026-12-02T18:30:00+00:00"
+  },
+  {
+    "League": "Premiership",
+    "Match": "Heart Of Midlothian vs Aberdeen",
+    "Tip": "Over 1.5",
+    "Odds": "1.15",
+    "Date": "2026-12-02T19:45:00+00:00"
   }
 ]
