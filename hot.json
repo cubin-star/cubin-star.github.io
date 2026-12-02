@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1551500,
-    "league": "First League",
-    "match": "Bregalnica Štip - Sileks",
-    "kickoff": "2026-12-01T13:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.05",
-    "group": 1
-  },
-  {
-    "fixtureId": 1604075,
-    "league": "Division 1",
-    "match": "Al Jandal - Jeddah Club",
-    "kickoff": "2026-12-01T13:25:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.20",
-    "group": 1
-  },
-  {
-    "fixtureId": 1651125,
-    "league": "Cup",
-    "match": "Gomora United FC - NWU FC",
-    "kickoff": "2026-12-01T14:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.15",
-    "group": 2
-  },
-  {
-    "fixtureId": 1635342,
+    "fixtureId": 1557492,
     "league": "Premier League",
-    "match": "Lugazi - URA",
-    "kickoff": "2026-12-01T14:00:00+01:00",
+    "match": "Hull City - Nottingham Forest",
+    "kickoff": "2026-12-02T20:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.15",
+    "odds": "2.00",
+    "group": 1
+  },
+  {
+    "fixtureId": 1651130,
+    "league": "Cup",
+    "match": "The Bees - Leicesterfield",
+    "kickoff": "2026-12-02T14:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.36",
+    "group": 1
+  },
+  {
+    "fixtureId": 1648051,
+    "league": "DBU Pokalen",
+    "match": "FC Copenhagen - FC Midtjylland",
+    "kickoff": "2026-12-02T19:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.22",
     "group": 2
   },
   {
-    "fixtureId": 1651155,
-    "league": "Primera A",
-    "match": "Bucaramanga - Deportivo Cali",
-    "kickoff": "2026-12-02T00:20:00+01:00",
+    "fixtureId": 1492487,
+    "league": "Serie A",
+    "match": "Remo - Corinthians",
+    "kickoff": "2026-12-03T01:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.18",
+    "odds": "2.10",
+    "group": 2
+  },
+  {
+    "fixtureId": 1590109,
+    "league": "Superliga",
+    "match": "Teuta Durrës - Vllaznia Shkodër",
+    "kickoff": "2026-12-02T18:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.22",
     "group": 3
   },
   {
-    "fixtureId": 1635115,
+    "fixtureId": 1635114,
     "league": "Premijer Liga",
-    "match": "Radnik Bijeljina - Čelik",
-    "kickoff": "2026-12-01T18:00:00+01:00",
+    "match": "FK Sarajevo - Velež",
+    "kickoff": "2026-12-02T18:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.14",
+    "odds": "2.20",
     "group": 3
   }
 ]
