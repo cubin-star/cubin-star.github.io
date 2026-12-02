@@ -1,24 +1,24 @@
 [
   {
     "League": "Copa del Rey",
-    "Match": "Huesca vs Girona",
+    "Match": "Zamora vs Valladolid",
     "Tip": "Over 2.5",
-    "Odds": "1.95",
-    "Date": "2026-12-01T18:30:00+00:00"
+    "Odds": "1.92",
+    "Date": "2026-12-02T19:00:00+00:00"
   },
   {
-    "League": "Cupa României",
-    "Match": "Bihor Oradea vs Arges Pitesti",
+    "League": "Premier League",
+    "Match": "Aston Villa vs Everton",
     "Tip": "Over 2.5",
-    "Odds": "1.90",
-    "Date": "2026-12-01T18:00:00+00:00"
+    "Odds": "1.79",
+    "Date": "2026-12-02T20:15:00+00:00"
   },
   {
-    "League": "Schweizer Cup",
-    "Match": "Lausanne vs Grasshoppers",
+    "League": "Cup",
+    "Match": "Tychy 71 vs Chrobry Głogów",
     "Tip": "Over 2.5",
     "Odds": "1.75",
-    "Date": "2026-12-01T19:30:00+00:00",
+    "Date": "2026-12-02T14:00:00+00:00",
     "locked": true
   }
 ]
