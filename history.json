@@ -1,5 +1,35 @@
 [
   {
+    "sport": "basketball",
+    "league": "NBA",
+    "match": "Philadelphia 76ers vs Memphis Grizzlies",
+    "tip": "Over 212.5",
+    "odds": "1.18",
+    "date": "2026-12-02T00:00:00+00:00",
+    "score": "103:97",
+    "result": "✗"
+  },
+  {
+    "sport": "football",
+    "league": "Premier League",
+    "match": "Coventry vs Ipswich",
+    "tip": "Over 1.5",
+    "odds": "1.20",
+    "date": "2026-12-01T20:00:00+00:00",
+    "score": "2:0",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "Metal Ligaen",
+    "match": "Sonderjyske Ishockey vs Aalborg",
+    "tip": "Over 3.5",
+    "odds": "1.20",
+    "date": "2026-12-01T18:00:00+00:00",
+    "score": "3:2",
+    "result": "✓"
+  },
+  {
     "sport": "football",
     "league": "Serie A",
     "match": "Cagliari vs AC Milan",
@@ -1967,36 +1997,6 @@
     "odds": "1.25",
     "date": "2026-09-28T18:30:00+00:00",
     "score": "0:2",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Hockey Allsvenskan",
-    "match": "Nybro vs MODO",
-    "tip": "Over 3.5",
-    "odds": "1.23",
-    "date": "2026-09-28T17:00:00+00:00",
-    "score": "2:3",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Extraliga",
-    "match": "Sparta Prague vs Karlovy Vary",
-    "tip": "Over 3.5",
-    "odds": "1.25",
-    "date": "2026-09-28T14:00:00+00:00",
-    "score": "0:1",
-    "result": "✗"
-  },
-  {
-    "sport": "football",
-    "league": "Liga MX",
-    "match": "Necaxa vs Club America",
-    "tip": "Over 1.5",
-    "odds": "1.20",
-    "date": "2026-09-28T03:10:00+00:00",
-    "score": "2:4",
     "result": "✓"
   }
 ]
