@@ -1,16 +1,16 @@
 [
   {
-    "league": "Metal Ligaen",
-    "match": "Sonderjyske Ishockey vs Aalborg",
+    "league": "Liiga",
+    "match": "Kiekko-Espoo vs SaiPa",
     "tip": "Over 3.5",
-    "odds": "1.20",
-    "date": "2026-12-01T18:00:00+00:00"
+    "odds": "1.22",
+    "date": "2026-12-02T16:30:00+00:00"
   },
   {
-    "league": "NHL",
-    "match": "Detroit Red Wings vs Calgary Flames",
+    "league": "National League",
+    "match": "Lausanne vs Langnau Tigers",
     "tip": "Over 3.5",
     "odds": "1.19",
-    "date": "2026-12-02T00:00:00+00:00"
+    "date": "2026-12-02T18:45:00+00:00"
   }
 ]
