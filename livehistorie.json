@@ -1,5 +1,26 @@
 [
   {
+    "league": "Primera A",
+    "homeTeam": "Bucaramanga",
+    "awayTeam": "Deportivo Cali",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-01T23:20:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.54 | Shots: 8/3 | winXG: 0.34 | losingXG: 0.20 losingSOT: 1 | @HT | Pre O2.5: 2.18",
+    "apiFixtureId": 1651155,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Premier League",
     "homeTeam": "Coventry",
     "awayTeam": "Ipswich",
