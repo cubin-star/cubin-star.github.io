@@ -1,5 +1,26 @@
 [
   {
+    "league": "Premiership",
+    "homeTeam": "ST Johnstone",
+    "awayTeam": "ST Mirren",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "0:2",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-02T19:45:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 1.49 | Shots: 18/5 | winXG: 0.68 | losingXG: 0.81 losingSOT: 2 | @HT | Pre O2.5: 1.7149999999999999",
+    "apiFixtureId": 1556723,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Premier League",
     "homeTeam": "Manchester City",
     "awayTeam": "Leeds",
