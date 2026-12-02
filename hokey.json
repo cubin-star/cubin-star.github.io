@@ -1,16 +1,16 @@
 [
   {
-    "league": "Champions League",
-    "match": "Frölunda vs Kolner",
+    "league": "Division 1",
+    "match": "Lorenskog vs Comet",
     "tip": "Over 5.5",
-    "odds": "1.84",
+    "odds": "1.75",
     "qualified15": true
   },
   {
-    "league": "Ligue Magnus",
-    "match": "Rouen vs Marseille",
+    "league": "MySports League",
+    "match": "EHC Frauenfeld vs Lyss",
     "tip": "Over 5.5",
-    "odds": "1.87",
-    "qualified13": true
+    "odds": "1.84",
+    "qualified15": true
   }
 ]
