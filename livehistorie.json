@@ -1,5 +1,26 @@
 [
   {
+    "league": "Premier League",
+    "homeTeam": "Manchester City",
+    "awayTeam": "Leeds",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-02T19:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.00 | Shots: 11/3 | winXG: 0.87 | losingXG: 0.13 losingSOT: 0 | @HT | Pre O2.5: 1.67",
+    "apiFixtureId": 1557494,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "AFC Champions League Two",
     "homeTeam": "FC Seoul",
     "awayTeam": "Melbourne Victory",
