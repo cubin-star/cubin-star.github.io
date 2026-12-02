@@ -1,5 +1,26 @@
 [
   {
+    "league": "AFC Champions League Two",
+    "homeTeam": "FC Seoul",
+    "awayTeam": "Melbourne Victory",
+    "tip": "Over 3.5",
+    "odds": "",
+    "halftimeScore": "2:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-02T10:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:1 | xG: 0.70 | Shots: 14/4 | winXG: 0.36 | losingXG: 0.34 losingSOT: 2 | @HT | Pre O2.5: 1.63",
+    "apiFixtureId": 1630420,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "Premier League",
     "homeTeam": "Coventry",
     "awayTeam": "Ipswich",
