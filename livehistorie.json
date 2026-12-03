@@ -1,5 +1,26 @@
 [
   {
+    "league": "Liga MX",
+    "homeTeam": "Toluca",
+    "awayTeam": "Cruz Azul",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-03T02:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 2.33 | Shots: 22/5 | winXG: 1.16 | losingXG: 1.17 losingSOT: 0 | @HT | Pre O2.5: 1.63",
+    "apiFixtureId": 1653454,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Primera A",
     "homeTeam": "Once Caldas",
     "awayTeam": "Independiente Medellin",
