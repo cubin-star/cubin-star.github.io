@@ -1,24 +1,24 @@
 [
   {
     "League": "Copa del Rey",
-    "Match": "Zamora vs Valladolid",
+    "Match": "CD Coria vs Malaga",
     "Tip": "Over 2.5",
-    "Odds": "1.92",
-    "Date": "2026-12-02T19:00:00+00:00"
+    "Odds": "1.82",
+    "Date": "2026-12-03T20:00:00+00:00"
   },
   {
     "League": "Premier League",
-    "Match": "Aston Villa vs Everton",
+    "Match": "Tottenham vs Fulham",
     "Tip": "Over 2.5",
-    "Odds": "1.79",
-    "Date": "2026-12-02T20:15:00+00:00"
+    "Odds": "1.91",
+    "Date": "2026-12-03T20:00:00+00:00"
   },
   {
-    "League": "Cup",
-    "Match": "Tychy 71 vs Chrobry Głogów",
+    "League": "1. Division",
+    "Match": "Krasava Ypsonas vs Nea Salamis",
     "Tip": "Over 2.5",
-    "Odds": "1.75",
-    "Date": "2026-12-02T14:00:00+00:00",
+    "Odds": "1.86",
+    "Date": "2026-12-03T17:00:00+00:00",
     "locked": true
   }
 ]
