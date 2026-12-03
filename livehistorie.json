@@ -1,5 +1,26 @@
 [
   {
+    "league": "Pro League",
+    "homeTeam": "Al-Jazira",
+    "awayTeam": "Al Ain",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-03T15:25:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.66 | Shots: 9/2 | winXG: 0.44 | losingXG: 0.22 losingSOT: 0 | @HT | Pre O2.5: 1.67",
+    "apiFixtureId": 1643070,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Liga MX",
     "homeTeam": "Toluca",
     "awayTeam": "Cruz Azul",
