@@ -1,5 +1,26 @@
 [
   {
+    "league": "Ligat Ha'al",
+    "homeTeam": "Hapoel Tel Aviv",
+    "awayTeam": "Maccabi Netanya",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-03T18:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.67 | Shots: 12/6 | winXG: 0.99 | losingXG: 0.68 losingSOT: 2 | @HT | Pre O2.5: 1.69",
+    "apiFixtureId": 1555557,
+    "tipSource": "A+B+C",
+    "tipEvalA": true,
+    "tipEvalB": true,
+    "tipEvalC": true
+  },
+  {
     "league": "Pro League",
     "homeTeam": "Al-Jazira",
     "awayTeam": "Al Ain",
