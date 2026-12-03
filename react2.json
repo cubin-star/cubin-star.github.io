@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1635516,
-    "league": "Cup",
-    "match": "Kifisia - Larisa",
-    "kickoff": "2026-12-02T18:00:00+01:00",
+    "fixtureId": 1651873,
+    "league": "Copa Chile",
+    "match": "Coquimbo Unido - Universidad de Chile",
+    "kickoff": "2026-12-03T22:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "1.95",
     "group": 1
   },
   {
-    "fixtureId": 1632078,
-    "league": "Division Profesional - Clausura",
-    "match": "Deportivo Recoleta - Sportivo Luqueno",
-    "kickoff": "2026-12-02T23:00:00+01:00",
+    "fixtureId": 1651662,
+    "league": "Copa del Rey",
+    "match": "CD Coria - Malaga",
+    "kickoff": "2026-12-03T21:00:00+01:00",
     "tip": "Away win",
-    "odds": "2.20",
+    "odds": "1.94",
     "group": 1
   },
   {
-    "fixtureId": 1557488,
-    "league": "Premier League",
-    "match": "Bournemouth - Brighton",
-    "kickoff": "2026-12-02T21:15:00+01:00",
+    "fixtureId": 1653453,
+    "league": "Liga MX",
+    "match": "Monterrey - Guadalajara Chivas",
+    "kickoff": "2026-12-04T04:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.05",
+    "group": 2
+  },
+  {
+    "fixtureId": 1555557,
+    "league": "Ligat Ha'al",
+    "match": "Hapoel Tel Aviv - Maccabi Netanya",
+    "kickoff": "2026-12-03T19:00:00+01:00",
     "tip": "Home win",
-    "odds": "2.17",
+    "odds": "1.83",
     "group": 2
   },
   {
-    "fixtureId": 1492485,
-    "league": "Serie A",
-    "match": "Gremio - Mirassol",
-    "kickoff": "2026-12-03T01:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.00",
-    "group": 2
-  },
-  {
-    "fixtureId": 1651678,
-    "league": "Copa del Rey",
-    "match": "Sabadell - Sporting Gijon",
-    "kickoff": "2026-12-02T20:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.17",
+    "fixtureId": 1557496,
+    "league": "Premier League",
+    "match": "Tottenham - Fulham",
+    "kickoff": "2026-12-03T21:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.78",
     "group": 3
   },
   {
-    "fixtureId": 1648355,
-    "league": "DFB Pokal",
-    "match": "Eintracht Frankfurt - Borussia Dortmund",
-    "kickoff": "2026-12-02T20:45:00+01:00",
-    "tip": "Away win",
-    "odds": "2.02",
+    "fixtureId": 1640309,
+    "league": "League Cup",
+    "match": "Asyut Petrol - El Mokawloon",
+    "kickoff": "2026-12-03T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.45",
     "group": 3
   }
 ]
