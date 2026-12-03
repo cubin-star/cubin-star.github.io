@@ -1,16 +1,9 @@
 [
   {
-    "league": "Liiga",
-    "match": "Kiekko-Espoo vs SaiPa",
+    "league": "SHL",
+    "match": "HV 71 vs Skellefteå",
     "tip": "Over 3.5",
-    "odds": "1.22",
-    "date": "2026-12-02T16:30:00+00:00"
-  },
-  {
-    "league": "National League",
-    "match": "Lausanne vs Langnau Tigers",
-    "tip": "Over 3.5",
-    "odds": "1.19",
-    "date": "2026-12-02T18:45:00+00:00"
+    "odds": "1.21",
+    "date": "2026-12-03T18:00:00+00:00"
   }
 ]
