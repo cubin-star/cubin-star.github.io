@@ -1,16 +1,16 @@
 [
   {
-    "league": "Division 1",
-    "match": "Lorenskog vs Comet",
+    "league": "SHL",
+    "match": "Linkoping vs Farjestad",
     "tip": "Over 5.5",
-    "odds": "1.75",
-    "qualified15": true
+    "odds": "1.96",
+    "qualified13": true
   },
   {
-    "league": "MySports League",
-    "match": "EHC Frauenfeld vs Lyss",
+    "league": "National League",
+    "match": "Zug vs Ajoie",
     "tip": "Over 5.5",
-    "odds": "1.84",
-    "qualified15": true
+    "odds": "1.85",
+    "qualified13": true
   }
 ]
