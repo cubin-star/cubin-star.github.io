@@ -1,5 +1,26 @@
 [
   {
+    "league": "Primera A",
+    "homeTeam": "Once Caldas",
+    "awayTeam": "Independiente Medellin",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-02T23:20:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 2.16 | Shots: 21/9 | winXG: 1.78 | losingXG: 0.38 losingSOT: 3 | @HT | Pre O2.5: 2.09",
+    "apiFixtureId": 1651157,
+    "tipSource": "C",
+    "tipEvalA": false,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "Premiership",
     "homeTeam": "ST Johnstone",
     "awayTeam": "ST Mirren",
