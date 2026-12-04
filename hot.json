@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1651683,
-    "league": "Copa del Rey",
-    "match": "Zaragoza - Burgos",
-    "kickoff": "2026-12-03T21:00:00+01:00",
+    "fixtureId": 1570473,
+    "league": "La Liga",
+    "match": "Alaves - Espanyol",
+    "kickoff": "2026-12-04T21:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.12",
+    "group": 1
+  },
+  {
+    "fixtureId": 1606799,
+    "league": "J2 League",
+    "match": "Fujieda MYFC - Blaublitz Akita",
+    "kickoff": "2026-12-05T06:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.25",
+    "group": 1
+  },
+  {
+    "fixtureId": 1590236,
+    "league": "First NL",
+    "match": "Hrvace - HNK Cibalia",
+    "kickoff": "2026-12-04T13:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.15",
-    "group": 1
-  },
-  {
-    "fixtureId": 1653361,
-    "league": "Liga Nacional",
-    "match": "Deportivo San Pedro - Mixco",
-    "kickoff": "2026-12-03T22:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.00",
-    "group": 1
-  },
-  {
-    "fixtureId": 1653400,
-    "league": "Primera División",
-    "match": "Liverpool Montevideo - Penarol",
-    "kickoff": "2026-12-04T00:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.60",
     "group": 2
   },
   {
-    "fixtureId": 1651262,
-    "league": "Premier League",
-    "match": "Al Ittifaq Maqaba - Sitra",
-    "kickoff": "2026-12-03T17:00:00+01:00",
+    "fixtureId": 1615273,
+    "league": "Tercera División RFEF - Group 9",
+    "match": "Marbelli - Motril",
+    "kickoff": "2026-12-04T12:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.97",
+    "odds": "2.20",
     "group": 2
   },
   {
-    "fixtureId": 1551112,
-    "league": "First League",
-    "match": "Levski Sofia - Ludogorets",
-    "kickoff": "2026-12-03T17:30:00+01:00",
+    "fixtureId": 1558054,
+    "league": "1. SNL",
+    "match": "Aluminij - Mura",
+    "kickoff": "2026-12-04T15:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.33",
+    "odds": "1.95",
     "group": 3
   },
   {
-    "fixtureId": 1617106,
-    "league": "Tercera División RFEF - Group 15",
-    "match": "Avance Ezcabarte - Bidezarra",
-    "kickoff": "2026-12-03T12:00:00+01:00",
+    "fixtureId": 1551164,
+    "league": "First League",
+    "match": "Slavia Sofia - Botev Vratsa",
+    "kickoff": "2026-12-04T11:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.98",
+    "odds": "2.35",
     "group": 3
   }
 ]

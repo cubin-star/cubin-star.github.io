@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1651873,
-    "league": "Copa Chile",
-    "match": "Coquimbo Unido - Universidad de Chile",
-    "kickoff": "2026-12-03T22:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.95",
-    "group": 1
-  },
-  {
-    "fixtureId": 1651662,
-    "league": "Copa del Rey",
-    "match": "CD Coria - Malaga",
-    "kickoff": "2026-12-03T21:00:00+01:00",
+    "fixtureId": 1552250,
+    "league": "Eredivisie",
+    "match": "Telstar - Groningen",
+    "kickoff": "2026-12-04T20:00:00+01:00",
     "tip": "Away win",
-    "odds": "1.94",
+    "odds": "2.21",
     "group": 1
   },
   {
-    "fixtureId": 1653453,
-    "league": "Liga MX",
-    "match": "Monterrey - Guadalajara Chivas",
-    "kickoff": "2026-12-04T04:00:00+01:00",
+    "fixtureId": 1561978,
+    "league": "Bundesliga",
+    "match": "SCR Altach - Red Bull Salzburg",
+    "kickoff": "2026-12-04T19:30:00+01:00",
+    "tip": "Away win",
+    "odds": "1.75",
+    "group": 1
+  },
+  {
+    "fixtureId": 1556180,
+    "league": "J1 League",
+    "match": "V-varen Nagasaki - Shimizu S-pulse",
+    "kickoff": "2026-12-05T07:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.05",
+    "odds": "2.12",
     "group": 2
   },
   {
-    "fixtureId": 1555557,
-    "league": "Ligat Ha'al",
-    "match": "Hapoel Tel Aviv - Maccabi Netanya",
-    "kickoff": "2026-12-03T19:00:00+01:00",
-    "tip": "Home win",
-    "odds": "1.83",
+    "fixtureId": 1553253,
+    "league": "Ekstraklasa",
+    "match": "Zaglebie Lubin - Wisla Krakow",
+    "kickoff": "2026-12-04T20:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.10",
     "group": 2
   },
   {
-    "fixtureId": 1557496,
-    "league": "Premier League",
-    "match": "Tottenham - Fulham",
-    "kickoff": "2026-12-03T21:00:00+01:00",
+    "fixtureId": 1551392,
+    "league": "1. Division",
+    "match": "Kolding IF - Esbjerg",
+    "kickoff": "2026-12-04T19:00:00+01:00",
     "tip": "Home win",
-    "odds": "1.78",
+    "odds": "2.13",
     "group": 3
   },
   {
-    "fixtureId": 1640309,
-    "league": "League Cup",
-    "match": "Asyut Petrol - El Mokawloon",
-    "kickoff": "2026-12-03T16:00:00+01:00",
+    "fixtureId": 1632076,
+    "league": "Division Profesional - Clausura",
+    "match": "Club Guarani - Sportivo Trinidense",
+    "kickoff": "2026-12-05T00:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.45",
+    "odds": "1.95",
     "group": 3
   }
 ]
