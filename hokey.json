@@ -1,16 +1,16 @@
 [
   {
-    "league": "SHL",
-    "match": "Linkoping vs Farjestad",
+    "league": "Liiga",
+    "match": "IFK Helsinki vs KooKoo",
     "tip": "Over 5.5",
-    "odds": "1.96",
-    "qualified13": true
+    "odds": "1.75",
+    "qualified15": true
   },
   {
-    "league": "National League",
-    "match": "Zug vs Ajoie",
+    "league": "DEL 2",
+    "match": "Starbulls Rosenheim vs Dresdner Eislowen",
     "tip": "Over 5.5",
-    "odds": "1.85",
-    "qualified13": true
+    "odds": "2.02",
+    "qualified15": true
   }
 ]
