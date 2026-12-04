@@ -1,5 +1,26 @@
 [
   {
+    "league": "Thai League 1",
+    "homeTeam": "Rayong FC",
+    "awayTeam": "Sukhothai FC",
+    "tip": "Over 3.5",
+    "odds": "",
+    "halftimeScore": "2:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-04T12:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:1 | xG: 2.00 | Shots: 13/8 | winXG: 1.20 | losingXG: 0.80 losingSOT: 3 | @HT | Pre O2.5: 1.6949999999999998",
+    "apiFixtureId": 1598092,
+    "tipSource": "C",
+    "tipEvalA": false,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "Division Profesional - Clausura",
     "homeTeam": "Rubio NU",
     "awayTeam": "Cerro Porteno",
