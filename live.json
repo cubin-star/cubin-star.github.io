@@ -1,9 +1,37 @@
 [
   {
-    "League": "Super League",
-    "Match": "Pakhtakor vs Sogdiana",
+    "League": "Liga Alef",
+    "Match": "Maccabi Nujeidat Ahmed vs Hapoel Nazareth Illit",
     "Tip": "Over 1.5",
     "Odds": "1.14",
-    "Date": "2026-12-03T09:00:00+00:00"
+    "Date": "2026-12-04T11:00:00+00:00"
+  },
+  {
+    "League": "Indian Super League",
+    "Match": "East Bengal II vs Minerva Punjab",
+    "Tip": "Over 1.5",
+    "Odds": "1.16",
+    "Date": "2026-12-04T14:00:00+00:00"
+  },
+  {
+    "League": "2. Bundesliga",
+    "Match": "Arminia Bielefeld vs Dynamo Dresden",
+    "Tip": "Over 1.5",
+    "Odds": "1.22",
+    "Date": "2026-12-04T17:30:00+00:00"
+  },
+  {
+    "League": "Eerste Divisie",
+    "Match": "Vitesse vs VVV Venlo",
+    "Tip": "Over 1.5",
+    "Odds": "1.18",
+    "Date": "2026-12-04T19:00:00+00:00"
+  },
+  {
+    "League": "J1 League",
+    "Match": "JEF United Chiba vs Kashima",
+    "Tip": "Over 1.5",
+    "Odds": "1.24",
+    "Date": "2026-12-05T04:00:00+00:00"
   }
 ]
