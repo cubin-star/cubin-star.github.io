@@ -1,26 +1,5 @@
 [
   {
-    "league": "FA Cup",
-    "homeTeam": "Colchester",
-    "awayTeam": "Mansfield Town",
-    "tip": "Over 1.5",
-    "odds": "",
-    "halftimeScore": "0:1",
-    "liveOdds": "",
-    "finalScore": "",
-    "result": "",
-    "sport": "football",
-    "kickoff": "2026-12-05T15:00:00.000Z",
-    "resolvedAt": "",
-    "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 0:1 | xG: 0.88 | Shots: 14/6 | winXG: 0.61 | losingXG: 0.28 losingSOT: 2 | @HT | Pre O2.5: 1.67",
-    "apiFixtureId": 1649675,
-    "tipSource": "B",
-    "tipEvalA": false,
-    "tipEvalB": true,
-    "tipEvalC": false
-  },
-  {
     "league": "Czech Liga",
     "homeTeam": "Sigma Olomouc",
     "awayTeam": "Artis",
