@@ -1,58 +1,58 @@
 [
   {
-    "fixtureId": 1621689,
-    "league": "Liga Alef",
-    "match": "Hapoel Hadera - Dimona",
-    "kickoff": "2026-12-04T11:00:00+01:00",
+    "fixtureId": 1556176,
+    "league": "J1 League",
+    "match": "Machida Zelvia - Fagiano Okayama",
+    "kickoff": "2026-12-06T08:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.95"
+    "odds": "1.97"
   },
   {
-    "fixtureId": 1622673,
-    "league": "Premier League",
-    "match": "Al Qadsia - Kazma",
-    "kickoff": "2026-12-04T17:35:00+01:00",
+    "fixtureId": 1601637,
+    "league": "Serie B",
+    "match": "Juve Stabia - Benevento",
+    "kickoff": "2026-12-05T19:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.95"
-  },
-  {
-    "fixtureId": 1642137,
-    "league": "Professional League",
-    "match": "Al Nasr - Oman Club",
-    "kickoff": "2026-12-04T15:20:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.44"
-  },
-  {
-    "fixtureId": 1576552,
-    "league": "Segunda Liga",
-    "match": "Leixoes - Feirense",
-    "kickoff": "2026-12-04T19:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.04"
-  },
-  {
-    "fixtureId": 1565322,
-    "league": "Liga I",
-    "match": "Farul Constanta - FCSB",
-    "kickoff": "2026-12-04T19:00:00+01:00",
-    "tip": "Away win",
-    "odds": "2.09"
-  },
-  {
-    "fixtureId": 1606800,
-    "league": "J2 League",
-    "match": "Tokushima Vortis - Jubilo Iwata",
-    "kickoff": "2026-12-05T06:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.15"
-  },
-  {
-    "fixtureId": 1570473,
-    "league": "La Liga",
-    "match": "Alaves - Espanyol",
-    "kickoff": "2026-12-04T21:00:00+01:00",
-    "tip": "Home win",
     "odds": "1.98"
+  },
+  {
+    "fixtureId": 1649678,
+    "league": "FA Cup",
+    "match": "Exeter City - Stevenage",
+    "kickoff": "2026-12-05T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.10"
+  },
+  {
+    "fixtureId": 1561979,
+    "league": "Bundesliga",
+    "match": "TSV Hartberg - Grazer AK",
+    "kickoff": "2026-12-05T17:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.79"
+  },
+  {
+    "fixtureId": 1570047,
+    "league": "Segunda División",
+    "match": "FC Andorra - Oviedo",
+    "kickoff": "2026-12-05T18:30:00+01:00",
+    "tip": "Home win",
+    "odds": "2.10"
+  },
+  {
+    "fixtureId": 1552843,
+    "league": "Ligue 1",
+    "match": "Strasbourg - Lorient",
+    "kickoff": "2026-12-05T20:45:00+01:00",
+    "tip": "Home win",
+    "odds": "2.10"
+  },
+  {
+    "fixtureId": 1560293,
+    "league": "NB I",
+    "match": "Nyiregyhaza - MTK Budapest",
+    "kickoff": "2026-12-05T19:15:00+01:00",
+    "tip": "Home win",
+    "odds": "2.22"
   }
 ]

@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1552250,
-    "league": "Eredivisie",
-    "match": "Telstar - Groningen",
-    "kickoff": "2026-12-04T20:00:00+01:00",
-    "tip": "Away win",
-    "odds": "2.21",
+    "fixtureId": 1556724,
+    "league": "Premiership",
+    "match": "Aberdeen - Dundee Utd",
+    "kickoff": "2026-12-05T15:00:00Z",
+    "tip": "Under 2.5",
+    "odds": "2.5",
     "group": 1
   },
   {
-    "fixtureId": 1561978,
-    "league": "Bundesliga",
-    "match": "SCR Altach - Red Bull Salzburg",
-    "kickoff": "2026-12-04T19:30:00+01:00",
-    "tip": "Away win",
-    "odds": "1.75",
+    "fixtureId": 1571653,
+    "league": "Second League",
+    "match": "Vihren - Hebar 1918",
+    "kickoff": "2026-12-05T10:30:00Z",
+    "tip": "Over 2.5",
+    "odds": "1.9",
     "group": 1
   },
   {
-    "fixtureId": 1556180,
-    "league": "J1 League",
-    "match": "V-varen Nagasaki - Shimizu S-pulse",
-    "kickoff": "2026-12-05T07:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.12",
-    "group": 2
-  },
-  {
-    "fixtureId": 1553253,
-    "league": "Ekstraklasa",
-    "match": "Zaglebie Lubin - Wisla Krakow",
-    "kickoff": "2026-12-04T20:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.10",
-    "group": 2
-  },
-  {
-    "fixtureId": 1551392,
-    "league": "1. Division",
-    "match": "Kolding IF - Esbjerg",
-    "kickoff": "2026-12-04T19:00:00+01:00",
+    "fixtureId": 1558293,
+    "league": "I Liga",
+    "match": "Pogoń Grod. Mazowiecki - Odra Opole",
+    "kickoff": "2026-12-05T14:30:00Z",
     "tip": "Home win",
-    "odds": "2.13",
+    "odds": "2.5",
+    "group": 2
+  },
+  {
+    "fixtureId": 1584101,
+    "league": "3. Liga",
+    "match": "Stuttgart II - SG Sonnenhof Grossaspach",
+    "kickoff": "2026-12-05T13:00:00Z",
+    "tip": "Home win",
+    "odds": "2.31",
+    "group": 2
+  },
+  {
+    "fixtureId": 1505584,
+    "league": "Primera División",
+    "match": "Palestino - Everton de Vina",
+    "kickoff": "2026-12-05T21:00:00Z",
+    "tip": "Home win",
+    "odds": "2.5",
     "group": 3
   },
   {
-    "fixtureId": 1632076,
-    "league": "Division Profesional - Clausura",
-    "match": "Club Guarani - Sportivo Trinidense",
-    "kickoff": "2026-12-05T00:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.95",
+    "fixtureId": 1555440,
+    "league": "Super League",
+    "match": "FC Thun - FC Luzern",
+    "kickoff": "2026-12-05T17:00:00Z",
+    "tip": "Home win",
+    "odds": "2.47",
     "group": 3
   }
 ]
