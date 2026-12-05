@@ -1,6 +1,26 @@
 [
   {
     "sport": "football",
+    "league": "Ekstraklasa",
+    "match": "Zaglebie Lubin vs Wisla Krakow",
+    "tip": "Over 1.5",
+    "odds": "1.32",
+    "date": "2026-12-04T19:30:00+00:00",
+    "score": "1:0",
+    "result": "✗"
+  },
+  {
+    "sport": "hockey",
+    "league": "Polish Hockey League",
+    "match": "Bytom vs Tychy",
+    "tip": "Over 3.5",
+    "odds": "1.19",
+    "date": "2026-12-04T17:00:00+00:00",
+    "score": "4:5",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
     "league": "Allsvenskan",
     "match": "Varbergs BoIS FC vs Orgryte IS",
     "tip": "Over 1.5",
@@ -1978,25 +1998,5 @@
     "date": "2026-10-02T23:05:00+00:00",
     "score": "1:2",
     "result": "✗"
-  },
-  {
-    "sport": "basketball",
-    "league": "Energa Basket Liga",
-    "match": "Czarni Slupsk vs Legia",
-    "tip": "Over 154.5",
-    "odds": "1.29",
-    "date": "2026-10-02T16:00:00+00:00",
-    "score": "76:79",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Extraliga",
-    "match": "Ban. Bystrica vs Poprad",
-    "tip": "Over 3.5",
-    "odds": "1.19",
-    "date": "2026-10-02T15:30:00+00:00",
-    "score": "4:0",
-    "result": "✓"
   }
 ]
