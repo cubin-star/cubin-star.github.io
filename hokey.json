@@ -1,16 +1,16 @@
 [
   {
-    "league": "Liiga",
-    "match": "IFK Helsinki vs KooKoo",
+    "league": "HockeyEttan Norra",
+    "match": "Asploven vs Vallentuna",
     "tip": "Over 5.5",
     "odds": "1.75",
     "qualified15": true
   },
   {
-    "league": "DEL 2",
-    "match": "Starbulls Rosenheim vs Dresdner Eislowen",
+    "league": "ELJ",
+    "match": "Karlovy Vary U20 vs Pardubice U20",
     "tip": "Over 5.5",
-    "odds": "2.02",
+    "odds": "1.9",
     "qualified15": true
   }
 ]
