@@ -1,5 +1,26 @@
 [
   {
+    "league": "Ekstraklasa",
+    "homeTeam": "Cracovia Krakow",
+    "awayTeam": "Widzew Łódź",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-05T13:45:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 0.81 | Shots: 15/2 | winXG: 0.21 | losingXG: 0.60 losingSOT: 1 | @HT | Pre O2.5: 1.795",
+    "apiFixtureId": 1553245,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "Championship",
     "homeTeam": "Bristol City",
     "awayTeam": "Swansea",
