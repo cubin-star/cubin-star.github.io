@@ -1,121 +1,51 @@
 [
   {
-    "League": "Super League",
-    "Match": "Sabah FA vs Melaka",
-    "Tip": "Over 1.5",
-    "Odds": "1.14",
-    "Date": "2026-12-05T09:00:00+00:00"
-  },
-  {
     "League": "Tercera División RFEF - Group 7",
-    "Match": "Las Rozas vs Pozuelo Alarcón",
+    "Match": "RC Alcobendas vs Fuenlabrada",
     "Tip": "Over 1.5",
-    "Odds": "1.26",
-    "Date": "2026-12-05T11:00:00+00:00"
+    "Odds": "1.22",
+    "Date": "2026-12-06T10:30:00+00:00"
   },
   {
-    "League": "Regionalliga - Nordost",
-    "Match": "Greifswalder FC vs FSV Zwickau",
-    "Tip": "Over 1.5",
-    "Odds": "1.15",
-    "Date": "2026-12-05T12:00:00+00:00"
-  },
-  {
-    "League": "First NL",
-    "Match": "Vukovar vs Dugopolje",
-    "Tip": "Over 1.5",
-    "Odds": "1.28",
-    "Date": "2026-12-05T12:00:00+00:00"
-  },
-  {
-    "League": "Serie A",
-    "Match": "Monza vs Como",
-    "Tip": "Over 1.5",
-    "Odds": "1.14",
-    "Date": "2026-12-05T14:00:00+00:00"
-  },
-  {
-    "League": "2. Liga",
-    "Match": "Floridsdorfer AC vs Voitsberg",
+    "League": "V.League 1",
+    "Match": "Ha Noi vs Hai Phong",
     "Tip": "Over 1.5",
     "Odds": "1.16",
-    "Date": "2026-12-05T14:30:00+00:00"
+    "Date": "2026-12-06T12:15:00+00:00"
   },
   {
-    "League": "Bundesliga",
-    "Match": "SC Freiburg vs 1899 Hoffenheim",
+    "League": "2. Bundesliga",
+    "Match": "FC St. Pauli vs 1. FC Heidenheim",
     "Tip": "Over 1.5",
     "Odds": "1.15",
-    "Date": "2026-12-05T14:30:00+00:00"
+    "Date": "2026-12-06T12:30:00+00:00"
   },
   {
-    "League": "League Two",
-    "Match": "Elgin City vs Annan Athletic",
-    "Tip": "Over 1.5",
-    "Odds": "1.18",
-    "Date": "2026-12-05T15:00:00+00:00"
-  },
-  {
-    "League": "League Two",
-    "Match": "Forfar Athletic vs Clyde",
-    "Tip": "Over 1.5",
-    "Odds": "1.14",
-    "Date": "2026-12-05T15:00:00+00:00"
-  },
-  {
-    "League": "League Two",
-    "Match": "Kelty Hearts vs Spartans",
-    "Tip": "Over 1.5",
-    "Odds": "1.19",
-    "Date": "2026-12-05T15:00:00+00:00"
-  },
-  {
-    "League": "National League",
-    "Match": "Tamworth vs Altrincham",
+    "League": "Primera División RFEF - Group 1",
+    "Match": "Deportivo La Coruña II vs Real Avilés",
     "Tip": "Over 1.5",
     "Odds": "1.16",
-    "Date": "2026-12-05T15:00:00+00:00"
+    "Date": "2026-12-06T15:00:00+00:00"
   },
   {
-    "League": "National League",
-    "Match": "Worthing vs Boston United",
+    "League": "Campeonato de Portugal Prio - Group C",
+    "Match": "Naval 1893 vs Fátima",
     "Tip": "Over 1.5",
-    "Odds": "1.12",
-    "Date": "2026-12-05T15:00:00+00:00"
+    "Odds": "1.27",
+    "Date": "2026-12-06T15:00:00+00:00"
   },
   {
-    "League": "Tercera División RFEF - Group 7",
-    "Match": "SS Reyes II vs Colonia Moscardó",
-    "Tip": "Over 1.5",
-    "Odds": "1.18",
-    "Date": "2026-12-05T15:00:00+00:00"
-  },
-  {
-    "League": "HNL",
-    "Match": "NK Slaven Belupo vs HNK Hajduk Split",
+    "League": "Ligue 1",
+    "Match": "Rennes vs Stade Brestois 29",
     "Tip": "Over 1.5",
     "Odds": "1.20",
-    "Date": "2026-12-05T17:00:00+00:00"
+    "Date": "2026-12-06T16:15:00+00:00"
   },
   {
-    "League": "Premier League",
-    "Match": "Airbus UK vs Briton Ferry",
+    "League": "Serie C - Girone B",
+    "Match": "Grosseto vs Atalanta II",
     "Tip": "Over 1.5",
-    "Odds": "1.12",
-    "Date": "2026-12-05T17:15:00+00:00"
-  },
-  {
-    "League": "Premiership",
-    "Match": "ST Mirren vs Heart Of Midlothian",
-    "Tip": "Over 1.5",
-    "Odds": "1.18",
-    "Date": "2026-12-05T17:30:00+00:00"
-  },
-  {
-    "League": "Bundesliga",
-    "Match": "Eintracht Frankfurt vs Werder Bremen",
-    "Tip": "Over 1.5",
-    "Odds": "1.12",
-    "Date": "2026-12-05T17:30:00+00:00"
+    "Odds": "1.16",
+    "Date": "2026-12-06T16:30:00+00:00"
   }
 ]
