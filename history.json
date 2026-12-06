@@ -1,5 +1,75 @@
 [
   {
+    "sport": "hockey",
+    "league": "Hockey Allsvenskan",
+    "match": "Mora vs Leksand",
+    "tip": "Over 3.5",
+    "odds": "1.21",
+    "date": "2026-12-05T19:30:00+00:00",
+    "score": "3:2",
+    "result": "✓"
+  },
+  {
+    "sport": "basketball",
+    "league": "BNXT League",
+    "match": "Leuven Bears vs Antwerp Giants",
+    "tip": "Over 150.5",
+    "odds": "1.28",
+    "date": "2026-12-05T19:30:00+00:00",
+    "score": "86:82",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Ekstraklasa",
+    "match": "GKS Katowice vs Legia Warszawa",
+    "tip": "Over 1.5",
+    "odds": "1.20",
+    "date": "2026-12-05T19:15:00+00:00",
+    "score": "1:1",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "SHL",
+    "match": "Vaxjo vs Linkoping",
+    "tip": "Over 3.5",
+    "odds": "1.26",
+    "date": "2026-12-05T17:00:00+00:00",
+    "score": "4:3",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Czech Liga",
+    "match": "Slovan Liberec vs Zbrojovka Brno",
+    "tip": "Over 1.5",
+    "odds": "1.24",
+    "date": "2026-12-05T14:00:00+00:00",
+    "score": "0:0",
+    "result": "✗"
+  },
+  {
+    "sport": "football",
+    "league": "Tercera División RFEF - Group 7",
+    "match": "Las Rozas vs Pozuelo Alarcón",
+    "tip": "Over 1.5",
+    "odds": "1.26",
+    "date": "2026-12-05T11:00:00+00:00",
+    "score": "1:0",
+    "result": "✗"
+  },
+  {
+    "sport": "football",
+    "league": "J1 League",
+    "match": "JEF United Chiba vs Kashima",
+    "tip": "Over 1.5",
+    "odds": "1.24",
+    "date": "2026-12-05T04:00:00+00:00",
+    "score": "3:2",
+    "result": "✓"
+  },
+  {
     "sport": "football",
     "league": "Ekstraklasa",
     "match": "Zaglebie Lubin vs Wisla Krakow",
@@ -1928,75 +1998,5 @@
     "date": "2026-10-04T14:00:00+00:00",
     "score": "6:1",
     "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "2. SNL",
-    "match": "Bistrica vs Rudar",
-    "tip": "Over 1.5",
-    "odds": "1.21",
-    "date": "2026-10-04T13:00:00+00:00",
-    "score": "3:1",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Segunda Liga",
-    "match": "Farense vs Chaves",
-    "tip": "Over 1.5",
-    "odds": "1.29",
-    "date": "2026-10-04T10:00:00+00:00",
-    "score": "4:0",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Serie A",
-    "match": "Atletico-MG vs RB Bragantino",
-    "tip": "Over 1.5",
-    "odds": "1.25",
-    "date": "2026-10-03T21:30:00+00:00",
-    "score": "1:0",
-    "result": "✗"
-  },
-  {
-    "sport": "basketball",
-    "league": "LNB",
-    "match": "Pau-Orthez vs Dijon",
-    "tip": "Over 150.5",
-    "odds": "1.29",
-    "date": "2026-10-03T16:30:00+00:00",
-    "score": "56:95",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Liiga",
-    "match": "TPS Turku vs JYP",
-    "tip": "Over 3.5",
-    "odds": "1.24",
-    "date": "2026-10-03T14:00:00+00:00",
-    "score": "4:1",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Liga Profesional Argentina",
-    "match": "Independ. Rivadavia vs Gimnasia L.P.",
-    "tip": "Over 1.5",
-    "odds": "1.33",
-    "date": "2026-10-03T00:30:00+00:00",
-    "score": "1:1",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "AHL",
-    "match": "Providence Bruins vs Utica Comets",
-    "tip": "Over 3.5",
-    "odds": "1.25",
-    "date": "2026-10-02T23:05:00+00:00",
-    "score": "1:2",
-    "result": "✗"
   }
 ]
