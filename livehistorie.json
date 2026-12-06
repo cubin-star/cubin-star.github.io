@@ -1,5 +1,26 @@
 [
   {
+    "league": "Championship",
+    "homeTeam": "Burnley",
+    "awayTeam": "Preston",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-06T12:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 1.12 | Shots: 15/6 | winXG: 0.86 | losingXG: 0.26 losingSOT: 2 | @HT | Pre O2.5: 1.6749999999999998",
+    "apiFixtureId": 1563301,
+    "tipSource": "B+C",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": true
+  },
+  {
     "league": "Indian Super League",
     "homeTeam": "Kerala Blasters",
     "awayTeam": "Churchill Brothers",
