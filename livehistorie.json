@@ -1,5 +1,26 @@
 [
   {
+    "league": "A-League",
+    "homeTeam": "Sydney",
+    "awayTeam": "Melbourne Victory",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "0:2",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-06T06:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 0.49 | Shots: 9/2 | winXG: 0.31 | losingXG: 0.18 losingSOT: 0 | @HT | Pre O2.5: 1.75",
+    "apiFixtureId": 1593713,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "FA Cup",
     "homeTeam": "Barrow",
     "awayTeam": "Kidderminster Harriers",
