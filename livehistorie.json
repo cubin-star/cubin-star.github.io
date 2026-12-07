@@ -1,5 +1,26 @@
 [
   {
+    "league": "Liga I",
+    "homeTeam": "Dinamo Bucuresti",
+    "awayTeam": "Oţelul",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-07T18:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.66 | Shots: 9/4 | winXG: 0.39 | losingXG: 0.28 losingSOT: 2 | @HT | Pre O2.5: 1.91",
+    "apiFixtureId": 1565321,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Primera A",
     "homeTeam": "Once Caldas",
     "awayTeam": "Santa Fe",
