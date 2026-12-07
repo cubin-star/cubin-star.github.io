@@ -1,24 +1,24 @@
 [
   {
-    "League": "Campeonato de Portugal Prio - Group C",
-    "Match": "UD da Serra vs Sertanense",
+    "League": "Serie A",
+    "Match": "Venezia vs Sassuolo",
     "Tip": "Over 2.5",
-    "Odds": "1.95",
-    "Date": "2026-12-06T15:00:00+00:00"
+    "Odds": "1.91",
+    "Date": "2026-12-07T17:30:00+00:00"
   },
   {
-    "League": "Campeonato de Portugal Prio - Group A",
-    "Match": "Chaves II vs Maria da Fonte",
+    "League": "1. Lig",
+    "Match": "Mardin 1969 vs Sarıyer",
     "Tip": "Over 2.5",
-    "Odds": "1.95",
-    "Date": "2026-12-06T15:00:00+00:00"
+    "Odds": "1.78",
+    "Date": "2026-12-07T14:00:00+00:00"
   },
   {
-    "League": "Premier League",
-    "Match": "Tottenham vs Arsenal",
+    "League": "La Liga",
+    "Match": "Sevilla vs Malaga",
     "Tip": "Over 2.5",
-    "Odds": "1.94",
-    "Date": "2026-12-06T16:30:00+00:00",
+    "Odds": "1.84",
+    "Date": "2026-12-07T20:00:00+00:00",
     "locked": true
   }
 ]
