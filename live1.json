@@ -1,163 +1,72 @@
 [
   {
-    "league": "Süper Lig",
-    "match": "Erzurumspor FK - Kocaelispor",
-    "kickoff": "2026-12-06T11:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.42"
-  },
-  {
-    "league": "1. Lig",
-    "match": "Muğlaspor - Antalyaspor",
-    "kickoff": "2026-12-06T14:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.95"
-  },
-  {
-    "league": "Super League 2",
-    "match": "Larisa - Panionios",
-    "kickoff": "2026-12-06T13:45:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.40"
-  },
-  {
-    "league": "Super League 2",
-    "match": "Niki Volos - Marko",
-    "kickoff": "2026-12-06T11:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.52"
-  },
-  {
-    "league": "Segunda Liga",
-    "match": "Portimonense - Felgueiras 1932",
-    "kickoff": "2026-12-06T12:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.20"
-  },
-  {
-    "league": "Segunda Liga",
-    "match": "Torreense - Sporting CP B",
-    "kickoff": "2026-12-06T19:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.05"
-  },
-  {
-    "league": "Segunda Liga",
-    "match": "Vizela - Farense",
-    "kickoff": "2026-12-06T15:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.10"
-  },
-  {
-    "league": "Ekstraklasa",
-    "match": "Pogon Szczecin - Gornik Zabrze",
-    "kickoff": "2026-12-06T14:45:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.95"
-  },
-  {
-    "league": "Serie A",
-    "match": "Genoa - Torino",
-    "kickoff": "2026-12-06T12:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.38"
-  },
-  {
-    "league": "Serie A",
-    "match": "Juventus - Udinese",
-    "kickoff": "2026-12-06T18:00:00+01:00",
+    "league": "Super Liga",
+    "match": "Radnicki NIS - IMT Novi Beograd",
+    "kickoff": "2026-12-07T13:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.06"
   },
   {
-    "league": "First NL",
-    "match": "Bsk Bijelo Brdo - Segesta Sisak",
-    "kickoff": "2026-12-06T12:45:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.07"
-  },
-  {
-    "league": "Segunda División",
-    "match": "Sporting Gijon - Granada CF",
-    "kickoff": "2026-12-06T18:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.13"
-  },
-  {
-    "league": "La Liga",
-    "match": "Osasuna - Elche",
-    "kickoff": "2026-12-06T14:00:00+01:00",
+    "league": "Super League 2",
+    "match": "Nestos Chrisoupolis - Apollon Pontou",
+    "kickoff": "2026-12-07T14:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.15"
   },
   {
-    "league": "Super League 1",
-    "match": "Asteras Tripolis - Kifisia",
-    "kickoff": "2026-12-06T15:00:00+01:00",
+    "league": "Super League 2",
+    "match": "Pyrgos 1968 - Kallithea",
+    "kickoff": "2026-12-07T14:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.29"
+    "odds": "2.27"
   },
   {
-    "league": "Super League 1",
-    "match": "Kalamata - Levadiakos",
-    "kickoff": "2026-12-06T14:00:00+01:00",
+    "league": "1. Lig",
+    "match": "Fatih Karagümrük - Vanspor FK",
+    "kickoff": "2026-12-07T18:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.20"
+    "odds": "1.95"
   },
   {
-    "league": "Super League 1",
-    "match": "OFI - Iraklis 1908",
-    "kickoff": "2026-12-06T17:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.02"
-  },
-  {
-    "league": "Super Liga",
-    "match": "Macva - Radnik Surdulica",
-    "kickoff": "2026-12-06T15:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.30"
-  },
-  {
-    "league": "Super Liga",
-    "match": "Mladost Lucani - Zemun",
-    "kickoff": "2026-12-06T15:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.05"
-  },
-  {
-    "league": "Premier League",
-    "match": "Everton - Fulham",
-    "kickoff": "2026-12-06T15:00:00+01:00",
+    "league": "Liga I",
+    "match": "Sepsi OSK Sfantu Gheorghe - Corvinul Hunedoara",
+    "kickoff": "2026-12-07T16:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "1.97"
   },
   {
-    "league": "Serie B",
-    "match": "Virtus Entella - Empoli",
-    "kickoff": "2026-12-06T19:30:00+01:00",
+    "league": "Segunda División",
+    "match": "Burgos - Cadiz",
+    "kickoff": "2026-12-07T16:15:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.07"
+    "odds": "2.18"
+  },
+  {
+    "league": "Super League 1",
+    "match": "Panetolikos - Atromitos",
+    "kickoff": "2026-12-07T18:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.25"
+  },
+  {
+    "league": "1. Division",
+    "match": "Anorthosis - AEK Larnaca",
+    "kickoff": "2026-12-07T19:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.00"
+  },
+  {
+    "league": "Ligat Ha'al",
+    "match": "Bnei Sakhnin - Hapoel Tel Aviv",
+    "kickoff": "2026-12-07T19:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.95"
   },
   {
     "league": "Primeira Liga",
-    "match": "Estrela - GIL Vicente",
-    "kickoff": "2026-12-06T16:30:00+01:00",
+    "match": "Alverca - Moreirense",
+    "kickoff": "2026-12-07T21:15:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.06"
-  },
-  {
-    "league": "Primeira Liga",
-    "match": "Famalicao - Academico Viseu",
-    "kickoff": "2026-12-06T21:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.03"
-  },
-  {
-    "league": "Primeira Liga",
-    "match": "Rio Ave - Casa Pia",
-    "kickoff": "2026-12-06T16:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.07"
+    "odds": "2.12"
   }
 ]

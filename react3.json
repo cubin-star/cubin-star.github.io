@@ -1,74 +1,74 @@
 [
   {
-    "fixtureId": 1584487,
-    "league": "Süper Lig",
-    "match": "Erzurumspor FK - Kocaelispor",
-    "kickoff": "2026-12-06T11:30:00+01:00",
+    "fixtureId": 1637006,
+    "league": "Super League 2",
+    "match": "Nestos Chrisoupolis - Apollon Pontou",
+    "kickoff": "2026-12-07T14:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.42",
+    "odds": "2.15",
     "group": 1
   },
   {
-    "fixtureId": 1585858,
+    "fixtureId": 1554242,
+    "league": "Prva Liga",
+    "match": "Napredak - Javor",
+    "kickoff": "2026-12-07T18:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.83",
+    "group": 1
+  },
+  {
+    "fixtureId": 1585857,
     "league": "1. Lig",
-    "match": "Muğlaspor - Antalyaspor",
-    "kickoff": "2026-12-06T14:00:00+01:00",
+    "match": "Mardin 1969 - Sarıyer",
+    "kickoff": "2026-12-07T15:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.80",
+    "group": 2
+  },
+  {
+    "fixtureId": 1630002,
+    "league": "AFC Champions League Elite",
+    "match": "Esteghlal FC - Neftchi",
+    "kickoff": "2026-12-07T19:15:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.23",
+    "group": 2
+  },
+  {
+    "fixtureId": 1598097,
+    "league": "Thai League 1",
+    "match": "Prachuap - BG Pathum United",
+    "kickoff": "2026-12-07T13:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.01",
+    "group": 3
+  },
+  {
+    "fixtureId": 1553932,
+    "league": "Super Liga",
+    "match": "Radnicki NIS - IMT Novi Beograd",
+    "kickoff": "2026-12-07T13:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.06",
+    "group": 3
+  },
+  {
+    "fixtureId": 1609157,
+    "league": "Serie C - Girone C",
+    "match": "SS Monopoli - Giugliano",
+    "kickoff": "2026-12-07T20:45:00+01:00",
     "tip": "Over 2.5",
     "odds": "1.95",
-    "group": 1
-  },
-  {
-    "fixtureId": 1553928,
-    "league": "Super Liga",
-    "match": "Macva - Radnik Surdulica",
-    "kickoff": "2026-12-06T15:00:00+01:00",
-    "tip": "Away win",
-    "odds": "2.10",
-    "group": 2
-  },
-  {
-    "fixtureId": 1593375,
-    "league": "Super League 1",
-    "match": "OFI - Iraklis 1908",
-    "kickoff": "2026-12-06T17:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.02",
-    "group": 2
-  },
-  {
-    "fixtureId": 1555438,
-    "league": "Super League",
-    "match": "Lausanne - FC Sion",
-    "kickoff": "2026-12-06T16:30:00+01:00",
-    "tip": "Away win",
-    "odds": "1.90",
-    "group": 3
-  },
-  {
-    "fixtureId": 1637008,
-    "league": "Super League 2",
-    "match": "Niki Volos - Marko",
-    "kickoff": "2026-12-06T11:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.52",
-    "group": 3
-  },
-  {
-    "fixtureId": 1653399,
-    "league": "Allsvenskan",
-    "match": "Orgryte IS - Varbergs BoIS FC",
-    "kickoff": "2026-12-06T14:00:00+01:00",
-    "tip": "Home win",
-    "odds": "2.24",
     "group": 4
   },
   {
-    "fixtureId": 1553249,
-    "league": "Ekstraklasa",
-    "match": "Pogon Szczecin - Gornik Zabrze",
-    "kickoff": "2026-12-06T14:45:00+01:00",
+    "fixtureId": 1575554,
+    "league": "Primeira Liga",
+    "match": "Alverca - Moreirense",
+    "kickoff": "2026-12-07T21:15:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.95",
+    "odds": "2.12",
     "group": 4
   }
 ]

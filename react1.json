@@ -1,58 +1,58 @@
 [
   {
-    "fixtureId": 1570478,
-    "league": "La Liga",
-    "match": "Osasuna - Elche",
-    "kickoff": "2026-12-06T14:00:00+01:00",
+    "fixtureId": 1633955,
+    "league": "V.League 1",
+    "match": "Da Nang - Viettel",
+    "kickoff": "2026-12-07T12:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.15"
+    "odds": "2.30"
   },
   {
-    "fixtureId": 1575560,
-    "league": "Primeira Liga",
-    "match": "Rio Ave - Casa Pia",
-    "kickoff": "2026-12-06T16:30:00+01:00",
+    "fixtureId": 1565325,
+    "league": "Liga I",
+    "match": "Sepsi OSK Sfantu Gheorghe - Corvinul Hunedoara",
+    "kickoff": "2026-12-07T16:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.07"
+    "odds": "1.97"
   },
   {
-    "fixtureId": 1550222,
-    "league": "Serie A",
-    "match": "Juventus - Udinese",
-    "kickoff": "2026-12-06T18:00:00+01:00",
+    "fixtureId": 1590110,
+    "league": "Superliga",
+    "match": "Dinamo Tirana - Vllaznia Shkodër",
+    "kickoff": "2026-12-07T18:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.06"
+    "odds": "2.18"
   },
   {
-    "fixtureId": 1590234,
-    "league": "First NL",
-    "match": "Bsk Bijelo Brdo - Segesta Sisak",
-    "kickoff": "2026-12-06T12:45:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.07"
+    "fixtureId": 1637011,
+    "league": "Super League 2",
+    "match": "Pyrgos 1968 - Kallithea",
+    "kickoff": "2026-12-07T14:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.83"
   },
   {
-    "fixtureId": 1561982,
-    "league": "Bundesliga",
-    "match": "Sturm Graz - Austria Vienna",
-    "kickoff": "2026-12-06T17:00:00+01:00",
+    "fixtureId": 1576551,
+    "league": "Segunda Liga",
+    "match": "União de Leiria - Chaves",
+    "kickoff": "2026-12-07T19:00:00+01:00",
     "tip": "Home win",
     "odds": "1.82"
   },
   {
-    "fixtureId": 1593375,
-    "league": "Super League 1",
-    "match": "OFI - Iraklis 1908",
-    "kickoff": "2026-12-06T17:00:00+01:00",
+    "fixtureId": 1570052,
+    "league": "Segunda División",
+    "match": "Cordoba - Las Palmas",
+    "kickoff": "2026-12-07T18:30:00+01:00",
     "tip": "Home win",
-    "odds": "1.91"
+    "odds": "1.77"
   },
   {
-    "fixtureId": 1552842,
-    "league": "Ligue 1",
-    "match": "Rennes - Stade Brestois 29",
-    "kickoff": "2026-12-06T17:15:00+01:00",
-    "tip": "Home win",
-    "odds": "2.08"
+    "fixtureId": 1551508,
+    "league": "First League",
+    "match": "Shkëndija Haraçinë - Vardar Skopje",
+    "kickoff": "2026-12-07T12:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.75"
   }
 ]
