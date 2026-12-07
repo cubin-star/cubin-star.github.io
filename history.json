@@ -1,5 +1,35 @@
 [
   {
+    "sport": "football",
+    "league": "Campeonato de Portugal Prio - Group C",
+    "match": "Naval 1893 vs Fátima",
+    "tip": "Over 1.5",
+    "odds": "1.27",
+    "date": "2026-12-06T15:00:00+00:00",
+    "score": "1:0",
+    "result": "✗"
+  },
+  {
+    "sport": "football",
+    "league": "Bundesliga",
+    "match": "Ried vs WSG Wattens",
+    "tip": "Over 1.5",
+    "odds": "1.20",
+    "date": "2026-12-06T13:30:00+00:00",
+    "score": "4:2",
+    "result": "✓"
+  },
+  {
+    "sport": "basketball",
+    "league": "ACB",
+    "match": "Manresa vs Leyma Coruna",
+    "tip": "Over 175.5",
+    "odds": "1.18",
+    "date": "2026-12-06T11:00:00+00:00",
+    "score": "104:83",
+    "result": "✓"
+  },
+  {
     "sport": "hockey",
     "league": "Hockey Allsvenskan",
     "match": "Mora vs Leksand",
@@ -1967,36 +1997,6 @@
     "odds": "1.26",
     "date": "2026-10-05T18:30:00+00:00",
     "score": "3:2",
-    "result": "✓"
-  },
-  {
-    "sport": "basketball",
-    "league": "Energa Basket Liga",
-    "match": "Anwil Wloclawek vs Gornik Walbrzych",
-    "tip": "Over 158.5",
-    "odds": "1.29",
-    "date": "2026-10-05T17:00:00+00:00",
-    "score": "88:87",
-    "result": "✓"
-  },
-  {
-    "sport": "basketball",
-    "league": "Lega A",
-    "match": "Virtus Bologna vs Maxima Roma",
-    "tip": "Over 154.5",
-    "odds": "1.23",
-    "date": "2026-10-04T16:15:00+00:00",
-    "score": "98:89",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Extraliga",
-    "match": "Spisska Nova Ves vs Slovan Bratislava",
-    "tip": "Over 3.5",
-    "odds": "1.22",
-    "date": "2026-10-04T14:00:00+00:00",
-    "score": "6:1",
     "result": "✓"
   }
 ]
