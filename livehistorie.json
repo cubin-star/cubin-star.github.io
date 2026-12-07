@@ -1,5 +1,26 @@
 [
   {
+    "league": "Primeira Liga",
+    "homeTeam": "Alverca",
+    "awayTeam": "Moreirense",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-07T20:15:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.43 | Shots: 10/3 | winXG: 1.28 | losingXG: 0.15 losingSOT: 1 | @HT | Pre O2.5: 2.175",
+    "apiFixtureId": 1575554,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Liga I",
     "homeTeam": "Dinamo Bucuresti",
     "awayTeam": "Oţelul",
