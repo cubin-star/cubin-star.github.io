@@ -1,16 +1,14 @@
 [
   {
-    "league": "HockeyEttan Sodra",
-    "match": "Karlskrona vs Boro Vetlanda HC",
+    "league": "Metal Ligaen",
+    "match": "Rodovre Mighty Bulls vs Esbjerg",
     "tip": "Over 5.5",
-    "odds": "1.8",
-    "qualified15": true
+    "odds": "1.78"
   },
   {
-    "league": "Extraliga",
-    "match": "Zilina vs Nitra",
+    "league": "Metal Ligaen",
+    "match": "Aalborg vs Odense Bulldogs",
     "tip": "Over 5.5",
-    "odds": "1.99",
-    "qualified15": true
+    "odds": "1.75"
   }
 ]
