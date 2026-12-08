@@ -1,9 +1,16 @@
 [
   {
-    "league": "Metal Ligaen",
-    "match": "Rodovre Mighty Bulls vs Esbjerg",
+    "league": "AHL",
+    "match": "Charlotte Checkers vs Wilkes-Barre/Scranton",
+    "tip": "Over 3.5",
+    "odds": "1.19",
+    "date": "2026-12-08T15:30:00+00:00"
+  },
+  {
+    "league": "NHL",
+    "match": "Calgary Flames vs Nashville Predators",
     "tip": "Over 3.5",
     "odds": "1.18",
-    "date": "2026-12-07T18:30:00+00:00"
+    "date": "2026-12-09T01:00:00+00:00"
   }
 ]
