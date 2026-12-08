@@ -1,5 +1,26 @@
 [
   {
+    "league": "Championship",
+    "homeTeam": "Birmingham",
+    "awayTeam": "Watford",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-08T20:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 2.12 | Shots: 14/3 | winXG: 1.58 | losingXG: 0.54 losingSOT: 0 | @HT | Pre O2.5: 1.7",
+    "apiFixtureId": 1563311,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "EFL Trophy",
     "homeTeam": "Accrington ST",
     "awayTeam": "Tranmere",
