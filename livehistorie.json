@@ -1,5 +1,26 @@
 [
   {
+    "league": "EFL Trophy",
+    "homeTeam": "Accrington ST",
+    "awayTeam": "Tranmere",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "0:2",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-08T19:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 1.39 | Shots: 14/3 | winXG: 1.08 | losingXG: 0.31 losingSOT: 1 | @HT | Pre O2.5: 1.73",
+    "apiFixtureId": 1652068,
+    "tipSource": "A+B",
+    "tipEvalA": true,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "Primeira Liga",
     "homeTeam": "Alverca",
     "awayTeam": "Moreirense",
