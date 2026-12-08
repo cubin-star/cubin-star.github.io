@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1629999,
-    "league": "AFC Champions League Elite",
-    "match": "Pakhtakor - Tractor Sazi",
-    "kickoff": "2026-12-07T14:45:00+01:00",
+    "fixtureId": 1654321,
+    "league": "Primera División",
+    "match": "Universitario - Alianza Lima",
+    "kickoff": "2026-12-09T00:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.24",
+    "odds": "2.40",
     "group": 1
   },
   {
-    "fixtureId": 1585854,
-    "league": "1. Lig",
-    "match": "Fatih Karagümrük - Vanspor FK",
-    "kickoff": "2026-12-07T18:00:00+01:00",
+    "fixtureId": 1601644,
+    "league": "Serie B",
+    "match": "Ascoli - Juve Stabia",
+    "kickoff": "2026-12-08T17:15:00+01:00",
     "tip": "Home win",
-    "odds": "1.92",
+    "odds": "1.78",
     "group": 1
   },
   {
-    "fixtureId": 1555569,
-    "league": "Ligat Ha'al",
-    "match": "Bnei Sakhnin - Hapoel Tel Aviv",
-    "kickoff": "2026-12-07T19:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.95",
-    "group": 2
-  },
-  {
-    "fixtureId": 1603628,
-    "league": "1. Division",
-    "match": "Anorthosis - AEK Larnaca",
-    "kickoff": "2026-12-07T19:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.00",
-    "group": 2
-  },
-  {
-    "fixtureId": 1553252,
-    "league": "Ekstraklasa",
-    "match": "Wisla Plock - Slask Wroclaw",
-    "kickoff": "2026-12-07T19:00:00+01:00",
+    "fixtureId": 1576548,
+    "league": "Segunda Liga",
+    "match": "Amarante - AVS",
+    "kickoff": "2026-12-08T15:00:00+01:00",
     "tip": "Home win",
-    "odds": "1.91",
+    "odds": "1.90",
+    "group": 2
+  },
+  {
+    "fixtureId": 1615589,
+    "league": "Tercera División RFEF - Group 10",
+    "match": "Linense - Xerez Deportivo",
+    "kickoff": "2026-12-08T12:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.20",
+    "group": 2
+  },
+  {
+    "fixtureId": 1635626,
+    "league": "UEFA Champions League",
+    "match": "Barcelona - Manchester City",
+    "kickoff": "2026-12-08T21:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.99",
     "group": 3
   },
   {
-    "fixtureId": 1593378,
-    "league": "Super League 1",
-    "match": "Panetolikos - Atromitos",
-    "kickoff": "2026-12-07T18:00:00+01:00",
-    "tip": "Away win",
-    "odds": "2.25",
+    "fixtureId": 1650734,
+    "league": "Liga Nusantara",
+    "match": "Batavia - Persekat",
+    "kickoff": "2026-12-08T09:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.01",
     "group": 3
   }
 ]

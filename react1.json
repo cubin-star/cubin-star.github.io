@@ -1,58 +1,58 @@
 [
   {
-    "fixtureId": 1633955,
-    "league": "V.League 1",
-    "match": "Da Nang - Viettel",
-    "kickoff": "2026-12-07T12:00:00+01:00",
+    "fixtureId": 1615587,
+    "league": "Tercera División RFEF - Group 10",
+    "match": "Conil - Tomares",
+    "kickoff": "2026-12-08T17:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.30"
+    "odds": "2.13"
   },
   {
-    "fixtureId": 1565325,
-    "league": "Liga I",
-    "match": "Sepsi OSK Sfantu Gheorghe - Corvinul Hunedoara",
-    "kickoff": "2026-12-07T16:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.97"
-  },
-  {
-    "fixtureId": 1590110,
-    "league": "Superliga",
-    "match": "Dinamo Tirana - Vllaznia Shkodër",
-    "kickoff": "2026-12-07T18:30:00+01:00",
+    "fixtureId": 1650736,
+    "league": "Liga Nusantara",
+    "match": "Persiba Bantul - Putra Sang Fajar",
+    "kickoff": "2026-12-08T09:30:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.18"
   },
   {
-    "fixtureId": 1637011,
-    "league": "Super League 2",
-    "match": "Pyrgos 1968 - Kallithea",
-    "kickoff": "2026-12-07T14:00:00+01:00",
+    "fixtureId": 1601651,
+    "league": "Serie B",
+    "match": "Sampdoria - Modena",
+    "kickoff": "2026-12-08T19:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.00"
+  },
+  {
+    "fixtureId": 1602580,
+    "league": "Liga II",
+    "match": "Gloria Bistriţa - FC Politehnica Timisoara",
+    "kickoff": "2026-12-08T16:30:00+01:00",
     "tip": "Away win",
-    "odds": "1.83"
+    "odds": "2.15"
   },
   {
-    "fixtureId": 1576551,
-    "league": "Segunda Liga",
-    "match": "União de Leiria - Chaves",
-    "kickoff": "2026-12-07T19:00:00+01:00",
-    "tip": "Home win",
-    "odds": "1.82"
-  },
-  {
-    "fixtureId": 1570052,
-    "league": "Segunda División",
-    "match": "Cordoba - Las Palmas",
-    "kickoff": "2026-12-07T18:30:00+01:00",
-    "tip": "Home win",
-    "odds": "1.77"
-  },
-  {
-    "fixtureId": 1551508,
-    "league": "First League",
-    "match": "Shkëndija Haraçinë - Vardar Skopje",
-    "kickoff": "2026-12-07T12:00:00+01:00",
+    "fixtureId": 1635618,
+    "league": "UEFA Champions League",
+    "match": "Aston Villa - Paris Saint Germain",
+    "kickoff": "2026-12-08T21:00:00+01:00",
     "tip": "Away win",
-    "odds": "1.75"
+    "odds": "1.95"
+  },
+  {
+    "fixtureId": 1563312,
+    "league": "Championship",
+    "match": "Blackburn - Norwich",
+    "kickoff": "2026-12-08T20:45:00+01:00",
+    "tip": "Away win",
+    "odds": "2.10"
+  },
+  {
+    "fixtureId": 1630427,
+    "league": "AFC Champions League Two",
+    "match": "Al Hussein - Al Seeb",
+    "kickoff": "2026-12-08T17:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.84"
   }
 ]
