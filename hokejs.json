@@ -1,16 +1,16 @@
 [
   {
-    "league": "AHL",
-    "match": "Charlotte Checkers vs Wilkes-Barre/Scranton",
+    "league": "HockeyEttan Sodra",
+    "match": "Grastorps vs Tyringe",
     "tip": "Over 3.5",
-    "odds": "1.19",
-    "date": "2026-12-08T15:30:00+00:00"
+    "odds": "1.20",
+    "date": "2026-12-09T18:00:00+00:00"
   },
   {
-    "league": "NHL",
-    "match": "Calgary Flames vs Nashville Predators",
+    "league": "AHL",
+    "match": "San Diego Gulls vs Calgary Wranglers",
     "tip": "Over 3.5",
-    "odds": "1.18",
-    "date": "2026-12-09T01:00:00+00:00"
+    "odds": "1.19",
+    "date": "2026-12-10T03:00:00+00:00"
   }
 ]
