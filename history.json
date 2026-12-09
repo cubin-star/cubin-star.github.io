@@ -1,5 +1,45 @@
 [
   {
+    "sport": "hockey",
+    "league": "NHL",
+    "match": "Calgary Flames vs Nashville Predators",
+    "tip": "Over 3.5",
+    "odds": "1.18",
+    "date": "2026-12-09T01:00:00+00:00",
+    "score": "6:5",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "UEFA Champions League",
+    "match": "AEK Athens FC vs Galatasaray",
+    "tip": "Over 1.5",
+    "odds": "1.18",
+    "date": "2026-12-08T20:00:00+00:00",
+    "score": "3:3",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Championship",
+    "match": "Blackburn vs Norwich",
+    "tip": "Over 1.5",
+    "odds": "1.21",
+    "date": "2026-12-08T19:45:00+00:00",
+    "score": "2:2",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "AHL",
+    "match": "Charlotte Checkers vs Wilkes-Barre/Scranton",
+    "tip": "Over 3.5",
+    "odds": "1.19",
+    "date": "2026-12-08T15:30:00+00:00",
+    "score": "4:1",
+    "result": "✓"
+  },
+  {
     "sport": "basketball",
     "league": "NBB",
     "match": "Cruzeiro vs Sao Jose",
@@ -1957,46 +1997,6 @@
     "odds": "1.21",
     "date": "2026-10-07T23:30:00+00:00",
     "score": "1:2",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Serie B",
-    "match": "CRB vs Atletico Goianiense",
-    "tip": "Over 1.5",
-    "odds": "1.28",
-    "date": "2026-10-07T23:30:00+00:00",
-    "score": "3:1",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Hockey Allsvenskan",
-    "match": "Leksand vs Nybro",
-    "tip": "Over 3.5",
-    "odds": "1.19",
-    "date": "2026-10-07T17:00:00+00:00",
-    "score": "7:1",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Liiga",
-    "match": "Karpat vs Kiekko-Espoo",
-    "tip": "Over 3.5",
-    "odds": "1.28",
-    "date": "2026-10-07T15:30:00+00:00",
-    "score": "8:7",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Serie B",
-    "match": "Ponte Preta vs Juventude",
-    "tip": "Over 1.5",
-    "odds": "1.25",
-    "date": "2026-10-07T00:35:00+00:00",
-    "score": "0:2",
     "result": "✓"
   }
 ]
