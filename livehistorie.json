@@ -1,5 +1,26 @@
 [
   {
+    "league": "Serie B",
+    "homeTeam": "Hellas Verona",
+    "awayTeam": "Avellino",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-09T18:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 1.45 | Shots: 16/5 | winXG: 1.06 | losingXG: 0.39 losingSOT: 2 | @HT | Pre O2.5: 1.85",
+    "apiFixtureId": 1601652,
+    "tipSource": "C",
+    "tipEvalA": false,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "AFC Champions League Two",
     "homeTeam": "Al-Rayyan SC",
     "awayTeam": "Al Taawon",
