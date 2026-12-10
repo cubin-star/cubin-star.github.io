@@ -1,30 +1,16 @@
 [
   {
-    "League": "Liga Revelação U23",
-    "Match": "Estoril U23 vs Estrela U23",
+    "League": "Birinci Dasta",
+    "Match": "Şimal vs MOIK",
     "Tip": "Over 1.5",
     "Odds": "1.12",
-    "Date": "2026-12-09T11:00:00+00:00"
+    "Date": "2026-12-10T10:00:00+00:00"
   },
   {
-    "League": "Premier League Cup",
-    "Match": "Huddersfield Town U21 vs Birmingham City U21",
+    "League": "UEFA Europa League",
+    "Match": "Red Bull Salzburg vs Sparta Praha",
     "Tip": "Over 1.5",
-    "Odds": "1.12",
-    "Date": "2026-12-09T19:00:00+00:00"
-  },
-  {
-    "League": "National League",
-    "Match": "Barrow vs Tamworth",
-    "Tip": "Over 1.5",
-    "Odds": "1.17",
-    "Date": "2026-12-09T19:45:00+00:00"
-  },
-  {
-    "League": "Championship",
-    "Match": "Southampton vs Burnley",
-    "Tip": "Over 1.5",
-    "Odds": "1.16",
-    "Date": "2026-12-09T20:00:00+00:00"
+    "Odds": "1.15",
+    "Date": "2026-12-10T20:00:00+00:00"
   }
 ]
