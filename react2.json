@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1601647,
-    "league": "Serie B",
-    "match": "Catanzaro - Virtus Entella",
-    "kickoff": "2026-12-09T20:00:00+01:00",
+    "fixtureId": 1554233,
+    "league": "Prva Liga",
+    "match": "Grafičar - Naftagas",
+    "kickoff": "2026-12-10T13:00:00+01:00",
     "tip": "Home win",
-    "odds": "2.15",
+    "odds": "1.91",
     "group": 1
   },
   {
-    "fixtureId": 1570010,
-    "league": "Segunda División",
-    "match": "Granada CF - Tenerife",
-    "kickoff": "2026-12-09T21:00:00+01:00",
-    "tip": "Home win",
-    "odds": "1.96",
+    "fixtureId": 1654464,
+    "league": "Liga Nacional",
+    "match": "CD Motagua - CD Marathon",
+    "kickoff": "2026-12-11T02:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.98",
     "group": 1
   },
   {
-    "fixtureId": 1563320,
-    "league": "Championship",
-    "match": "Lincoln - Stoke City",
-    "kickoff": "2026-12-09T20:45:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.12",
-    "group": 2
-  },
-  {
-    "fixtureId": 1630432,
-    "league": "AFC Champions League Two",
-    "match": "Al-Nahda - Al Faisaly",
-    "kickoff": "2026-12-09T17:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.01",
-    "group": 2
-  },
-  {
-    "fixtureId": 1635740,
-    "league": "UEFA Champions League",
-    "match": "VfB Stuttgart - Lille",
-    "kickoff": "2026-12-09T21:00:00+01:00",
+    "fixtureId": 1654580,
+    "league": "Liga MX",
+    "match": "Cruz Azul - Guadalajara Chivas",
+    "kickoff": "2026-12-11T03:00:00+01:00",
     "tip": "Home win",
-    "odds": "1.93",
+    "odds": "2.20",
+    "group": 2
+  },
+  {
+    "fixtureId": 1603099,
+    "league": "Pro League",
+    "match": "Al Diriyah - Al-Fayha",
+    "kickoff": "2026-12-10T18:30:00+01:00",
+    "tip": "Home win",
+    "odds": "1.80",
+    "group": 2
+  },
+  {
+    "fixtureId": 1636209,
+    "league": "UEFA Europa League",
+    "match": "AC Milan - Sunderland",
+    "kickoff": "2026-12-10T21:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.83",
     "group": 3
   },
   {
-    "fixtureId": 1652084,
-    "league": "Coppa Italia Serie D",
-    "match": "Valenzana - Pro Patria",
-    "kickoff": "2026-12-09T14:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.20",
+    "fixtureId": 1636472,
+    "league": "UEFA Europa Conference League",
+    "match": "FC Thun - Gent",
+    "kickoff": "2026-12-10T21:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.99",
     "group": 3
   }
 ]
