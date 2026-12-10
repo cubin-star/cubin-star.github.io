@@ -22,5 +22,13 @@
     "tip": "Over 3.5",
     "odds": "1.18",
     "date": "2026-12-06T15:00:00+00:00"
+  },
+  {
+    "sport": "hockey",
+    "league": "AHL",
+    "match": "San Diego Gulls vs Calgary Wranglers",
+    "tip": "Over 3.5",
+    "odds": "1.19",
+    "date": "2026-12-10T03:00:00+00:00"
   }
 ]

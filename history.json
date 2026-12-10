@@ -1,5 +1,35 @@
 [
   {
+    "sport": "basketball",
+    "league": "ACB",
+    "match": "MoraBanc Andorra vs Basket Zaragoza",
+    "tip": "Over 167.5",
+    "odds": "1.18",
+    "date": "2026-12-09T19:00:00+00:00",
+    "score": "106:114",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "HockeyEttan Sodra",
+    "match": "Grastorps vs Tyringe",
+    "tip": "Over 3.5",
+    "odds": "1.20",
+    "date": "2026-12-09T18:00:00+00:00",
+    "score": "1:3",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "UEFA Champions League",
+    "match": "Slovan Bratislava vs Shakhtar Donetsk",
+    "tip": "Over 1.5",
+    "odds": "1.20",
+    "date": "2026-12-09T17:45:00+00:00",
+    "score": "4:4",
+    "result": "✓"
+  },
+  {
     "sport": "hockey",
     "league": "NHL",
     "match": "Calgary Flames vs Nashville Predators",
@@ -1967,36 +1997,6 @@
     "odds": "1.22",
     "date": "2026-10-09T05:00:00+00:00",
     "score": "2:1",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Serie A",
-    "match": "Atletico Paranaense vs Atletico-MG",
-    "tip": "Over 1.5",
-    "odds": "1.31",
-    "date": "2026-10-08T23:00:00+00:00",
-    "score": "2:2",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Extraliga",
-    "match": "Sparta Prague vs Kometa Brno",
-    "tip": "Over 3.5",
-    "odds": "1.23",
-    "date": "2026-10-08T16:30:00+00:00",
-    "score": "3:4",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Serie A",
-    "match": "Botafogo vs Vasco DA Gama",
-    "tip": "Over 1.5",
-    "odds": "1.21",
-    "date": "2026-10-07T23:30:00+00:00",
-    "score": "1:2",
     "result": "✓"
   }
 ]
