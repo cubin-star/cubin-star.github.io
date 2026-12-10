@@ -1,5 +1,26 @@
 [
   {
+    "league": "Indian Super League",
+    "homeTeam": "Chennaiyin",
+    "awayTeam": "Churchill Brothers",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-10T14:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.83 | Shots: 15/8 | winXG: 0.50 | losingXG: 0.33 losingSOT: 2 | @HT | Pre O2.5: 1.6150000000000002",
+    "apiFixtureId": 1642215,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Segunda División",
     "homeTeam": "Castellón",
     "awayTeam": "Eibar",
