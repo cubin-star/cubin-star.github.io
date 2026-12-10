@@ -1,24 +1,24 @@
 [
   {
-    "League": "Premier League",
-    "Match": "Kolos Kovalivka vs Polessya",
+    "League": "UEFA Europa Conference League",
+    "Match": "Getafe vs Inter Club d'Escaldes",
     "Tip": "Over 2.5",
-    "Odds": "1.87",
-    "Date": "2026-12-09T11:00:00+00:00"
+    "Odds": "1.75",
+    "Date": "2026-12-10T17:45:00+00:00"
   },
   {
-    "League": "Birinci Dasta",
-    "Match": "Karvan vs Şahdağ",
+    "League": "UEFA Europa League",
+    "Match": "Levski Sofia vs Lillestrom",
     "Tip": "Over 2.5",
-    "Odds": "1.95",
-    "Date": "2026-12-09T10:00:00+00:00"
+    "Odds": "1.94",
+    "Date": "2026-12-10T20:00:00+00:00"
   },
   {
-    "League": "Persha Liga",
-    "Match": "Chernihiv vs Lokomotiv Kyiv",
+    "League": "First League",
+    "Match": "Dečić vs Arsenal Tivat",
     "Tip": "Over 2.5",
-    "Odds": "1.90",
-    "Date": "2026-12-09T10:00:00+00:00",
+    "Odds": "1.78",
+    "Date": "2026-12-10T13:00:00+00:00",
     "locked": true
   }
 ]
