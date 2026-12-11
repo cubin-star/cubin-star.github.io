@@ -1,5 +1,26 @@
 [
   {
+    "league": "Ligue 2",
+    "homeTeam": "Boulogne",
+    "awayTeam": "Rodez",
+    "tip": "Over 3.5",
+    "odds": "",
+    "halftimeScore": "2:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-11T19:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:1 | xG: 2.29 | Shots: 19/9 | winXG: 1.06 | losingXG: 1.23 losingSOT: 2 | @HT | Pre O2.5: 1.93",
+    "apiFixtureId": 1552549,
+    "tipSource": "C",
+    "tipEvalA": false,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "Ligat Ha'al",
     "homeTeam": "Hapoel Petah Tikva",
     "awayTeam": "Ironi Tiberias",
