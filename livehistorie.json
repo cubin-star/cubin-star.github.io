@@ -1,5 +1,26 @@
 [
   {
+    "league": "Ligat Ha'al",
+    "homeTeam": "Hapoel Petah Tikva",
+    "awayTeam": "Ironi Tiberias",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-11T12:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.18 | Shots: 13/4 | winXG: 0.52 | losingXG: 0.66 losingSOT: 2 | @HT | Pre O2.5: 1.895",
+    "apiFixtureId": 1555572,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "UEFA Europa Conference League",
     "homeTeam": "Kairat Almaty",
     "awayTeam": "Universitatea Craiova",
