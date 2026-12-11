@@ -1,14 +1,16 @@
 [
   {
-    "league": "EHT Switzerland",
-    "match": "Finland vs Czech Republic",
+    "league": "HockeyEttan Norra",
+    "match": "Norrtalje vs Hudiksvall",
     "tip": "Over 5.5",
-    "odds": "2.33"
+    "odds": "1.84",
+    "qualified15": true
   },
   {
-    "league": "Asia League",
-    "match": "HL Anyang vs Kobe Stars",
+    "league": "HockeyEttan Sodra",
+    "match": "Vita Hasten vs Tranas",
     "tip": "Over 5.5",
-    "odds": "2.55"
+    "odds": "1.95",
+    "qualified15": true
   }
 ]
