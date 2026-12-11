@@ -1,11 +1,11 @@
 [
   {
     "league": "Ligue 2",
-    "homeTeam": "Boulogne",
-    "awayTeam": "Rodez",
-    "tip": "Over 3.5",
+    "homeTeam": "Laval",
+    "awayTeam": "Dunkerque",
+    "tip": "Over 2.5",
     "odds": "",
-    "halftimeScore": "2:1",
+    "halftimeScore": "2:0",
     "liveOdds": "",
     "finalScore": "",
     "result": "",
@@ -13,12 +13,12 @@
     "kickoff": "2026-12-11T19:00:00.000Z",
     "resolvedAt": "",
     "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 2:1 | xG: 2.29 | Shots: 19/9 | winXG: 1.06 | losingXG: 1.23 losingSOT: 2 | @HT | Pre O2.5: 1.93",
-    "apiFixtureId": 1552549,
-    "tipSource": "C",
-    "tipEvalA": false,
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 2.49 | Shots: 18/9 | winXG: 1.94 | losingXG: 0.55 losingSOT: 4 | @HT | Pre O2.5: 1.8250000000000002",
+    "apiFixtureId": 1552551,
+    "tipSource": "A",
+    "tipEvalA": true,
     "tipEvalB": false,
-    "tipEvalC": true
+    "tipEvalC": false
   },
   {
     "league": "Ligat Ha'al",
