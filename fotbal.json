@@ -1,24 +1,24 @@
 [
   {
-    "League": "UEFA Europa Conference League",
-    "Match": "Getafe vs Inter Club d'Escaldes",
+    "League": "Süper Lig",
+    "Match": "Çorum FK vs Amed",
     "Tip": "Over 2.5",
-    "Odds": "1.75",
-    "Date": "2026-12-10T17:45:00+00:00"
+    "Odds": "1.85",
+    "Date": "2026-12-11T17:00:00+00:00"
   },
   {
-    "League": "UEFA Europa League",
-    "Match": "Levski Sofia vs Lillestrom",
+    "League": "1. Lig",
+    "Match": "Antalyaspor vs Manisa F.K.",
     "Tip": "Over 2.5",
-    "Odds": "1.94",
-    "Date": "2026-12-10T20:00:00+00:00"
+    "Odds": "1.88",
+    "Date": "2026-12-11T17:00:00+00:00"
   },
   {
-    "League": "First League",
-    "Match": "Dečić vs Arsenal Tivat",
+    "League": "Ligue 1",
+    "Match": "Auxerre vs Toulouse",
     "Tip": "Over 2.5",
-    "Odds": "1.78",
-    "Date": "2026-12-10T13:00:00+00:00",
+    "Odds": "1.84",
+    "Date": "2026-12-11T19:45:00+00:00",
     "locked": true
   }
 ]
