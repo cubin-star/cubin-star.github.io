@@ -1,5 +1,26 @@
 [
   {
+    "league": "Segunda División",
+    "homeTeam": "Almeria",
+    "awayTeam": "Albacete",
+    "tip": "Over 3.5",
+    "odds": "",
+    "halftimeScore": "2:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-11T19:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:1 | xG: 0.85 | Shots: 9/4 | winXG: 0.68 | losingXG: 0.17 losingSOT: 1 | @HT | Pre O2.5: 1.69",
+    "apiFixtureId": 1570058,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "Ligue 2",
     "homeTeam": "Laval",
     "awayTeam": "Dunkerque",
