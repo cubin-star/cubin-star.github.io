@@ -1,6 +1,46 @@
 [
   {
     "sport": "basketball",
+    "league": "NBA",
+    "match": "Miami Heat vs Cleveland Cavaliers",
+    "tip": "Over 219.5",
+    "odds": "1.18",
+    "date": "2026-12-11T00:30:00+00:00",
+    "score": "139:89",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "EHT Switzerland",
+    "match": "Sweden vs Switzerland",
+    "tip": "Over 3.5",
+    "odds": "1.26",
+    "date": "2026-12-10T18:45:00+00:00",
+    "score": "2:5",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "UEFA Europa League",
+    "match": "Marseille vs Celta Vigo",
+    "tip": "Over 1.5",
+    "odds": "1.25",
+    "date": "2026-12-10T17:45:00+00:00",
+    "score": "1:1",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "AHL",
+    "match": "San Diego Gulls vs Calgary Wranglers",
+    "tip": "Over 3.5",
+    "odds": "1.19",
+    "date": "2026-12-10T03:00:00+00:00",
+    "score": "2:6",
+    "result": "✓"
+  },
+  {
+    "sport": "basketball",
     "league": "ACB",
     "match": "MoraBanc Andorra vs Basket Zaragoza",
     "tip": "Over 167.5",
@@ -1957,46 +1997,6 @@
     "odds": "1.18",
     "date": "2026-10-10T05:00:00+00:00",
     "score": "5:2",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Metal Ligaen",
-    "match": "Odense Bulldogs vs Rodovre Mighty Bulls",
-    "tip": "Over 3.5",
-    "odds": "1.18",
-    "date": "2026-10-09T17:00:00+00:00",
-    "score": "3:0",
-    "result": "✗"
-  },
-  {
-    "sport": "football",
-    "league": "Liga Leumit",
-    "match": "Ironi Modi'in vs Hapoel Afula",
-    "tip": "Over 1.5",
-    "odds": "1.21",
-    "date": "2026-10-09T13:00:00+00:00",
-    "score": "1:2",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "J1 League",
-    "match": "Kashiwa Reysol vs Vissel Kobe",
-    "tip": "Over 1.5",
-    "odds": "1.25",
-    "date": "2026-10-09T10:00:00+00:00",
-    "score": "4:2",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "K League 1",
-    "match": "Daejeon Citizen vs Jeonbuk Motors",
-    "tip": "Over 1.5",
-    "odds": "1.22",
-    "date": "2026-10-09T05:00:00+00:00",
-    "score": "2:1",
     "result": "✓"
   }
 ]
