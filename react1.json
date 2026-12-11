@@ -1,58 +1,58 @@
 [
   {
-    "fixtureId": 1636433,
-    "league": "UEFA Europa Conference League",
-    "match": "Kairat Almaty - Universitatea Craiova",
-    "kickoff": "2026-12-10T16:30:00+01:00",
+    "fixtureId": 1556188,
+    "league": "J1 League",
+    "match": "Shimizu S-pulse - Vissel Kobe",
+    "kickoff": "2026-12-12T06:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.15"
+    "odds": "2.10"
   },
   {
-    "fixtureId": 1636313,
-    "league": "UEFA Europa League",
-    "match": "Omonia Nicosia - Celtic",
-    "kickoff": "2026-12-10T18:45:00+01:00",
-    "tip": "Away win",
-    "odds": "2.20"
+    "fixtureId": 1654467,
+    "league": "Professional League",
+    "match": "Saham - Al Nasr",
+    "kickoff": "2026-12-11T13:45:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.41"
   },
   {
-    "fixtureId": 1612296,
+    "fixtureId": 1651268,
     "league": "Premier League",
-    "match": "Asyut Petrol - Masr",
-    "kickoff": "2026-12-10T16:00:00+01:00",
-    "tip": "Away win",
-    "odds": "1.91"
-  },
-  {
-    "fixtureId": 1635356,
-    "league": "Premier League",
-    "match": "Blacks Power - Kataka",
-    "kickoff": "2026-12-10T14:00:00+01:00",
-    "tip": "Home win",
-    "odds": "1.77"
-  },
-  {
-    "fixtureId": 1621694,
-    "league": "Liga Alef",
-    "match": "Hapoel Mahane Yehuda - Kfar Saba 1928",
-    "kickoff": "2026-12-10T18:00:00+01:00",
-    "tip": "Home win",
-    "odds": "2.02"
-  },
-  {
-    "fixtureId": 1630479,
-    "league": "Birinci Dasta",
-    "match": "Şimal - MOIK",
-    "kickoff": "2026-12-10T11:00:00+01:00",
-    "tip": "Away win",
-    "odds": "1.91"
-  },
-  {
-    "fixtureId": 1634476,
-    "league": "Division 2",
-    "match": "Al Shoalah - Najran",
-    "kickoff": "2026-12-10T13:10:00+01:00",
-    "tip": "Home win",
+    "match": "Al Najma - Al Ittifaq Maqaba",
+    "kickoff": "2026-12-11T16:00:00+01:00",
+    "tip": "Over 2.5",
     "odds": "2.00"
+  },
+  {
+    "fixtureId": 1585859,
+    "league": "1. Lig",
+    "match": "Antalyaspor - Manisa F.K.",
+    "kickoff": "2026-12-11T18:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.88"
+  },
+  {
+    "fixtureId": 1552847,
+    "league": "Ligue 1",
+    "match": "Auxerre - Toulouse",
+    "kickoff": "2026-12-11T20:45:00+01:00",
+    "tip": "Away win",
+    "odds": "1.88"
+  },
+  {
+    "fixtureId": 1570486,
+    "league": "La Liga",
+    "match": "Elche - Sevilla",
+    "kickoff": "2026-12-11T21:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.96"
+  },
+  {
+    "fixtureId": 1551925,
+    "league": "Eerste Divisie",
+    "match": "Roda - Den Bosch",
+    "kickoff": "2026-12-11T20:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.89"
   }
 ]
