@@ -1,74 +1,74 @@
 [
   {
-    "fixtureId": 1552551,
-    "league": "Ligue 2",
-    "match": "Laval - Dunkerque",
-    "kickoff": "2026-12-11T20:00:00+01:00",
-    "tip": "Home win",
-    "odds": "2.25",
+    "fixtureId": 1563904,
+    "league": "League Two",
+    "match": "Exeter City - Rochdale",
+    "kickoff": "2026-12-12T15:00:00Z",
+    "tip": "Under 2.5",
+    "odds": "1.9",
     "group": 1
   },
   {
-    "fixtureId": 1553257,
-    "league": "Ekstraklasa",
-    "match": "Legia Warszawa - Pogon Szczecin",
-    "kickoff": "2026-12-11T20:30:00+01:00",
-    "tip": "Home win",
-    "odds": "1.91",
+    "fixtureId": 1654205,
+    "league": "Primera División",
+    "match": "Real Tomayapo - Universitario de Vinto",
+    "kickoff": "2026-12-12T19:00:00Z",
+    "tip": "Under 2.5",
+    "odds": "2.44",
     "group": 1
   },
   {
-    "fixtureId": 1556183,
-    "league": "J1 League",
-    "match": "Gamba Osaka - Tokyo Verdy",
-    "kickoff": "2026-12-12T08:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.98",
-    "group": 2
-  },
-  {
-    "fixtureId": 1596584,
-    "league": "Non League Premier - Northern",
-    "match": "Curzon Ashton - Cleethorpes Town",
-    "kickoff": "2026-12-11T20:45:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.25",
-    "group": 2
-  },
-  {
-    "fixtureId": 1576260,
-    "league": "2. Bundesliga",
-    "match": "Arminia Bielefeld - 1. FC Kaiserslautern",
-    "kickoff": "2026-12-11T18:30:00+01:00",
+    "fixtureId": 1556732,
+    "league": "Premiership",
+    "match": "Falkirk - Aberdeen",
+    "kickoff": "2026-12-12T15:00:00Z",
     "tip": "Home win",
-    "odds": "1.98",
-    "group": 3
+    "odds": "2.42",
+    "group": 2
   },
   {
-    "fixtureId": 1550236,
-    "league": "Serie A",
-    "match": "Udinese - Frosinone",
-    "kickoff": "2026-12-11T20:45:00+01:00",
-    "tip": "Away win",
-    "odds": "2.25",
-    "group": 3
-  },
-  {
-    "fixtureId": 1648815,
-    "league": "Premier League",
-    "match": "Birkirkara - Balzan FC",
-    "kickoff": "2026-12-11T20:45:00+01:00",
+    "fixtureId": 1557829,
+    "league": "League Two",
+    "match": "Annan Athletic - Edinburgh City",
+    "kickoff": "2026-12-12T15:00:00Z",
     "tip": "Over 2.5",
-    "odds": "2.05",
+    "odds": "1.95",
+    "group": 2
+  },
+  {
+    "fixtureId": 1608408,
+    "league": "Serie C - Girone A",
+    "match": "Ospitaletto - Giana Erminio",
+    "kickoff": "2026-12-12T16:30:00Z",
+    "tip": "Under 2.5",
+    "odds": "2.01",
+    "group": 3
+  },
+  {
+    "fixtureId": 1618529,
+    "league": "Derde Divisie",
+    "match": "Noordwijk - FC Lisse",
+    "kickoff": "2026-12-12T13:00:00Z",
+    "tip": "Under 2.5",
+    "odds": "2.41",
+    "group": 3
+  },
+  {
+    "fixtureId": 1564462,
+    "league": "League One",
+    "match": "Stevenage - Stockport County",
+    "kickoff": "2026-12-12T12:30:00Z",
+    "tip": "Under 2.5",
+    "odds": "2.12",
     "group": 4
   },
   {
-    "fixtureId": 1651267,
-    "league": "Premier League",
-    "match": "A'Ali - Al Ahli",
-    "kickoff": "2026-12-11T16:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.02",
+    "fixtureId": 1596117,
+    "league": "Non League Premier - Isthmian",
+    "match": "Ramsgate - Welling United",
+    "kickoff": "2026-12-12T15:00:00Z",
+    "tip": "Home win",
+    "odds": "2.4",
     "group": 4
   }
 ]

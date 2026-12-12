@@ -1,58 +1,170 @@
 [
   {
+    "league": "Liga II",
+    "match": "Metaloglobus - Gloria Bistriţa",
+    "kickoff": "2026-12-12T10:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.02"
+  },
+  {
+    "league": "Liga II",
+    "match": "Metalul Buzău - CSM Reşiţa",
+    "kickoff": "2026-12-12T11:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.07"
+  },
+  {
+    "league": "Süper Lig",
+    "match": "Erzurumspor FK - Kasımpaşa",
+    "kickoff": "2026-12-12T11:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.07"
+  },
+  {
+    "league": "1. Lig",
+    "match": "Bodrum FK - Iğdır FK",
+    "kickoff": "2026-12-12T17:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.99"
+  },
+  {
+    "league": "Segunda Liga",
+    "match": "Lusitânia Lourosa - Tondela",
+    "kickoff": "2026-12-12T19:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.05"
+  },
+  {
     "league": "Championship",
-    "match": "Bolton - Wrexham",
-    "kickoff": "2026-12-11T21:00:00+01:00",
+    "match": "Blackburn - Derby",
+    "kickoff": "2026-12-12T16:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.00"
   },
   {
-    "league": "La Liga",
-    "match": "Elche - Sevilla",
-    "kickoff": "2026-12-11T21:00:00+01:00",
+    "league": "Championship",
+    "match": "Portsmouth - Birmingham",
+    "kickoff": "2026-12-12T16:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.96"
+    "odds": "2.10"
+  },
+  {
+    "league": "Championship",
+    "match": "Stoke City - West Brom",
+    "kickoff": "2026-12-12T13:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.18"
+  },
+  {
+    "league": "Super League 2",
+    "match": "Asteras Tripolis II - Marko",
+    "kickoff": "2026-12-12T13:45:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.98"
+  },
+  {
+    "league": "Super League 2",
+    "match": "Panserraikos - Niki Volos",
+    "kickoff": "2026-12-12T14:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.33"
+  },
+  {
+    "league": "Ligue 2",
+    "match": "PAU - Saint Etienne",
+    "kickoff": "2026-12-12T14:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.00"
+  },
+  {
+    "league": "Ligat Ha'al",
+    "match": "Bnei Sakhnin - Maccabi Netanya",
+    "kickoff": "2026-12-12T14:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.00"
+  },
+  {
+    "league": "Segunda División",
+    "match": "Cadiz - Sabadell",
+    "kickoff": "2026-12-12T16:15:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.29"
+  },
+  {
+    "league": "Serie A",
+    "match": "Cagliari - Venezia",
+    "kickoff": "2026-12-12T15:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.15"
+  },
+  {
+    "league": "Serie B",
+    "match": "Sampdoria - Vicenza Virtus",
+    "kickoff": "2026-12-12T19:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.10"
+  },
+  {
+    "league": "1. Division",
+    "match": "Apoel Nicosia - AEK Larnaca",
+    "kickoff": "2026-12-12T18:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.03"
+  },
+  {
+    "league": "Jupiler Pro League",
+    "match": "RAAL La Louvière - Antwerp",
+    "kickoff": "2026-12-12T18:15:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.97"
+  },
+  {
+    "league": "Super League 1",
+    "match": "Iraklis 1908 - Aris Thessalonikis",
+    "kickoff": "2026-12-12T16:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.25"
+  },
+  {
+    "league": "Super League 1",
+    "match": "Kalamata - Panetolikos",
+    "kickoff": "2026-12-12T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.00"
+  },
+  {
+    "league": "Super League 1",
+    "match": "Levadiakos - Asteras Tripolis",
+    "kickoff": "2026-12-12T17:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.53"
   },
   {
     "league": "Primeira Liga",
-    "match": "Academico Viseu - Arouca",
-    "kickoff": "2026-12-11T21:15:00+01:00",
+    "match": "Estoril - Santa Clara",
+    "kickoff": "2026-12-12T16:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.00"
+    "odds": "2.08"
   },
   {
-    "league": "J2 League",
-    "match": "Ventforet Kofu - Blaublitz Akita",
-    "kickoff": "2026-12-12T05:30:00+01:00",
+    "league": "Primeira Liga",
+    "match": "Maritimo - Rio Ave",
+    "kickoff": "2026-12-12T19:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.12"
+    "odds": "2.03"
   },
   {
-    "league": "J2 League",
-    "match": "Oita Trinita - Tegevajaro Miyazaki",
-    "kickoff": "2026-12-12T06:00:00+01:00",
+    "league": "J1 League",
+    "match": "Avispa Fukuoka - FC Tokyo",
+    "kickoff": "2026-12-13T07:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "1.95"
   },
   {
     "league": "J2 League",
-    "match": "Iwaki - Tokushima Vortis",
-    "kickoff": "2026-12-12T07:00:00+01:00",
+    "match": "Montedio Yamagata - Vanraure Hachinohe",
+    "kickoff": "2026-12-13T05:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.00"
-  },
-  {
-    "league": "J1 League",
-    "match": "Gamba Osaka - Tokyo Verdy",
-    "kickoff": "2026-12-12T08:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.98"
-  },
-  {
-    "league": "J1 League",
-    "match": "Shimizu S-pulse - Vissel Kobe",
-    "kickoff": "2026-12-12T06:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.10"
+    "odds": "2.03"
   }
 ]
