@@ -1,5 +1,26 @@
 [
   {
+    "league": "League Two",
+    "homeTeam": "Exeter City",
+    "awayTeam": "Rochdale",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-12T15:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.49 | Shots: 14/6 | winXG: 1.14 | losingXG: 0.35 losingSOT: 2 | @HT | Pre O2.5: 1.8849999999999998",
+    "apiFixtureId": 1563904,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Ligue 2",
     "homeTeam": "PAU",
     "awayTeam": "Saint Etienne",
