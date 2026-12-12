@@ -1,5 +1,26 @@
 [
   {
+    "league": "Serie A",
+    "homeTeam": "Lecce",
+    "awayTeam": "Sassuolo",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "0:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-12T17:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:1 | xG: 1.39 | Shots: 9/4 | winXG: 1.26 | losingXG: 0.13 losingSOT: 2 | @HT | Pre O2.5: 1.8900000000000001",
+    "apiFixtureId": 1550233,
+    "tipSource": "C",
+    "tipEvalA": false,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "Super League 1",
     "homeTeam": "Iraklis 1908",
     "awayTeam": "Aris Thessalonikis",
