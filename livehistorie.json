@@ -1,5 +1,26 @@
 [
   {
+    "league": "Super League 1",
+    "homeTeam": "Iraklis 1908",
+    "awayTeam": "Aris Thessalonikis",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-12T15:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 1.07 | Shots: 7/5 | winXG: 0.97 | losingXG: 0.10 losingSOT: 2 | @HT | Pre O2.5: 2.35",
+    "apiFixtureId": 1593382,
+    "tipSource": "C",
+    "tipEvalA": false,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "Challenger Pro League",
     "homeTeam": "Seraing United",
     "awayTeam": "Beerschot VA",
