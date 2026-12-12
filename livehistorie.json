@@ -1,11 +1,11 @@
 [
   {
-    "league": "Serie A",
-    "homeTeam": "Lecce",
-    "awayTeam": "Sassuolo",
-    "tip": "Over 1.5",
+    "league": "Czech Liga",
+    "homeTeam": "Hradec Králové",
+    "awayTeam": "Zbrojovka Brno",
+    "tip": "Over 2.5",
     "odds": "",
-    "halftimeScore": "0:1",
+    "halftimeScore": "0:2",
     "liveOdds": "",
     "finalScore": "",
     "result": "",
@@ -13,12 +13,12 @@
     "kickoff": "2026-12-12T17:00:00.000Z",
     "resolvedAt": "",
     "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 0:1 | xG: 1.39 | Shots: 9/4 | winXG: 1.26 | losingXG: 0.13 losingSOT: 2 | @HT | Pre O2.5: 1.8900000000000001",
-    "apiFixtureId": 1550233,
-    "tipSource": "C",
-    "tipEvalA": false,
+    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 0.90 | Shots: 11/4 | winXG: 0.54 | losingXG: 0.36 losingSOT: 2 | @HT | Pre O2.5: 1.85",
+    "apiFixtureId": 1560097,
+    "tipSource": "A",
+    "tipEvalA": true,
     "tipEvalB": false,
-    "tipEvalC": true
+    "tipEvalC": false
   },
   {
     "league": "Super League 1",
