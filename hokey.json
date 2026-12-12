@@ -1,16 +1,16 @@
 [
   {
-    "league": "HockeyEttan Norra",
-    "match": "Norrtalje vs Hudiksvall",
+    "league": "HockeyEttan Sodra",
+    "match": "Nykoping vs Boras",
     "tip": "Over 5.5",
-    "odds": "1.84",
+    "odds": "1.75",
     "qualified15": true
   },
   {
-    "league": "HockeyEttan Sodra",
-    "match": "Vita Hasten vs Tranas",
+    "league": "ELJ",
+    "match": "Jihlava U20 vs Karlovy Vary U20",
     "tip": "Over 5.5",
-    "odds": "1.95",
+    "odds": "1.77",
     "qualified15": true
   }
 ]
