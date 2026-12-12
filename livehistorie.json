@@ -1,8 +1,8 @@
 [
   {
-    "league": "Premier League",
-    "homeTeam": "Fulham",
-    "awayTeam": "Brentford",
+    "league": "Challenger Pro League",
+    "homeTeam": "Seraing United",
+    "awayTeam": "Beerschot VA",
     "tip": "Over 2.5",
     "odds": "",
     "halftimeScore": "0:2",
@@ -13,11 +13,11 @@
     "kickoff": "2026-12-12T15:00:00.000Z",
     "resolvedAt": "",
     "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 1.52 | Shots: 13/5 | winXG: 1.01 | losingXG: 0.51 losingSOT: 2 | @HT | Pre O2.5: 1.81",
-    "apiFixtureId": 1557511,
-    "tipSource": "A",
+    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 0.49 | Shots: 8/2 | winXG: 0.29 | losingXG: 0.20 losingSOT: 0 | @HT | Pre O2.5: 1.62",
+    "apiFixtureId": 1559222,
+    "tipSource": "A+B",
     "tipEvalA": true,
-    "tipEvalB": false,
+    "tipEvalB": true,
     "tipEvalC": false
   },
   {
