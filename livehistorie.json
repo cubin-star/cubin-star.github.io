@@ -1,5 +1,26 @@
 [
   {
+    "league": "Süper Lig",
+    "homeTeam": "Alanyaspor",
+    "awayTeam": "Samsunspor",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "0:2",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-12T13:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 1.12 | Shots: 13/2 | winXG: 0.83 | losingXG: 0.29 losingSOT: 0 | @HT | Pre O2.5: 1.8250000000000002",
+    "apiFixtureId": 1584493,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Championship",
     "homeTeam": "QPR",
     "awayTeam": "Watford",
