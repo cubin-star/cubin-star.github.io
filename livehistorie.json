@@ -1,5 +1,26 @@
 [
   {
+    "league": "Primeira Liga",
+    "homeTeam": "Vitória SC",
+    "awayTeam": "Alverca",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-13T18:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.65 | Shots: 9/3 | winXG: 0.51 | losingXG: 0.14 losingSOT: 0 | @HT | Pre O2.5: 1.9649999999999999",
+    "apiFixtureId": 1575571,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Jupiler Pro League",
     "homeTeam": "KV Mechelen",
     "awayTeam": "Union St. Gilloise",
