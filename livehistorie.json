@@ -1,5 +1,26 @@
 [
   {
+    "league": "J1 League",
+    "homeTeam": "Yokohama F. Marinos",
+    "awayTeam": "V-varen Nagasaki",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-13T04:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 1.68 | Shots: 23/8 | winXG: 1.31 | losingXG: 0.37 losingSOT: 3 | @HT | Pre O2.5: 1.6349999999999998",
+    "apiFixtureId": 1556190,
+    "tipSource": "B+C",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": true
+  },
+  {
     "league": "Eredivisie",
     "homeTeam": "PEC Zwolle",
     "awayTeam": "Excelsior",
