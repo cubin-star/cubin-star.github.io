@@ -1,6 +1,27 @@
 [
   {
     "league": "J1 League",
+    "homeTeam": "Kyoto Sanga",
+    "awayTeam": "JEF United Chiba",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "0:2",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-13T05:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 0.79 | Shots: 15/5 | winXG: 0.55 | losingXG: 0.24 losingSOT: 1 | @HT | Pre O2.5: 1.95",
+    "apiFixtureId": 1556184,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
+    "league": "J1 League",
     "homeTeam": "Yokohama F. Marinos",
     "awayTeam": "V-varen Nagasaki",
     "tip": "Over 1.5",
