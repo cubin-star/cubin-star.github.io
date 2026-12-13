@@ -1,5 +1,26 @@
 [
   {
+    "league": "Ekstraklasa",
+    "homeTeam": "GKS Katowice",
+    "awayTeam": "Wisla Krakow",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-13T16:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.46 | Shots: 9/3 | winXG: 0.57 | losingXG: 0.89 losingSOT: 1 | @HT | Pre O2.5: 1.69",
+    "apiFixtureId": 1553255,
+    "tipSource": "A+B",
+    "tipEvalA": true,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "1. Lig",
     "homeTeam": "Sarıyer",
     "awayTeam": "Bursaspor",
