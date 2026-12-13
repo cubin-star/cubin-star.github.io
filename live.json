@@ -1,72 +1,100 @@
 [
   {
-    "League": "Premier League",
-    "Match": "North District vs Eastern District",
-    "Tip": "Over 1.5",
-    "Odds": "1.14",
-    "Date": "2026-12-12T07:00:00+00:00"
-  },
-  {
-    "League": "V.League 2",
-    "Match": "Xuan Thien Phu Tho vs Dong Thap",
-    "Tip": "Over 1.5",
-    "Odds": "1.21",
-    "Date": "2026-12-12T11:00:00+00:00"
-  },
-  {
-    "League": "Thai League 1",
-    "Match": "Sukhothai FC vs Chiangrai United",
+    "League": "Tercera División RFEF - Group 2",
+    "Match": "Colunga vs Mosconia",
     "Tip": "Over 1.5",
     "Odds": "1.24",
-    "Date": "2026-12-12T11:30:00+00:00"
+    "Date": "2026-12-13T11:00:00+00:00"
   },
   {
-    "League": "Division 1",
-    "Match": "Dibba Al-Fujairah vs Al Fujairah SC",
+    "League": "Tercera División RFEF - Group 7",
+    "Match": "Pozuelo Alarcón vs Rayo Vallecano II",
+    "Tip": "Over 1.5",
+    "Odds": "1.17",
+    "Date": "2026-12-13T11:00:00+00:00"
+  },
+  {
+    "League": "2. Bundesliga",
+    "Match": "SpVgg Greuther Fürth vs VfL Wolfsburg",
+    "Tip": "Over 1.5",
+    "Odds": "1.14",
+    "Date": "2026-12-13T12:30:00+00:00"
+  },
+  {
+    "League": "Süper Lig",
+    "Match": "Rizespor vs Başakşehir",
     "Tip": "Over 1.5",
     "Odds": "1.12",
-    "Date": "2026-12-12T12:40:00+00:00"
+    "Date": "2026-12-13T13:00:00+00:00"
   },
   {
-    "League": "Tweede Divisie",
-    "Match": "RKAV Volendam vs Katwijk",
+    "League": "Serie D - Girone G",
+    "Match": "Città di Anagni vs Monastir",
+    "Tip": "Over 1.5",
+    "Odds": "1.14",
+    "Date": "2026-12-13T13:00:00+00:00"
+  },
+  {
+    "League": "Serie D - Girone C",
+    "Match": "Campodarsego vs FC Obermais",
+    "Tip": "Over 1.5",
+    "Odds": "1.23",
+    "Date": "2026-12-13T13:30:00+00:00"
+  },
+  {
+    "League": "Serie D - Girone E",
+    "Match": "Tau Altopascio vs Lucchese",
+    "Tip": "Over 1.5",
+    "Odds": "1.23",
+    "Date": "2026-12-13T13:30:00+00:00"
+  },
+  {
+    "League": "Serie D - Girone I",
+    "Match": "Igea Virtus vs Licata",
+    "Tip": "Over 1.5",
+    "Odds": "1.12",
+    "Date": "2026-12-13T14:00:00+00:00"
+  },
+  {
+    "League": "Pro League",
+    "Match": "Dubai United vs Al-Jazira",
+    "Tip": "Over 1.5",
+    "Odds": "1.12",
+    "Date": "2026-12-13T15:30:00+00:00"
+  },
+  {
+    "League": "Tercera División RFEF - Group 10",
+    "Match": "Betis C vs Ceuta II",
     "Tip": "Over 1.5",
     "Odds": "1.15",
-    "Date": "2026-12-12T13:30:00+00:00"
+    "Date": "2026-12-13T16:00:00+00:00"
   },
   {
-    "League": "Campionato",
-    "Match": "Pennarossa vs Virtus",
+    "League": "Ligue 1",
+    "Match": "Rennes vs Monaco",
     "Tip": "Over 1.5",
-    "Odds": "1.12",
-    "Date": "2026-12-12T14:00:00+00:00"
+    "Odds": "1.18",
+    "Date": "2026-12-13T16:15:00+00:00"
   },
   {
-    "League": "Non League Premier - Southern South",
-    "Match": "Malvern Town vs Poole Town",
+    "League": "Segunda División RFEF - Group 1",
+    "Match": "Portugalete vs Llanera",
     "Tip": "Over 1.5",
-    "Odds": "1.14",
-    "Date": "2026-12-12T15:00:00+00:00"
+    "Odds": "1.19",
+    "Date": "2026-12-13T17:30:00+00:00"
   },
   {
-    "League": "Botola Pro",
-    "Match": "Difaa EL Jadida vs Hassania Agadir",
+    "League": "Jupiler Pro League",
+    "Match": "Gent vs St. Truiden",
     "Tip": "Over 1.5",
-    "Odds": "1.33",
-    "Date": "2026-12-12T18:00:00+00:00"
+    "Odds": "1.21",
+    "Date": "2026-12-13T18:15:00+00:00"
   },
   {
-    "League": "First Amateur Division",
-    "Match": "Heist vs Knokke",
-    "Tip": "Over 1.5",
-    "Odds": "1.14",
-    "Date": "2026-12-12T19:00:00+00:00"
-  },
-  {
-    "League": "First Amateur Division",
-    "Match": "Lyra-Lierse Berlaar vs Hoogstraten",
+    "League": "Primeira Liga",
+    "Match": "FC Porto vs Estrela",
     "Tip": "Over 1.5",
     "Odds": "1.13",
-    "Date": "2026-12-12T19:00:00+00:00"
+    "Date": "2026-12-13T20:30:00+00:00"
   }
 ]
