@@ -1,16 +1,16 @@
 [
   {
-    "league": "HockeyEttan Sodra",
-    "match": "Nykoping vs Boras",
+    "league": "ELJ",
+    "match": "Trinec U20 vs Kometa Brno U20",
     "tip": "Over 5.5",
-    "odds": "1.75",
-    "qualified15": true
+    "odds": "2.09",
+    "qualified13": true
   },
   {
-    "league": "ELJ",
-    "match": "Jihlava U20 vs Karlovy Vary U20",
+    "league": "Extraliga",
+    "match": "Slovan Bratislava vs Zilina",
     "tip": "Over 5.5",
-    "odds": "1.77",
-    "qualified15": true
+    "odds": "1.82",
+    "qualified13": true
   }
 ]
