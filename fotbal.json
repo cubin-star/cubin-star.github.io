@@ -1,24 +1,24 @@
 [
   {
+    "League": "Campeonato de Portugal Prio - Group C",
+    "Match": "Nazarenos vs Naval 1893",
+    "Tip": "Over 2.5",
+    "Odds": "1.90",
+    "Date": "2026-12-13T15:00:00+00:00"
+  },
+  {
     "League": "Premier League",
-    "Match": "Fulham vs Brentford",
+    "Match": "Brighton vs Everton",
     "Tip": "Over 2.5",
-    "Odds": "1.88",
-    "Date": "2026-12-12T15:00:00+00:00"
+    "Odds": "1.79",
+    "Date": "2026-12-13T14:00:00+00:00"
   },
   {
-    "League": "Serie A",
-    "Match": "Lecce vs Sassuolo",
+    "League": "Campeonato de Portugal Prio - Group D",
+    "Match": "Juventude Évora vs FC Serpa",
     "Tip": "Over 2.5",
-    "Odds": "1.85",
-    "Date": "2026-12-12T17:00:00+00:00"
-  },
-  {
-    "League": "Premiership",
-    "Match": "Falkirk vs Aberdeen",
-    "Tip": "Over 2.5",
-    "Odds": "1.88",
-    "Date": "2026-12-12T15:00:00+00:00",
+    "Odds": "1.95",
+    "Date": "2026-12-13T15:00:00+00:00",
     "locked": true
   }
 ]
