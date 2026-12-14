@@ -1,5 +1,26 @@
 [
   {
+    "league": "Super League 1",
+    "homeTeam": "Kifisia",
+    "awayTeam": "OFI",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-14T17:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.02 | Shots: 8/6 | winXG: 0.20 | losingXG: 0.82 losingSOT: 2 | @HT | Pre O2.5: 2.045",
+    "apiFixtureId": 1593384,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Liga Pro",
     "homeTeam": "Universidad Catolica",
     "awayTeam": "LDU de Quito",
