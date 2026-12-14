@@ -1,24 +1,24 @@
 [
   {
-    "League": "Campeonato de Portugal Prio - Group C",
-    "Match": "Nazarenos vs Naval 1893",
+    "League": "Serie A",
+    "Match": "Atalanta vs Genoa",
+    "Tip": "Over 2.5",
+    "Odds": "1.76",
+    "Date": "2026-12-14T17:30:00+00:00"
+  },
+  {
+    "League": "1. Lig",
+    "Match": "Vanspor FK vs Esenler Erokspor",
     "Tip": "Over 2.5",
     "Odds": "1.90",
-    "Date": "2026-12-13T15:00:00+00:00"
+    "Date": "2026-12-14T17:00:00+00:00"
   },
   {
-    "League": "Premier League",
-    "Match": "Brighton vs Everton",
-    "Tip": "Over 2.5",
-    "Odds": "1.79",
-    "Date": "2026-12-13T14:00:00+00:00"
-  },
-  {
-    "League": "Campeonato de Portugal Prio - Group D",
-    "Match": "Juventude Évora vs FC Serpa",
+    "League": "Liga I",
+    "Match": "Oţelul vs Petrolul Ploiesti",
     "Tip": "Over 2.5",
     "Odds": "1.95",
-    "Date": "2026-12-13T15:00:00+00:00",
+    "Date": "2026-12-14T17:30:00+00:00",
     "locked": true
   }
 ]
