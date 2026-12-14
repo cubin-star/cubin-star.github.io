@@ -1,16 +1,8 @@
 [
   {
-    "league": "ELJ",
-    "match": "Trinec U20 vs Kometa Brno U20",
+    "league": "Liiga",
+    "match": "Kiekko-Espoo vs Jukurit",
     "tip": "Over 5.5",
-    "odds": "2.09",
-    "qualified13": true
-  },
-  {
-    "league": "Extraliga",
-    "match": "Slovan Bratislava vs Zilina",
-    "tip": "Over 5.5",
-    "odds": "1.82",
-    "qualified13": true
+    "odds": "2.25"
   }
 ]
