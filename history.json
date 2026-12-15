@@ -1,6 +1,46 @@
 [
   {
     "sport": "basketball",
+    "league": "NCAA",
+    "match": "Utah Tech vs Denver",
+    "tip": "Over 138.5",
+    "odds": "1.35",
+    "date": "2026-12-15T02:00:00+00:00",
+    "score": "89:78",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Serie A",
+    "match": "Juventus vs Monza",
+    "tip": "Over 1.5",
+    "odds": "1.22",
+    "date": "2026-12-14T19:45:00+00:00",
+    "score": "1:2",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Ekstraklasa",
+    "match": "Piast Gliwice vs Zaglebie Lubin",
+    "tip": "Over 1.5",
+    "odds": "1.23",
+    "date": "2026-12-14T18:00:00+00:00",
+    "score": "3:1",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "Liiga",
+    "match": "Kiekko-Espoo vs Jukurit",
+    "tip": "Over 3.5",
+    "odds": "1.31",
+    "date": "2026-12-14T16:30:00+00:00",
+    "score": "3:0",
+    "result": "✗"
+  },
+  {
+    "sport": "basketball",
     "league": "NBA",
     "match": "Brooklyn Nets vs Boston Celtics",
     "tip": "Over 196.5",
@@ -1957,46 +1997,6 @@
     "odds": "1.19",
     "date": "2026-10-14T18:00:00+00:00",
     "score": "4:1",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Czech Liga",
-    "match": "Bohemians 1905 vs Mlada Boleslav",
-    "tip": "Over 1.5",
-    "odds": "1.19",
-    "date": "2026-10-14T16:00:00+00:00",
-    "score": "1:0",
-    "result": "✗"
-  },
-  {
-    "sport": "football",
-    "league": "Non League Premier - Southern Central",
-    "match": "Peterborough Sports vs Banbury United",
-    "tip": "Over 1.5",
-    "odds": "1.21",
-    "date": "2026-10-13T18:45:00+00:00",
-    "score": "4:2",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Championship",
-    "match": "Burnley vs Charlton",
-    "tip": "Over 1.5",
-    "odds": "1.26",
-    "date": "2026-10-13T18:45:00+00:00",
-    "score": "2:2",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Swiss League",
-    "match": "Visp vs Chur",
-    "tip": "Over 3.5",
-    "odds": "1.24",
-    "date": "2026-10-13T17:30:00+00:00",
-    "score": "3:2",
     "result": "✓"
   }
 ]
