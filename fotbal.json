@@ -1,24 +1,24 @@
 [
   {
-    "League": "Serie A",
-    "Match": "Atalanta vs Genoa",
+    "League": "Coppa Italia",
+    "Match": "Bologna vs Palermo",
     "Tip": "Over 2.5",
-    "Odds": "1.76",
-    "Date": "2026-12-14T17:30:00+00:00"
+    "Odds": "1.88",
+    "Date": "2026-12-15T20:00:00+00:00"
   },
   {
-    "League": "1. Lig",
-    "Match": "Vanspor FK vs Esenler Erokspor",
+    "League": "Copa del Rey",
+    "Match": "Europa Fc vs Malaga",
     "Tip": "Over 2.5",
-    "Odds": "1.90",
-    "Date": "2026-12-14T17:00:00+00:00"
+    "Odds": "1.75",
+    "Date": "2026-12-15T18:00:00+00:00"
   },
   {
-    "League": "Liga I",
-    "Match": "Oţelul vs Petrolul Ploiesti",
+    "League": "1st Division",
+    "Match": "Flamurtari vs Besa Kavajë",
     "Tip": "Over 2.5",
     "Odds": "1.95",
-    "Date": "2026-12-14T17:30:00+00:00",
+    "Date": "2026-12-15T15:00:00+00:00",
     "locked": true
   }
 ]
