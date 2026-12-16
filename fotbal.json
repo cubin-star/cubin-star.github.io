@@ -1,24 +1,24 @@
 [
   {
-    "League": "Coppa Italia",
-    "Match": "Bologna vs Palermo",
-    "Tip": "Over 2.5",
-    "Odds": "1.88",
-    "Date": "2026-12-15T20:00:00+00:00"
-  },
-  {
     "League": "Copa del Rey",
-    "Match": "Europa Fc vs Malaga",
+    "Match": "Sant Andreu vs Valencia",
     "Tip": "Over 2.5",
-    "Odds": "1.75",
-    "Date": "2026-12-15T18:00:00+00:00"
+    "Odds": "1.93",
+    "Date": "2026-12-16T20:00:00+00:00"
   },
   {
-    "League": "1st Division",
-    "Match": "Flamurtari vs Besa Kavajë",
+    "League": "Taça de Portugal",
+    "Match": "Maritimo vs Lusitânia Lourosa",
     "Tip": "Over 2.5",
     "Odds": "1.95",
-    "Date": "2026-12-15T15:00:00+00:00",
+    "Date": "2026-12-16T18:00:00+00:00"
+  },
+  {
+    "League": "Super League 1",
+    "Match": "Atromitos vs AEK Athens FC",
+    "Tip": "Over 2.5",
+    "Odds": "1.78",
+    "Date": "2026-12-16T17:00:00+00:00",
     "locked": true
   }
 ]
