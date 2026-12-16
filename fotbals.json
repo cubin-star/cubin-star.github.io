@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "League": "J1 League",
+    "Match": "Gamba Osaka vs Kashiwa Reysol",
+    "Tip": "Over 1.5",
+    "Odds": "1.22",
+    "Date": "2026-12-16T10:00:00+00:00"
+  },
+  {
+    "League": "Ekstraklasa",
+    "Match": "Jagiellonia vs Pogon Szczecin",
+    "Tip": "Over 1.5",
+    "Odds": "1.19",
+    "Date": "2026-12-16T19:00:00+00:00"
+  }
+]
