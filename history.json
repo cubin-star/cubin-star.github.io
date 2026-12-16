@@ -1,5 +1,15 @@
 [
   {
+    "sport": "hockey",
+    "league": "AHL",
+    "match": "Toronto Marlies vs Laval Rocket",
+    "tip": "Over 3.5",
+    "odds": "1.18",
+    "date": "2026-12-16T00:00:00+00:00",
+    "score": "1:4",
+    "result": "✓"
+  },
+  {
     "sport": "basketball",
     "league": "NCAA",
     "match": "Utah Tech vs Denver",
@@ -1987,16 +1997,6 @@
     "odds": "1.21",
     "date": "2026-10-14T19:00:00+00:00",
     "score": "3:2",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "MySports League",
-    "match": "Huttwil vs Wetzikon",
-    "tip": "Over 3.5",
-    "odds": "1.19",
-    "date": "2026-10-14T18:00:00+00:00",
-    "score": "4:1",
     "result": "✓"
   }
 ]
