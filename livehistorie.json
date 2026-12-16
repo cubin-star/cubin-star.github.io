@@ -1,5 +1,26 @@
 [
   {
+    "league": "Pro League",
+    "homeTeam": "Al-Fateh",
+    "awayTeam": "Al Kholood",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-16T14:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 1.43 | Shots: 11/4 | winXG: 0.91 | losingXG: 0.52 losingSOT: 1 | @HT | Pre O2.5: 1.64",
+    "apiFixtureId": 1603108,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "Super League 1",
     "homeTeam": "Kifisia",
     "awayTeam": "OFI",
