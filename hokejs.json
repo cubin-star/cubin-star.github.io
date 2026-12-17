@@ -1,9 +1,16 @@
 [
   {
-    "league": "ICE Hockey League",
-    "match": "Graz99ers vs Black Wings Linz",
+    "league": "Fjordkraft-ligaen",
+    "match": "Stavanger vs Stjernen",
     "tip": "Over 3.5",
-    "odds": "1.20",
-    "date": "2026-12-16T17:30:00+00:00"
+    "odds": "1.18",
+    "date": "2026-12-17T17:30:00+00:00"
+  },
+  {
+    "league": "SHL",
+    "match": "Farjestad vs Orebro",
+    "tip": "Over 3.5",
+    "odds": "1.23",
+    "date": "2026-12-17T18:00:00+00:00"
   }
 ]
