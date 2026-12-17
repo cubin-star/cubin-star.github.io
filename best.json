@@ -1,23 +1,23 @@
 [
   {
+    "league": "Liga Nacional",
+    "match": "Xelajú - Municipal",
+    "kickoff": "2026-12-17T22:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.29"
+  },
+  {
     "league": "Premier League",
-    "match": "Vipers - SC Villa",
-    "kickoff": "2026-12-16T18:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.46"
-  },
-  {
-    "league": "V.League 1",
-    "match": "Song Lam Nghe An - Da Nang",
-    "kickoff": "2026-12-16T12:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.35"
-  },
-  {
-    "league": "Girabola",
-    "match": "Wiliete - Interclube",
-    "kickoff": "2026-12-16T17:00:00+01:00",
+    "match": "BUL - Maroons",
+    "kickoff": "2026-12-17T14:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.27"
+  },
+  {
+    "league": "Liga Nusantara",
+    "match": "Persibo - Putra Sang Fajar",
+    "kickoff": "2026-12-17T09:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.03"
   }
 ]
