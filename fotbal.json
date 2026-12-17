@@ -1,24 +1,24 @@
 [
   {
     "League": "Copa del Rey",
-    "Match": "Sant Andreu vs Valencia",
+    "Match": "Granada CF vs Athletic Club",
     "Tip": "Over 2.5",
-    "Odds": "1.93",
-    "Date": "2026-12-16T20:00:00+00:00"
+    "Odds": "1.85",
+    "Date": "2026-12-17T20:00:00+00:00"
   },
   {
-    "League": "Taça de Portugal",
-    "Match": "Maritimo vs Lusitânia Lourosa",
+    "League": "1. Lig",
+    "Match": "Mardin 1969 vs Sarıyer",
     "Tip": "Over 2.5",
-    "Odds": "1.95",
-    "Date": "2026-12-16T18:00:00+00:00"
+    "Odds": "1.86",
+    "Date": "2026-12-17T14:00:00+00:00"
   },
   {
-    "League": "Super League 1",
-    "Match": "Atromitos vs AEK Athens FC",
+    "League": "UEFA Europa Conference League",
+    "Match": "Panathinaikos vs Brighton",
     "Tip": "Over 2.5",
-    "Odds": "1.78",
-    "Date": "2026-12-16T17:00:00+00:00",
+    "Odds": "1.84",
+    "Date": "2026-12-17T20:00:00+00:00",
     "locked": true
   }
 ]
