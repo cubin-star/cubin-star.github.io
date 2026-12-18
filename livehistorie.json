@@ -1,5 +1,26 @@
 [
   {
+    "league": "Coupe de France",
+    "homeTeam": "Clermont Foot",
+    "awayTeam": "RED Star FC 93",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-18T19:45:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.94 | Shots: 13/2 | winXG: 0.52 | losingXG: 0.41 losingSOT: 0 | @HT | Pre O2.5: 2.05",
+    "apiFixtureId": 1653653,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Eerste Divisie",
     "homeTeam": "MVV",
     "awayTeam": "FC OSS",
