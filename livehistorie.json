@@ -1,8 +1,8 @@
 [
   {
     "league": "Coupe de France",
-    "homeTeam": "Clermont Foot",
-    "awayTeam": "RED Star FC 93",
+    "homeTeam": "Versailles",
+    "awayTeam": "Nantes",
     "tip": "Over 2.5",
     "odds": "",
     "halftimeScore": "2:0",
@@ -13,8 +13,8 @@
     "kickoff": "2026-12-18T19:45:00.000Z",
     "resolvedAt": "",
     "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.94 | Shots: 13/2 | winXG: 0.52 | losingXG: 0.41 losingSOT: 0 | @HT | Pre O2.5: 2.05",
-    "apiFixtureId": 1653653,
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.96 | Shots: 11/7 | winXG: 0.52 | losingXG: 0.44 losingSOT: 3 | @HT | Pre O2.5: 1.95",
+    "apiFixtureId": 1653680,
     "tipSource": "A",
     "tipEvalA": true,
     "tipEvalB": false,
