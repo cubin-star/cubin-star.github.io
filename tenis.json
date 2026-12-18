@@ -1,21 +1,21 @@
 {
-  "updated_at": "17.12.2026 08:01",
+  "updated_at": "18.12.2026 08:01",
   "tips": [
     {
       "league": "WTA 125K - Limoges, France",
-      "match": "Tubello, Alice vs Sorribes Tormo, Sara",
-      "tip": "Over21.5",
-      "odds": "1.84",
-      "date": "17.12.2026",
-      "time": "16:00"
+      "match": "Zhang, Shuai vs Lim, Jenny",
+      "tip": "Over18.5",
+      "odds": "1.99",
+      "date": "18.12.2026",
+      "time": "14:00"
     },
     {
       "league": "WTA 125K - Limoges, France",
-      "match": "Zhang, Shuai vs Valdmannova, Vendula",
+      "match": "Alexandrova, Ekaterina vs Tubello, Alice",
       "tip": "Over19.5",
-      "odds": "1.84",
-      "date": "17.12.2026",
-      "time": "11:10"
+      "odds": "1.81",
+      "date": "18.12.2026",
+      "time": "15:10"
     }
   ]
 }
