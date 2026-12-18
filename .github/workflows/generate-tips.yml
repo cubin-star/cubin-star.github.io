@@ -1,30 +1,46 @@
-# Daily Tip Generator — runs every day at 7:00 AM UTC
-# Fetches odds from API-Football, selects 5 Over 2.5 tips,
-# and commits fotbal.json (3 tips) + tips.json (2 tips) to GitHub Pages.
+# Ultimate Football Overs - Daily Tip Generator (fotbal.json, 3 tipy, 3. zamceny)
+# Kazdy den v 07:00 UTC, tedy az po Profi Football Overs (pfo-tips.yml, 06:30 UTC).
+# Vyber zapasu = pravidla PFO (pfo/generate_tips.py + pfo/league_ranking.json),
+# navic se nikdy nevybere zapas z tips.json (PFO).
 #
-# SETUP:
-# 1. Copy this file to your GitHub Pages repo:
-#    cubin-star/cubin-star.github.io/.github/workflows/generate-tips.yml
-# 2. Copy tools/generate_tips1.py to the root of that repo
-# 3. In the repo Settings → Secrets → Actions, add:
-#    API_FOOTBALL_KEY1 = your API key from https://www.api-football.com/
-# 4. Enable Actions in the repo
+# Postup:
+#   1. offline testy,
+#   2. overeni uspesneho dnesniho ostreho behu PFO (ceka max. 75 min); jinak konec bez zverejneni,
+#   3. git pull - aktualni tips.json po behu PFO,
+#   4. generate_tips1.py zapise fotbal.json (pri technicke chybe se nemeni),
+#   5. commit pouze fotbal.json; pokud se tips.json mezitim zmenil, vyber se nezverejni.
+# Rucni spusteni: Actions -> Daily Tip Generator -> Run workflow (dry_run pouze vypise vyber).
+#
+# Secrets: API_FOOTBALL_KEY1 = klic z https://www.api-football.com/
 
 name: Daily Tip Generator
 
 on:
   schedule:
-    # Every day at 6:00 AM UTC
-    - cron: '0 6 * * *'
+    # Every day at 7:00 AM UTC (po PFO v 6:30 UTC)
+    - cron: '0 7 * * *'
   workflow_dispatch:
-    # Allow manual trigger from GitHub UI
+    inputs:
+      dry_run:
+        description: 'Dry-run: pouze vypsat vyber, nezapisovat fotbal.json'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: read
+
+concurrency:
+  group: ufo-tips
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
 
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -34,17 +50,53 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Offline testy
+        run: python -m unittest test_generate_tips1 -v
+
+      - name: Overit dnesni beh PFO
+        if: ${{ !inputs.dry_run }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python generate_tips1.py --wait-pfo
+
+      - name: Nacist aktualni tips.json
+        if: ${{ !inputs.dry_run }}
+        run: git pull --ff-only origin "${GITHUB_REF_NAME}"
+
       - name: Generate tips
         env:
           API_FOOTBALL_KEY1: ${{ secrets.API_FOOTBALL_KEY1 }}
-        run: python generate_tips1.py
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          git rev-parse HEAD:tips.json > "$RUNNER_TEMP/pfo-tips.sha"
+          python generate_tips1.py
 
       - name: Commit and push
+        if: ${{ !inputs.dry_run }}
         run: |
+          CHANGED="$(git status --porcelain)"
+          if [ -z "$CHANGED" ]; then
+            echo "fotbal.json beze zmeny."
+            exit 0
+          fi
+          if [ "$CHANGED" != " M fotbal.json" ]; then
+            echo "::error::Neocekavane zmeny mimo fotbal.json:"
+            echo "$CHANGED"
+            exit 1
+          fi
           git config user.name "Tip Bot"
           git config user.email "bot@ultimatefootballovers.app"
-          git add fotbal.json tips.json live2.json
-          # Only commit if there are changes
-          git diff --staged --quiet || git commit -m "🎯 Daily tips $(date -u +%Y-%m-%d)"
-          git pull --rebase origin main
-          git push
+          git add fotbal.json
+          git commit -m "🎯 Daily tips $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              if [ "$(git rev-parse HEAD:tips.json)" != "$(cat "$RUNNER_TEMP/pfo-tips.sha")" ]; then
+                echo "::error::tips.json (PFO) se behem generovani zmenil - vyber se nezverejni."
+                exit 1
+              fi
+              git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            fi
+            echo "Push selhal (pokus $i/3), cekam 5 s..."
+            sleep 5
+          done
+          exit 1

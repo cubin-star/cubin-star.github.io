@@ -1,636 +1,300 @@
 """
-Ultimate Football Overs - Daily Tip Generator v19
+Ultimate Football Overs - Daily Tip Generator v20
 
-Logika (Random):
-  1. Blacklist (youth/reserve/amateur/women/esports)
-  2. Liga filter: max 3. liga (Anglie: az 6. liga)
-  3. Kurzy Over 2.5 v rozmezi 1.75-1.95
-  4. 24h okno – jen zapasy v nasledujicich 24 hodinach
-  5. Nahodny vyber 3 zapasu – prednost top evropske prvni ligy
-     - z kazde souteze jen jeden zapas (zadne duplicitni souteze)
-     - ruske a beloruske souteze vylouceny
+Vyber zapasu je prevzaty z Profi Football Overs: pouzivaji se primo funkce
+pfo/generate_tips.py a stejny zebricek pfo/league_ranking.json (527 soutezi).
+  - pouze fotbal Over 2.5, zapasy se stavem NS s vykopem v (spusteni, spusteni + 24 h],
+  - pouze souteze ze zebricku, prochazi se od 1. mista (nejvyssi historicky podil Over 2.5),
+  - vylouceno Rusko, Belorusko, Ukrajina, zeny, mladez, rezervy, pohary, play-off
+    a pratelska utkani (stejne jako PFO),
+  - median kurzu Over 2.5 (bet 5) pres min. 3 ruzne bookmakery v rozmezi 1.70-2.00 vcetne,
+  - max. 1 zapas ze souteze; v soutezi zapas s nejvyssim medianem (pri shode drivejsi vykop),
+  - zadne dalsi statisticke filtry a zadne uvolnovani podminek.
+Navic: nikdy se nevybere zapas, ktery je v tips.json (Profi Football Overs). Porovnava se
+podle normalizovanych nazvu tymu (diakritika, velikost pismen, interpunkce, zkratky typu
+Utd/United), takze odlisne formatovani nazvu duplicitu nepropusti.
+
+Workflow .github/workflows/generate-tips.yml bezi v 07:00 UTC, az po PFO (06:30 UTC).
+Pred generovanim `--wait-pfo` overi uspesny dnesni ostry beh PFO; bez nej se novy vyber
+nezverejni. Pri technicke chybe se fotbal.json nemeni a skript skonci kodem 1.
 
 API: https://www.api-football.com/ (7500 req/day)
-Env: API_FOOTBALL_KEY1
-Delay 0.3s
+Env: API_FOOTBALL_KEY1 (generovani), GITHUB_TOKEN + GITHUB_REPOSITORY (--wait-pfo)
 
-Output:
-  fotbal.json - 3 tips (Ultimate Football Overs)
+Output (format beze zmeny):
+  fotbal.json - 3 tips (Ultimate Football Overs), 3. tip "locked": true
 """
 
-import os
+import argparse
+import importlib.util
 import json
-import time
+import os
 import re
-import random
+import sys
+import time
+import unicodedata
+import urllib.parse
 import urllib.request
-import urllib.error
-from datetime import datetime, timezone, timedelta
-from zoneinfo import ZoneInfo
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
-API_KEY = os.environ.get("API_FOOTBALL_KEY1", "")
-BASE_URL = "https://v3.football.api-sports.io"
-MIN_ODDS = 1.75
-MAX_ODDS = 1.95
-MIN_GAMES = 5
+ROOT = Path(__file__).resolve().parent
+OUTPUT_APP1 = ROOT / "fotbal.json"
+PFO_TIPS_FILE = ROOT / "tips.json"
 NUM_TIPS = 3
-DELAY = 0.3
-MAX_ANALYZE = 200
-OUTPUT_APP1 = "fotbal.json"
-request_count = 0
+FIRST_LIVE_DATE = date(2026, 12, 19)  # prvni ostry vyber podle noveho algoritmu
 
-# League-relative criteria (from SureBets)
-BOTH_FLOOR_R = 0.85      # oba alespon 85% baseline
-STRONG_MIN_R = 1.10       # "vyrazny" tym 110%+ baseline
-CONTRAST_MAX_R = 0.95     # protejsek pod 95% baseline (kontrast >= 15%)
-MIN_BASELINE = 1.25       # minimum avg per-team stat
-MIN_ATTACK = 0.80         # oba tymy musi strilet >= 0.8 g/z
-MIN_2H_BASELINE = 0.45    # minimum 2H baseline
+PFO_WORKFLOW = "pfo-tips.yml"
+PFO_COMMIT_STEP = "Commit a push tips.json"
+PFO_WAIT = timedelta(minutes=75)
+PFO_POLL_SECONDS = 60
+GITHUB_API = "https://api.github.com"
 
-EXCLUDED_COUNTRIES = {"russia", "belarus"}
-BLOCKED_AFRICAN = {
-    "algeria", "angola", "benin", "botswana", "burkina-faso", "burundi",
-    "cameroon", "cape-verde", "chad", "congo", "congo-dr", "djibouti",
-    "equatorial-guinea", "eritrea", "eswatini", "ethiopia", "gabon", "gambia",
-    "ghana", "guinea", "guinea-bissau", "ivory-coast", "kenya", "lesotho",
-    "liberia", "libya", "madagascar", "malawi", "mali", "mauritania",
-    "mauritius", "mozambique", "namibia", "niger", "nigeria", "rwanda",
-    "senegal", "seychelles", "sierra-leone", "somalia", "south-sudan",
-    "sudan", "tanzania", "togo", "uganda", "zambia", "zimbabwe",
-}
 
-EUROPEAN_COUNTRIES = {
-    "england", "spain", "germany", "italy", "france", "netherlands",
-    "portugal", "turkey", "belgium", "scotland", "austria", "switzerland",
-    "denmark", "sweden", "norway", "finland", "iceland", "poland", "greece",
-    "czech republic", "romania", "croatia", "serbia", "hungary", "bulgaria",
-    "slovakia", "ukraine", "cyprus", "ireland", "wales", "northern ireland",
-    "bosnia and herzegovina", "slovenia", "albania", "montenegro",
-    "north macedonia", "kosovo", "luxembourg", "malta", "georgia", "armenia",
-    "azerbaijan", "moldova", "estonia", "latvia", "lithuania",
-    "faroe islands", "gibraltar", "liechtenstein", "andorra", "san marino",
-    "world",
-}
+def load_pfo_rules():
+    """Nacte pfo/generate_tips.py jako samostatnou instanci modulu a nastavi 3 tipy.
+    Soubor PFO ani jeho vlastni beh se nemeni - PICK_COUNT plati jen v tomto procesu."""
+    spec = importlib.util.spec_from_file_location("pfo_rules", ROOT / "pfo" / "generate_tips.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.PICK_COUNT = NUM_TIPS
+    return module
 
-TOP_EUROPEAN_COUNTRIES = {
-    "england", "spain", "germany", "italy", "france", "netherlands",
-    "portugal", "turkey", "belgium", "scotland",
+
+pfo = load_pfo_rules()
+
+
+# ===== VYRAZENI ZAPASU Z tips.json (PFO) =====
+
+_TRANSLIT = str.maketrans({"ł": "l", "ø": "o", "đ": "d", "ð": "d", "þ": "th", "æ": "ae", "œ": "oe", "ı": "i"})
+GENERIC_WORDS = {
+    "afc", "club", "city", "united", "utd", "town", "real", "sporting", "athletic", "atletico",
+    "deportivo", "sport", "sports", "union", "calcio", "football", "futbol", "the", "del", "los",
+    "las", "san", "santa", "sao", "saint", "jong",
 }
 
 
-# ===== API =====
-
-def api_get(endpoint, params):
-    global request_count
-    query = "&".join(f"{k}={v}" for k, v in params.items())
-    url = f"{BASE_URL}/{endpoint}?{query}"
-    req = urllib.request.Request(url)
-    req.add_header("x-apisports-key", API_KEY)
-    for attempt in range(1, 4):
-        try:
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                request_count += 1
-                remaining = resp.headers.get("x-ratelimit-requests-remaining", "?")
-                print(f" [{remaining}]", end="")
-                return json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            if e.code == 429:
-                time.sleep(5 * attempt)
-            else:
-                print(f" HTTP{e.code}", end="")
-                return {}
-        except Exception:
-            return {}
-    return {}
+def _words(name):
+    text = unicodedata.normalize("NFKD", str(name).casefold().translate(_TRANSLIT))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    return re.findall(r"[^\W_]+", text)
 
 
-def fetch_fixtures(date_str):
-    print(f"  Fixtures {date_str}...", end="")
-    data = api_get("fixtures", {"date": date_str, "timezone": "UTC"})
-    fixtures = {}
-    for f in data.get("response", []):
-        fid = f.get("fixture", {}).get("id")
-        if not fid:
-            continue
-        status = f.get("fixture", {}).get("status", {}).get("short", "")
-        if status not in ("NS", "TBD", ""):
-            continue
-        fixtures[fid] = {
-            "home": f.get("teams", {}).get("home", {}).get("name", "?"),
-            "away": f.get("teams", {}).get("away", {}).get("name", "?"),
-            "home_id": f.get("teams", {}).get("home", {}).get("id", 0),
-            "away_id": f.get("teams", {}).get("away", {}).get("id", 0),
-            "league": f.get("league", {}).get("name", "?"),
-            "country": f.get("league", {}).get("country", "?"),
-            "league_id": f.get("league", {}).get("id", 0),
-            "season": f.get("league", {}).get("season", 2025),
-            "kickoff": f.get("fixture", {}).get("date", ""),
-        }
-    print(f" {len(fixtures)} upcoming")
-    return fixtures
-
-
-def fetch_odds_for_date(date_str):
-    all_items = []
-    page = 1
-    while True:
-        time.sleep(DELAY)
-        print(f"  Odds {date_str} p{page}...", end="")
-        data = api_get("odds", {"date": date_str, "bet": "5", "page": str(page)})
-        items = data.get("response", [])
-        paging = data.get("paging", {})
-        total_pages = paging.get("total", 1)
-        if items:
-            all_items.extend(items)
-            print(f" {len(items)} (p{page}/{total_pages})")
-        else:
-            print(" empty")
-            break
-        if page >= total_pages:
-            break
-        page += 1
-    return all_items
-
-
-def fetch_prediction(fixture_id):
-    time.sleep(DELAY)
-    data = api_get("predictions", {"fixture": str(fixture_id)})
-    resp = data.get("response", [])
-    return resp[0] if resp else {}
-
-
-# ===== FILTRY =====
-
-def is_blocked_league(name):
-    return bool(re.search(
-        r"\b(u1[0-9]|u2[0-3]|youth|juniors?|reserves?|amateur|friendl|simulation|esports?|cyber|women|feminine|feminin|frauen|damer|kvinner|ladies|femenin|naiset|kobiety|feminino|girls)\b",
-        name, re.IGNORECASE
-    ))
-
-
-def is_blocked_team(team_name):
-    """Detect women/youth/reserve markers in team names (e.g. 'Santa Fe W', 'Team (W)')."""
-    return bool(re.search(
-        r"(?:\s|\()W(?:\)|\s|$)|\b(u1[0-9]|u2[0-3]|youth|juniors?|reserves?|women|feminine|feminin|frauen|damer|kvinner|ladies|femenin|naiset|kobiety|feminino|girls)\b",
-        team_name, re.IGNORECASE
-    ))
-
-
-def is_second_tier(name):
-    """Returns True if the league is NOT the top first division (i.e. 2nd tier and below)."""
-    return bool(re.search(
-        r"\b(2|3|4|5|II|III|IV|V|segunda|tercera|championship|league two|league one|serie b|serie c|ligue 2|2\. liga|3\. liga|2\. bundesliga|3\. bundesliga|eerste divisie|second|third|northern|southern|non.?league|nacional b|promotion)\b",
-        name, re.IGNORECASE
-    ))
-
-
-def is_low_tier_league(name, country):
-    """
-    Block 3rd tier and below for all countries.
-    England exception: allow up to National League (5th tier), block National League N/S and lower.
-    """
-    name_lower = name.lower()
-    country_lower = country.lower()
-
-    # England: block National League North/South (6th) and below
-    if country_lower == "england":
-        if re.search(r"\b(non.?league|northern|southern|isthmian|division 1|northern premier|southern league|regional|counties|vanarama)\b", name_lower):
-            return True
+def same_team(a, b):
+    """Stejny tym i pri odlisnem formatovani. V 24h okne tym nehraje dva zapasy,
+    proto shoda jednoho tymu znamena stejny zapas (pripadna nadbytecna shoda je bezpecna)."""
+    wa, wb = _words(a), _words(b)
+    if not wa or not wb:
         return False
-
-    # All other countries: block 3rd tier and below
-    patterns = [
-        r"\b3\.\s*(lig|liga|division|divisie|ligue)\b",      # "3. Lig", "3. Liga" etc
-        r"\b(3|III)\b.*\b(lig|liga|division)\b",             # "3 Liga", "III Liga"
-        r"\blig\s*3\b",                                       # "Lig 3"
-        r"\b(4|IV|5|V|6|VI|7|VII)\b",                        # 4th tier and below
-        r"\b4\.\s*(liga|division|divisie|lig)\b",
-        r"\b5\.\s*(liga|division|divisie|lig)\b",
-        r"\btercera\b",                                       # Spain 3rd/4th
-        r"\bserie\s+[cd]\b",                                  # Italy 3rd/4th
-        r"\bregional\b",
-        r"\bdistrict\b",
-        r"\bprovincial\b",
-        r"\bplay.?off\b",                                     # play-offs are not main league
-    ]
-
-    for pattern in patterns:
-        if re.search(pattern, name_lower):
-            return True
-
-    return False
+    if "".join(wa) == "".join(wb):
+        return True
+    sa = {w for w in wa if len(w) >= 3 and w not in GENERIC_WORDS}
+    sb = {w for w in wb if len(w) >= 3 and w not in GENERIC_WORDS}
+    return any(x.startswith(y) or y.startswith(x) for x in sa for y in sb)
 
 
-# ===== CRITERIA (SureBets league-relative, home/away split + 2H filter) =====
-
-def _sf(val, default=0.0):
-    try:
-        return float(val) if val is not None else default
-    except (ValueError, TypeError):
-        return default
-
-
-def get_half_stats(team_data, side):
-    """Extract 1st/2nd half goal averages from minute breakdown."""
-    minute = team_data.get("league", {}).get("goals", {}).get(side, {}).get("minute", {})
-    played = int(_sf(team_data.get("league", {}).get("fixtures", {}).get("played", {}).get("total", 0)))
-    if not minute or played == 0:
-        return None
-    val = lambda k: int(_sf(minute.get(k, {}).get("total", 0)))
-    first_half = val("0-15") + val("16-30") + val("31-45")
-    second_half = val("46-60") + val("61-75") + val("76-90")
-    return {"first": first_half, "second": second_half,
-            "avg_first": first_half / played, "avg_second": second_half / played, "played": played}
+def read_pfo_tips(path=None):
+    """Nacte tips.json (PFO). Chybejici nebo neplatny soubor = nelze zarucit absenci duplicit."""
+    data = json.loads(Path(path or PFO_TIPS_FILE).read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError("tips.json neni seznam tipu")
+    for tip in data:
+        if not isinstance(tip, dict) or not str(tip.get("match") or "").strip():
+            raise ValueError(f"tips.json obsahuje neplatny tip: {tip!r}")
+    return data
 
 
-def meets_criteria(pred):
-    """
-    League-relative football criteria (home/away split).
-    Baseline = avg of h_for, a_for, h_agn, a_agn -> adapts to any league.
-    A) oba conceded >= FLOOR * base + ofenzivni kontrast
-    B) oba scored >= FLOOR * base + defenzivni kontrast
-    + 2nd-half filter (stejny A/B princip na 2H data)
-    """
-    home = pred.get("teams", {}).get("home", {})
-    away = pred.get("teams", {}).get("away", {})
-    if not home or not away:
-        return False, "", 0.0
-
-    h_played = int(_sf(home.get("league", {}).get("fixtures", {}).get("played", {}).get("total", 0)))
-    a_played = int(_sf(away.get("league", {}).get("fixtures", {}).get("played", {}).get("total", 0)))
-    if h_played < MIN_GAMES or a_played < MIN_GAMES:
-        return False, f"too few games: {h_played}/{a_played}", 0.0
-
-    # Home team -> home split, Away team -> away split
-    h_for = _sf(home.get("league", {}).get("goals", {}).get("for", {}).get("average", {}).get("home"))
-    a_for = _sf(away.get("league", {}).get("goals", {}).get("for", {}).get("average", {}).get("away"))
-    h_agn = _sf(home.get("league", {}).get("goals", {}).get("against", {}).get("average", {}).get("home"))
-    a_agn = _sf(away.get("league", {}).get("goals", {}).get("against", {}).get("average", {}).get("away"))
-
-    if h_for == 0 and a_for == 0:
-        return False, "", 0.0
-
-    if h_for < MIN_ATTACK or a_for < MIN_ATTACK:
-        return False, f"weak attack: {h_for:.1f}/{a_for:.1f} (min {MIN_ATTACK})", 0.0
-
-    baseline = (h_for + a_for + h_agn + a_agn) / 4
-    if baseline == 0:
-        return False, "", 0.0
-    if baseline < MIN_BASELINE:
-        return False, f"baseline too low: {baseline:.2f} < {MIN_BASELINE}", 0.0
-
-    both_floor = baseline * BOTH_FLOOR_R
-    strong_min = baseline * STRONG_MIN_R
-    contrast_max = baseline * CONTRAST_MAX_R
-
-    # A) oba inkasují >= floor + ofenzivni kontrast
-    variant_a = (
-        h_agn >= both_floor and a_agn >= both_floor
-        and ((h_for >= strong_min and a_for < contrast_max)
-             or (a_for >= strong_min and h_for < contrast_max))
-    )
-
-    # B) oba strili >= floor + defenzivni kontrast
-    variant_b = (
-        h_for >= both_floor and a_for >= both_floor
-        and ((h_agn >= strong_min and a_agn < contrast_max)
-             or (a_agn >= strong_min and h_agn < contrast_max))
-    )
-
-    if not (variant_a or variant_b):
-        return False, f"stats fail: scored {h_for:.1f}/{a_for:.1f}, conceded {h_agn:.1f}/{a_agn:.1f} (base={baseline:.2f})", 0.0
-
-    # 2nd-half filter
-    h2f = get_half_stats(home, "for")
-    a2f = get_half_stats(away, "for")
-    h2a = get_half_stats(home, "against")
-    a2a = get_half_stats(away, "against")
-
-    if not h2f or not a2f or not h2a or not a2a:
-        return False, "no minute breakdown", 0.0
-
-    h_scr_2h = h2f["avg_second"]
-    a_scr_2h = a2f["avg_second"]
-    h_con_2h = h2a["avg_second"]
-    a_con_2h = a2a["avg_second"]
-
-    base_2h = (h_scr_2h + a_scr_2h + h_con_2h + a_con_2h) / 4
-    if base_2h < MIN_2H_BASELINE:
-        return False, (f"2H low base: {base_2h:.2f} < {MIN_2H_BASELINE} "
-                       f"(scr {h_scr_2h:.2f}/{a_scr_2h:.2f}, con {h_con_2h:.2f}/{a_con_2h:.2f})"), 0.0
-
-    floor_2h = base_2h * BOTH_FLOOR_R
-    strong_2h = base_2h * STRONG_MIN_R
-    contrast_2h = base_2h * CONTRAST_MAX_R
-
-    var_2h_a = (
-        h_con_2h >= floor_2h and a_con_2h >= floor_2h
-        and ((h_scr_2h >= strong_2h and a_scr_2h < contrast_2h)
-             or (a_scr_2h >= strong_2h and h_scr_2h < contrast_2h))
-    )
-    var_2h_b = (
-        h_scr_2h >= floor_2h and a_scr_2h >= floor_2h
-        and ((h_con_2h >= strong_2h and a_con_2h < contrast_2h)
-             or (a_con_2h >= strong_2h and h_con_2h < contrast_2h))
-    )
-
-    if not (var_2h_a or var_2h_b):
-        return False, (f"2H contrast fail: scr {h_scr_2h:.2f}/{a_scr_2h:.2f}, "
-                       f"con {h_con_2h:.2f}/{a_con_2h:.2f} "
-                       f"(2Hbase={base_2h:.2f}, floor={floor_2h:.2f}, strong={strong_2h:.2f})"), 0.0
-
-    tag = "A" if variant_a else "B"
-    tag_2h = "2A" if var_2h_a else "2B"
-    if variant_a:
-        s = sorted([h_for, a_for])
-    else:
-        s = sorted([h_agn, a_agn])
-    score = s[1] / s[0] if s[0] > 0 else 99.0
-    expected_goals = (h_for + a_for + h_agn + a_agn) / 2
-    detail = (f"[{tag}+{tag_2h}] scored {h_for:.1f}/{a_for:.1f}, conceded {h_agn:.1f}/{a_agn:.1f} "
-             f"| 2H: scr={h_scr_2h:.2f}/{a_scr_2h:.2f} con={h_con_2h:.2f}/{a_con_2h:.2f} "
-             f"(base={baseline:.2f}, 2Hb={base_2h:.2f}, score={score:.2f})")
-    return True, detail, score
+def pfo_teams(tip):
+    match = str(tip["match"]).strip()
+    parts = [p.strip() for p in re.split(r"\s+(?:-|–|—|vs\.?|v)\s+", match, flags=re.I)]
+    return parts if len(parts) == 2 and all(parts) else [match]
 
 
-# ===== KANDIDATI + VYBER =====
-
-def extract_candidates(odds_data, fixtures, min_odds=MIN_ODDS, max_odds=MAX_ODDS):
-    now = datetime.now(timezone.utc)
-    cutoff = now + timedelta(hours=24)
-    candidates = []
-
-    for item in odds_data:
-        fid = item.get("fixture", {}).get("id")
-        fix = fixtures.get(fid)
-        if not fix:
-            continue
-
-        kickoff_str = fix.get("kickoff", "")
-        if kickoff_str:
-            try:
-                kickoff_dt = datetime.fromisoformat(kickoff_str.replace("Z", "+00:00"))
-                if kickoff_dt < now or kickoff_dt > cutoff:
-                    continue
-            except ValueError:
-                pass
-
-        country = fix.get("country", "").lower()
-        league_name = fix.get("league", "?")
-
-        if country in EXCLUDED_COUNTRIES or country in BLOCKED_AFRICAN:
-            print(f"    SKIP [country blocked] {league_name}: {fix['home']} vs {fix['away']}")
-            continue
-        if is_blocked_league(league_name):
-            print(f"    SKIP [blocked league] {league_name}: {fix['home']} vs {fix['away']}")
-            continue
-        if is_blocked_team(fix.get("home", "")) or is_blocked_team(fix.get("away", "")):
-            print(f"    SKIP [blocked team] {league_name}: {fix['home']} vs {fix['away']}")
-            continue
-        if is_low_tier_league(league_name, country):
-            print(f"    SKIP [low tier] {league_name}: {fix['home']} vs {fix['away']}")
-            continue
-
-        over25_all = []
-        for bm in item.get("bookmakers", []):
-            for bet in bm.get("bets", []):
-                for val in bet.get("values", []):
-                    if val.get("value") == "Over 2.5":
-                        try:
-                            odd = float(val.get("odd", 0))
-                            if odd > 0:
-                                over25_all.append(odd)
-                        except (ValueError, TypeError):
-                            pass
-        if not over25_all:
-            print(f"    SKIP [no Over2.5 odds in API] {league_name}: {fix['home']} vs {fix['away']}")
-            continue
-
-        best = max(over25_all)
-        if not (min_odds <= best <= max_odds):
-            print(f"    SKIP [odds {best:.2f} outside {min_odds}-{max_odds}] {league_name}: {fix['home']} vs {fix['away']}")
-            continue
-
-        print(f"    OK   [odds {best:.2f}] {league_name}: {fix['home']} vs {fix['away']}")
-
-        candidates.append({
-            "League": league_name,
-            "Match": f"{fix['home']} vs {fix['away']}",
-            "Tip": "Over 2.5",
-            "Odds": f"{best:.2f}",
-            "fixture_id": fid,
-            "league_id": fix["league_id"],
-            "country": country,
-            "is_european": country in EUROPEAN_COUNTRIES,
-            "avg": best,
-            "kickoff": fix.get("kickoff", ""),
-        })
-
-    return candidates
+def is_pfo_match(candidate, pfo_tips):
+    """Vrati tip z tips.json, se kterym kandidat sdili tym, jinak None."""
+    for tip in pfo_tips:
+        teams = pfo_teams(tip)
+        if any(same_team(t, p) for t in (candidate["home"], candidate["away"]) for p in teams):
+            return tip
+    return None
 
 
-def filter_by_criteria(candidates):
-    """Filter candidates via predictions API: SureBets league-relative criteria."""
-    print(f"\n  Analyza tymu (predictions) - {len(candidates)} candidates (max {MAX_ANALYZE})...")
-    # Deduplicate by match name (same teams can appear from today+tomorrow fetch)
-    seen_matches = {}
-    for c in candidates:
-        key = c["Match"].lower()
-        if key not in seen_matches:
-            seen_matches[key] = c
-    unique_candidates = list(seen_matches.values())
-    if len(unique_candidates) < len(candidates):
-        print(f"  Deduplikovano: {len(candidates)} -> {len(unique_candidates)} kandidatu")
-    shuffled = list(unique_candidates)
-    random.shuffle(shuffled)
-    to_analyze = shuffled[:MAX_ANALYZE]
-    qualified = []
-    for i, c in enumerate(to_analyze):
-        print(f"  [{i+1}/{len(to_analyze)}] {c['Match'][:40]:.<42s}", end="")
-        pred = fetch_prediction(c["fixture_id"])
-        if pred:
-            ok, detail, score = meets_criteria(pred)
-            if ok:
-                c["detail"] = detail
-                c["score"] = score
-                c["expectedGoals"] = score
-                print(f" ★ {detail}")
-                qualified.append(c)
-            else:
-                print(f" fail ({detail})")
-        else:
-            print(" no data")
-    return qualified
-
-
-def weighted_pick(items, count):
-    """Weighted random selection without replacement; weight = expectedGoals.
-    Each match from a different league."""
-    result = []
-    used_leagues = set()
-    remaining = list(items)
-    for _ in range(count):
-        if not remaining:
-            break
-        available = [m for m in remaining if m["League"] not in used_leagues]
-        if not available:
-            break
-        weights = [max(m.get("expectedGoals", 1.0), 0.1) for m in available]
-        total_w = sum(weights)
-        r = random.random() * total_w
-        idx = 0
-        for idx in range(len(weights)):
-            r -= weights[idx]
-            if r <= 0:
-                break
-        pick = available[idx]
-        result.append(pick)
-        used_leagues.add(pick["League"])
-        remaining.remove(pick)
-    return result
-
-
-PRAGUE_TZ = ZoneInfo("Europe/Prague")
-
-
-def _is_16h_window(m):
-    """Check if match kickoff is in the 16h window (15:00-17:59 Prague time)."""
-    kickoff_str = m.get("kickoff", "")
-    if not kickoff_str:
-        return False
-    try:
-        dt = datetime.fromisoformat(kickoff_str.replace("Z", "+00:00"))
-        prague_hour = dt.astimezone(PRAGUE_TZ).hour
-        return 15 <= prague_hour <= 17
-    except (ValueError, TypeError):
-        return False
-
-
-def select_best_tips(pool, num=NUM_TIPS):
-    """Random selection priority:
-    1) Top European first leagues (Eng/Esp/Ger/Ita/Fra/Ned/Por/Tur/Bel/Sco)
-    2) Other European first leagues
-    3) Top European second leagues
-    4) Other European second/lower leagues
-    5) Non-European first leagues (rest of world top divisions)
-    6) Everything else (cups, lower non-European)
-    One match per competition."""
-    print(f"\n  Pool: {len(pool)} zapasu")
-
-    used_leagues = set()
-    selected = []
-
-    groups = [
-        # 1) Top European first leagues
-        ("top_euro",    lambda m: m.get("country", "").lower() in TOP_EUROPEAN_COUNTRIES and not is_second_tier(m["League"])),
-        # 2) Other European first leagues
-        ("euro",        lambda m: m.get("is_european") and not is_second_tier(m["League"])),
-        # 3) Top European second leagues
-        ("top_euro_2nd",lambda m: m.get("country", "").lower() in TOP_EUROPEAN_COUNTRIES and is_second_tier(m["League"])),
-        # 4) Other European second/lower leagues
-        ("euro_2nd",    lambda m: m.get("is_european") and is_second_tier(m["League"])),
-        # 5) Non-European first leagues (rest of world, top division)
-        ("world_1st",   lambda m: not m.get("is_european") and not is_second_tier(m["League"])),
-        # 6) Everything else
-        ("other",       lambda m: True),
-    ]
-
-    for tag, predicate in groups:
-        if len(selected) >= num:
-            break
-        candidates = [m for m in pool if predicate(m) and m["League"] not in used_leagues]
-        random.shuffle(candidates)
-        for m in candidates:
-            if len(selected) >= num:
-                break
-            if m["League"] in used_leagues:
+def exclude_pfo_matches(by_league, pfo_tips, stats, log=print):
+    """Odstrani z kandidatu (vystup pfo.filter_fixtures) zapasy, ktere jsou v tips.json."""
+    removed = 0
+    for league_id in list(by_league):
+        kept = []
+        for c in by_league[league_id]:
+            tip = is_pfo_match(c, pfo_tips)
+            if tip is None:
+                kept.append(c)
                 continue
-            m["_tag"] = tag
-            selected.append(m)
-            used_leagues.add(m["League"])
+            removed += 1
+            log(f"    Vyrazeno (je v tips.json PFO): {c['home']} - {c['away']} ({c['league']}) = {tip['match']}")
+        if kept:
+            by_league[league_id] = kept
+        else:
+            del by_league[league_id]
+    stats["zapas je v tips.json (PFO)"] = removed
+    return removed
 
-    print(f"  Vybrano: {len(selected)}")
-    for m in selected:
-        print(f"    >>> [{m.get('_tag', '?').upper()}] {m['Match']} ({m['League']})")
 
-    return selected[:num]
+# ===== VYSTUP fotbal.json (format beze zmeny) =====
+
+def fmt(picks):
+    out = []
+    for i, p in enumerate(picks):
+        entry = {"League": p["league"], "Match": f"{p['home']} vs {p['away']}", "Tip": pfo.TIP,
+                 "Odds": pfo.to_tip(p)["odds"], "Date": p["kickoff"].astimezone(timezone.utc).isoformat()}
+        if i >= 2:
+            entry["locked"] = True
+        out.append(entry)
+    return out
+
+
+def dumps_tips(tips):
+    return json.dumps(tips, indent=2, ensure_ascii=False)
+
+
+def write_tips(path, tips):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(dumps_tips(tips))
+
+
+# ===== OVERENI DNESNIHO BEHU PFO =====
+
+def pfo_run_state(runs, steps_of, today):
+    """Stav dnesniho ostreho behu PFO: ('ok' | 'pending' | 'missing' | 'failed', popis).
+    Rozhoduje nejnovejsi dnesni beh, ktery neni dry-run (dry-run krok commitu preskakuje)."""
+    day = today.isoformat()
+    for run in sorted(runs, key=lambda r: str(r.get("created_at", "")), reverse=True):
+        if not str(run.get("created_at", "")).startswith(day):
+            continue
+        label = f"beh PFO #{run.get('run_number')} ({run.get('event')}, {run.get('created_at')})"
+        if run.get("status") != "completed":
+            return "pending", f"{label} jeste nedobehl"
+        commit = {s.get("name"): s.get("conclusion") for s in steps_of(run)}.get(PFO_COMMIT_STEP)
+        if run.get("conclusion") == "success" and commit == "skipped":
+            continue
+        if run.get("conclusion") == "success" and commit == "success":
+            return "ok", f"{label} uspesne dokoncen"
+        return "failed", f"{label}: vysledek {run.get('conclusion')}, krok '{PFO_COMMIT_STEP}': {commit}"
+    return "missing", f"dnes ({day}) zatim zadny ostry beh PFO"
+
+
+def wait_for_pfo(fetch_runs, fetch_steps, clock, sleep=time.sleep, log=print):
+    start = clock()
+    today = start.date()
+    while True:
+        try:
+            state, info = pfo_run_state(fetch_runs(today), fetch_steps, today)
+        except Exception as e:
+            state, info = "pending", f"GitHub API: {type(e).__name__}: {e}"
+        log(f"{clock():%H:%M:%S} UTC | {state} | {info}")
+        if state == "ok":
+            return 0
+        if state == "failed":
+            log("PFO dnes neprobehlo uspesne - novy vyber Ultimate Football Overs se nezverejni.")
+            return 1
+        if clock() - start >= PFO_WAIT:
+            log(f"PFO nedobehlo do {PFO_WAIT} - novy vyber Ultimate Football Overs se nezverejni.")
+            return 1
+        sleep(PFO_POLL_SECONDS)
+
+
+def github_get(path, token):
+    request = urllib.request.Request(f"{GITHUB_API}/{path}", headers={
+        "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "ufo-tips-bot"})
+    with urllib.request.urlopen(request, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def check_pfo(log=print):
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    branch = os.environ.get("GITHUB_REF_NAME", "").strip() or "main"
+    if not token or not repo:
+        log("TECHNICKA CHYBA: chybi GITHUB_TOKEN nebo GITHUB_REPOSITORY - beh PFO nelze overit.")
+        return 1
+
+    def fetch_runs(day):
+        query = urllib.parse.urlencode({"branch": branch, "created": f">={day.isoformat()}", "per_page": 50})
+        data = github_get(f"repos/{repo}/actions/workflows/{PFO_WORKFLOW}/runs?{query}", token)
+        return data.get("workflow_runs") or []
+
+    def fetch_steps(run):
+        jobs = github_get(f"repos/{repo}/actions/runs/{run['id']}/jobs", token).get("jobs") or []
+        return [s for job in jobs for s in job.get("steps") or []]
+
+    log(f"Overeni PFO ({PFO_WORKFLOW}, vetev {branch}) - cekani max. {PFO_WAIT}")
+    return wait_for_pfo(fetch_runs, fetch_steps, lambda: datetime.now(timezone.utc), log=log)
 
 
 # ===== MAIN =====
 
-def main():
-    if not API_KEY:
-        print("API_FOOTBALL_KEY1 not set!")
-        return
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Ultimate Football Overs - generator fotbal.json")
+    parser.add_argument("--dry-run", action="store_true", help="pouze vypsat vysledek, nezapisovat fotbal.json")
+    parser.add_argument("--wait-pfo", action="store_true", help="pouze overit (pripadne pockat na) dnesni beh PFO")
+    args = parser.parse_args(argv)
+    if args.wait_pfo:
+        return check_pfo()
 
-    now = datetime.now(timezone.utc)
-    today = now.strftime("%Y-%m-%d")
-    tomorrow = (now + timedelta(days=1)).strftime("%Y-%m-%d")
+    dry_run = args.dry_run or os.environ.get("DRY_RUN") == "1"
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    print(f"== generate_tips1 v20 (pravidla PFO) == spusteni {now:%Y-%m-%d %H:%M:%S} UTC | "
+          f"okno do {now + pfo.WINDOW:%Y-%m-%d %H:%M} UTC | {pfo.TIP} | median {pfo.MIN_ODDS}-{pfo.MAX_ODDS}, "
+          f"min. {pfo.MIN_BOOKMAKERS} bookmakeri | {NUM_TIPS} tipy bez zapasu z tips.json"
+          f"{' | DRY-RUN' if dry_run else ''}")
+    if not dry_run and now.date() < FIRST_LIVE_DATE:
+        print(f"Novy algoritmus se ostre spousti az od {FIRST_LIVE_DATE:%d.%m.%Y} - fotbal.json se nemeni.")
+        return 1
 
-    print(f"== generate_tips1 v18 (Random selection) ==")
-    print(f"Time: {now.strftime('%Y-%m-%d %H:%M UTC')}")
-    print(f"Over 2.5 | odds {MIN_ODDS}-{MAX_ODDS} | random, top European first leagues, 1 per competition")
-    print(f"Output: {OUTPUT_APP1} ({NUM_TIPS})\n")
+    api = pfo.Api(os.environ.get("API_FOOTBALL_KEY1", "").strip())
+    stats = {}
+    try:
+        pfo_tips = read_pfo_tips()
+        print(f"tips.json (PFO): {len(pfo_tips)} tipu, vyrazuji se: "
+              f"{'; '.join(str(t['match']) for t in pfo_tips) or '-'}")
+        if not api.key:
+            raise pfo.ApiError("chybi promenna API_FOOTBALL_KEY1")
+        ranking = pfo.load_ranking()
+        print(f"Zebricek: {len(ranking)} soutezi")
+        fixtures = pfo.fetch_fixtures(api, now)
+        by_league = pfo.filter_fixtures(fixtures, {l["league_id"] for l in ranking}, now, stats)
+        exclude_pfo_matches(by_league, pfo_tips, stats)
+        print(f"Zapasy z /fixtures: {len(fixtures)} | soutezi s kandidaty: {len(by_league)}\n")
+        picks = pfo.select(ranking, by_league,
+                           lambda fid: pfo.over25_odds(api.get("odds", {"fixture": fid, "bet": pfo.BET_ID})
+                                                       .get("response")),
+                           stats)
+        if any(is_pfo_match(p, pfo_tips) for p in picks):
+            raise RuntimeError("vyber obsahuje zapas z tips.json")
+    except Exception as e:
+        print(f"\nTECHNICKA CHYBA: {type(e).__name__}: {e}")
+        print("Novy vyber se nezverejni, fotbal.json zustava beze zmeny.")
+        pfo.print_usage(api)
+        return 1
 
-    # Fixtures
-    fixtures_today = fetch_fixtures(today)
-    time.sleep(DELAY)
-    fixtures_tomorrow = fetch_fixtures(tomorrow)
-    all_fixtures = {**fixtures_today, **fixtures_tomorrow}
-    print(f"  Total: {len(all_fixtures)} fixtures\n")
-
-    if not all_fixtures:
-        print("No fixtures found.")
-        return
-
-    # Odds
-    print("  Fetching odds...")
-    odds_today = fetch_odds_for_date(today)
-    odds_tomorrow = fetch_odds_for_date(tomorrow)
-    all_odds = odds_today + odds_tomorrow
-    print(f"  Total: {len(all_odds)} with odds\n")
-
-    # Candidates (24h window + blacklist filters)
-    candidates = extract_candidates(all_odds, all_fixtures)
-    print(f"  {len(candidates)} candidates (Over 2.5 @ {MIN_ODDS}-{MAX_ODDS})")
-
-    if not candidates:
-        print("No qualifying matches - trying fallback...")
-        candidates = extract_candidates(all_odds, all_fixtures, min_odds=1.50, max_odds=3.00)
-        print(f"  {len(candidates)} candidates (widened 1.50-3.00)")
-
-    if not candidates:
-        print("No matches at all.")
-        return
-
-    # Random selection (top European first leagues, 1 per competition)
-    selected_raw = select_best_tips(candidates)
-
-    def fmt(tips):
-        out = []
-        for i, t in enumerate(tips):
-            entry = {"League": t["League"], "Match": t["Match"], "Tip": t["Tip"], "Odds": t["Odds"], "Date": t.get("kickoff", "")}
-            tag = t.get("_tag", "")
-            if tag in ("16h", "qualified"):
-                entry["qualified"] = True
-            if i >= 2:
-                entry["locked"] = True
-            out.append(entry)
-        return out
-
-    app1_tips = fmt(selected_raw)
-
-    print(f"\n  {OUTPUT_APP1} ({len(app1_tips)} tips):")
-    for t in app1_tips:
-        tag = "[OK]" if t.get("qualified") else "[Fallback]"
-        print(f"    {tag} {t['League']}: {t['Match']} - {t['Tip']} @ {t['Odds']}")
-
-    with open(OUTPUT_APP1, "w", encoding="utf-8") as f:
-        json.dump(app1_tips, f, indent=2, ensure_ascii=False)
-
-    print(f"\n  Written: {OUTPUT_APP1} ({len(app1_tips)} tips)")
-    print(f"  API requests: {request_count} / 7500 ({request_count*100//7500}%)")
+    print("\nFiltry (pocty zapasu):")
+    for reason, count in stats.items():
+        print(f"    {reason}: {count}")
+    tips = fmt(picks)
+    print(f"\nVybrano {len(tips)}/{NUM_TIPS}:")
+    for p, t in zip(picks, tips):
+        r = p["ranking"]
+        print(f"    #{p['position']} {p['country']} / {p['league']} (Over 2.5 {pfo.over_pct(r):.2f} %, "
+              f"{r['over']}/{r['played']}) | {t['Match']} | {t['Date']} | median {p['median']} -> "
+              f"{t['Odds']} | bookmakeru {p['bookmakers']}{' | locked' if t.get('locked') else ''}")
+    pfo.print_usage(api)
+    if dry_run:
+        print("\nDRY-RUN - fotbal.json se nezapisuje. Obsah by byl:\n" + dumps_tips(tips))
+    else:
+        write_tips(OUTPUT_APP1, tips)
+        print(f"\nWritten: {OUTPUT_APP1.name} ({len(tips)} tips)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
