@@ -1,0 +1,81 @@
+# Profi Football Overs - denni tipy do tips.json
+# Kazde rano v 06:30 UTC vybere az 2 zapasy Over 2.5 (pfo/generate_tips.py)
+# a commitne pouze tips.json. Rucni spusteni: Actions -> PFO Tips -> Run workflow
+# (volba dry_run pouze vypise vyber a nic nezapise).
+
+name: PFO Tips
+
+on:
+  schedule:
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry-run: pouze vypsat vyber, nezapisovat tips.json'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pfo-tips
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Offline testy
+        run: python -m unittest discover -s pfo -p 'test_*.py' -v
+
+      - name: Generovat tips.json
+        id: gen
+        continue-on-error: true
+        env:
+          API_FOOTBALL_KEY1: ${{ secrets.API_FOOTBALL_KEY1 }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python pfo/generate_tips.py
+
+      - name: Commit a push tips.json
+        if: ${{ !inputs.dry_run }}
+        run: |
+          CHANGED="$(git status --porcelain)"
+          if [ -z "$CHANGED" ]; then
+            echo "tips.json beze zmeny."
+            exit 0
+          fi
+          if [ "$CHANGED" != " M tips.json" ]; then
+            echo "::error::Neocekavane zmeny mimo tips.json:"
+            echo "$CHANGED"
+            exit 1
+          fi
+          git config user.name "PFO Bot"
+          git config user.email "pfo-bot@users.noreply.github.com"
+          git add tips.json
+          git commit -m "⚽ PFO tipy $(TZ=Europe/Prague date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && \
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            echo "Push selhal (pokus $i/3), cekam 5 s..."
+            sleep 5
+          done
+          exit 1
+
+      - name: Vysledek generatoru
+        if: ${{ steps.gen.outcome == 'failure' }}
+        run: |
+          echo "::error::Generator skoncil technickou chybou - novy vyber nebyl zverejnen (viz log kroku Generovat tips.json)."
+          exit 1
