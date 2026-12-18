@@ -145,7 +145,7 @@
         async function load() {
             const content = document.getElementById('content');
             try {
-                const res = await fetch('hot.json?t=' + Date.now());
+                const res = await fetch('hot-football.json?t=' + Date.now());
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 let text = await res.text();
                 text = text.replace(/\}[\s\r\n]*\{/g, '},{');

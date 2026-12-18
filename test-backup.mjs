@@ -1,7 +1,7 @@
 // Testy zalozniho behu (backup-plan.mjs) a rezimu HOT ONLY. Spusteni: node test-backup.mjs
 import { readFileSync } from 'fs';
-import { decideRun, isTodayContent, assertHotOnlyChanges, DAILY_FILES } from './backup-plan.mjs';
-import { shouldWriteFile, isHotOnly, HOT_ONLY_WRITABLE } from './fetch-matches.mjs';
+import { decideRun, isTodayContent, assertHotOnlyChanges, parseTargets, DAILY_FILES, HOT_FILES, HOT_ONLY_FILES } from './backup-plan.mjs';
+import { shouldWriteFile, isHotOnly, hotOnlyTargets, isMixedHot, HOT_ONLY_WRITABLE } from './fetch-matches.mjs';
 
 let pass = 0, fail = 0;
 const ok = (c, n) => { if (c) pass++; else { fail++; console.error('FAIL: ' + n); } };
@@ -15,8 +15,9 @@ const items = day => [rec(day + 'T19:00:00+01:00'), rec(day + 'T21:00:00+01:00')
 const hotItems = day => Array.from({ length: 6 }, (_, i) => rec(day + 'T1' + i + ':00:00+01:00', { group: 'A' }));
 const st = (commitDay, contentDay = commitDay) => ({ commitTime: commitDay ? CT(commitDay) : null, items: contentDay ? items(contentDay) : null });
 const hst = (commitDay, contentDay = commitDay) => ({ commitTime: commitDay ? CT(commitDay) : null, items: contentDay ? hotItems(contentDay) : null });
+// hot.json (ACCA mobil) i hot-football.json (THE OVER 6) maji stejny stav, pokud test nerika jinak.
 const all = (day, hotDay) => {
-    const s = { 'hot.json': hst(hotDay) };
+    const s = { 'hot.json': hst(hotDay), 'hot-football.json': hst(hotDay) };
     for (const f of DAILY_FILES) s[f] = st(day);
     return s;
 };
@@ -33,6 +34,26 @@ ok(d({ ...all(TODAY, TODAY), 'hot.json': { commitTime: CT(TODAY), items: hotItem
 // --- C: rano nic -> full
 ok(d(all(YDAY, YDAY)).mode === 'full', 'C: nic dnes -> full');
 ok(d({ 'hot.json': st(null, null), ...Object.fromEntries(DAILY_FILES.map(f => [f, st(null, null)])) }).mode === 'full', 'C: chybejici historie -> full');
+ok(d({ 'hot.json': st(null, null), 'hot-football.json': st(null, null), ...Object.fromEntries(DAILY_FILES.map(f => [f, st(null, null)])) }).mode === 'full', 'C: chybejici historie obou hot souboru -> full');
+// --- dva hot soubory: hot-only prepise jen ten, ktery jeste neni dnesni
+{
+    const tg = s => (d(s).targets || []).join(',');
+    const sAcca = { ...all(TODAY, TODAY), 'hot.json': hst(YDAY) };
+    ok(d(sAcca).mode === 'hot-only' && tg(sAcca) === 'hot.json', 'split: jen ACCA hot.json stary -> hot-only jen hot.json (THE OVER 6 + best nedotceny)');
+    const sFoot = { ...all(TODAY, TODAY), 'hot-football.json': hst(YDAY) };
+    ok(d(sFoot).mode === 'hot-only' && tg(sFoot) === 'hot-football.json,best.json', 'split: jen hot-football.json stary -> hot-only hot-football.json + best.json');
+    ok(tg(all(TODAY, YDAY)) === 'hot.json,hot-football.json,best.json', 'split: oba stare -> oba + best.json');
+    const sEmpty = { ...all(TODAY, TODAY), 'hot.json': { commitTime: CT(TODAY), items: [] } };
+    ok(d(sEmpty).mode === 'hot-only' && tg(sEmpty) === 'hot.json', 'split: dnesni prazdny ACCA hot.json -> zaloha zkusi znovu jen hot.json');
+    const sMissing = { ...all(TODAY, TODAY), 'hot-football.json': { commitTime: null, items: null } };
+    ok(d(sMissing).mode === 'hot-only' && tg(sMissing) === 'hot-football.json,best.json', 'split: hot-football.json chybi -> vytvori se jen on');
+    ok(d(all(TODAY, TODAY)).targets === undefined, 'split: skip nema cile');
+    const sB = all(YDAY, YDAY); sB['hot-football.json'] = hst(TODAY);
+    ok(d(sB).mode === 'blocked', 'split: jen hot-football dnes, ostatni ne -> blocked');
+    ok(d(sAcca, 'manual', { manualMode: 'hot-only' }).targets.join(',') === 'hot.json', 'split manual: jen chybejici soubor');
+    ok(d(all(TODAY, TODAY), 'manual', { manualMode: 'hot-only', force: true }).targets.join(',') === HOT_ONLY_FILES.join(','), 'split manual force: vsechny hot soubory');
+    ok(HOT_FILES.join(',') === 'hot.json,hot-football.json', 'split: sledovane hot soubory');
+}
 // --- nejasny stav -> blocked (nic se neprepisuje)
 {
     const s = all(TODAY, YDAY); s['react3.json'] = st(YDAY);
@@ -65,7 +86,7 @@ ok(d({ ...all(TODAY, TODAY), 'hot.json': { commitTime: CT(TODAY), items: [...hot
 {
     const s = all(TODAY, YDAY);
     ok(d(s).mode === 'hot-only', 'opakovani: 1. zaloha hot-only');
-    s['hot.json'] = hst(TODAY);
+    s['hot.json'] = hst(TODAY); s['hot-football.json'] = hst(TODAY);
     ok(d(s).mode === 'skip', 'opakovani: 2. beh po uspechu -> skip');
     s['hot.json'] = st(YDAY);
     ok(d(s).mode === 'hot-only', 'opakovani: HOT ONLY selhal -> dalsi beh opet jen hot-only, ACCA/QUAD nedotceny');
@@ -146,17 +167,36 @@ ok(d({ ...all(TODAY, TODAY), 'hot.json': { commitTime: CT(TODAY), items: [...hot
 ok(isHotOnly({ HOT_ONLY: '1' }) && !isHotOnly({}) && !isHotOnly({ HOT_ONLY: '0' }), 'HOT_ONLY prepinac');
 for (const f of ['react1.json', 'react2.json', 'react3.json', 'tips-kombik.json', 'live1.json', 'league-goals.json'])
     ok(!shouldWriteFile(f, true) && shouldWriteFile(f, false), 'ochrana: ' + f + ' v HOT ONLY nezapsan, jinak ano');
-ok(shouldWriteFile('hot.json', true) && shouldWriteFile('best.json', true), 'HOT ONLY: hot+best povoleny');
-ok(HOT_ONLY_WRITABLE.size === 2, 'HOT ONLY: jen 2 soubory');
-assertHotOnlyChanges(['hot.json', 'best.json'], hotItems(TODAY)); pass++;
-assertHotOnlyChanges(['hot.json'], hotItems(TODAY)); pass++;
-assertHotOnlyChanges([], null); pass++; // neuspesny HOT ONLY: nic nezmeneno -> nic se necommituje
-throws(() => assertHotOnlyChanges(['hot.json', 'react2.json'], hotItems(TODAY)), 'commit: react2 v HOT ONLY odmitnut');
+ok(shouldWriteFile('hot.json', true) && shouldWriteFile('hot-football.json', true) && shouldWriteFile('best.json', true), 'HOT ONLY: hot+hot-football+best povoleny');
+ok(HOT_ONLY_WRITABLE.size === 3 && HOT_ONLY_FILES.every(f => HOT_ONLY_WRITABLE.has(f)), 'HOT ONLY: jen 3 soubory, shodne s backup-plan');
+{
+    const t = hotOnlyTargets({ HOT_TARGETS: 'hot.json' });
+    ok(shouldWriteFile('hot.json', true, t) && !shouldWriteFile('hot-football.json', true, t) && !shouldWriteFile('best.json', true, t), 'HOT_TARGETS=hot.json: THE OVER 6 a best.json se neprepisuji');
+    const t2 = hotOnlyTargets({ HOT_TARGETS: 'hot-football.json,best.json' });
+    ok(!shouldWriteFile('hot.json', true, t2) && shouldWriteFile('hot-football.json', true, t2) && shouldWriteFile('best.json', true, t2), 'HOT_TARGETS=hot-football+best: ACCA hot.json se neprepisuje');
+    ok(hotOnlyTargets({}).size === 3 && hotOnlyTargets({ HOT_TARGETS: 'react2.json' }).size === 3, 'HOT_TARGETS: prazdne/neplatne = vsechny hot soubory');
+    ok(!shouldWriteFile('react2.json', true, hotOnlyTargets({ HOT_TARGETS: 'react2.json' })), 'HOT_TARGETS: nikdy nepovoli jiny soubor');
+    ok(shouldWriteFile('react2.json', false, t), 'HOT_TARGETS: full beh zapisuje vse');
+    ok(parseTargets('hot.json').join() === 'hot.json' && parseTargets('').length === 3, 'parseTargets');
+    ok(isMixedHot({ ACCA_MIXED_HOT: '1' }) && !isMixedHot({}) && !isMixedHot({ ACCA_MIXED_HOT: '0' }), 'ACCA_MIXED_HOT prepinac (vychozi vypnuto)');
+}
+const both = (hot, foot) => ({ 'hot.json': hot, 'hot-football.json': foot });
+assertHotOnlyChanges(['hot.json', 'hot-football.json', 'best.json'], both(hotItems(TODAY), hotItems(TODAY))); pass++;
+assertHotOnlyChanges(['hot-football.json', 'best.json'], both(null, hotItems(TODAY))); pass++;
+assertHotOnlyChanges(['hot.json'], both(hotItems(TODAY), null)); pass++;
+assertHotOnlyChanges(['hot.json'], both([], null)); pass++; // ACCA bez 6 vyhovujicich zapasu -> prazdny tiket
+assertHotOnlyChanges([], both(null, null)); pass++; // neuspesny HOT ONLY: nic nezmeneno -> nic se necommituje
+throws(() => assertHotOnlyChanges(['hot.json', 'react2.json'], both(hotItems(TODAY))), 'commit: react2 v HOT ONLY odmitnut');
 for (const f of ['react1.json', 'react3.json', 'tips-kombik.json', 'live1.json', 'league-goals.json'])
-    throws(() => assertHotOnlyChanges(['hot.json', f], hotItems(TODAY)), 'commit: ' + f + ' v HOT ONLY odmitnut');
-throws(() => assertHotOnlyChanges(['best.json'], hotItems(YDAY)), 'commit: samotny (stary) best.json bez hot.json odmitnut');
-throws(() => assertHotOnlyChanges(['hot.json', 'best.json'], hotItems(TODAY).slice(0, 4)), 'commit: hot.json se 4 zapasy odmitnut');
+    throws(() => assertHotOnlyChanges(['hot.json', f], both(hotItems(TODAY))), 'commit: ' + f + ' v HOT ONLY odmitnut');
+throws(() => assertHotOnlyChanges(['best.json'], both(null, hotItems(YDAY))), 'commit: samotny (stary) best.json bez hot-football.json odmitnut');
+throws(() => assertHotOnlyChanges(['hot.json', 'best.json'], both(hotItems(TODAY), hotItems(TODAY))), 'commit: best.json jen s hot.json (bez hot-football.json) odmitnut');
+throws(() => assertHotOnlyChanges(['hot-football.json', 'best.json'], both(null, hotItems(TODAY).slice(0, 4))), 'commit: hot-football.json se 4 zapasy odmitnut');
+throws(() => assertHotOnlyChanges(['hot-football.json', 'best.json'], both(null, [])), 'commit: prazdny hot-football.json odmitnut');
+throws(() => assertHotOnlyChanges(['hot.json'], both(hotItems(TODAY).slice(0, 4), null)), 'commit: hot.json se 4 zapasy odmitnut');
 throws(() => assertHotOnlyChanges(['hot.json', 'best.json'], null), 'commit: necitelny hot.json odmitnut');
+throws(() => assertHotOnlyChanges(['hot-football.json', 'best.json'], both(null, hotItems(TODAY)), ['hot.json']), 'commit: zmena mimo HOT_TARGETS odmitnuta');
+throws(() => assertHotOnlyChanges(['hot.json'], both(hotItems(TODAY), null), ['hot-football.json', 'best.json']), 'commit: ACCA hot.json mimo HOT_TARGETS odmitnut');
 
 // --- staticke kontroly fetch-matches.mjs a workflow
 {
@@ -168,19 +208,28 @@ throws(() => assertHotOnlyChanges(['hot.json', 'best.json'], null), 'commit: nec
         const ln = lines.filter(l => re.test(l));
         ok(ln.length === 1 && /shouldWriteFile\(/.test(ln[0]), 'zdroj: ' + name + ' zapis chranen HOT ONLY');
     }
-    ok(writes.filter(w => !['hot.json', 'best.json', 'tips-kombik.json', 'react1.json', 'react2.json', 'react3.json', 'live1.json'].includes(w) && !w.endsWith('.tmp')).length === 0, 'zdroj: zadny jiny zapis JSON');
+    ok(writes.filter(w => !['hot.json', 'hot-football.json', 'best.json', 'tips-kombik.json', 'react1.json', 'react2.json', 'react3.json', 'live1.json'].includes(w) && !w.endsWith('.tmp')).length === 0, 'zdroj: zadny jiny zapis JSON');
     ok(/HOT_ONLY\?\{doc:null[^}]*\}:await loadEngine/.test(src), 'zdroj: HOT ONLY nenacita FVE ENGINE');
-    // neuspesny THE OVER 6: return pred zapisem best.json i hot.json (stary best se nezmeni)
+    // neuspesny THE OVER 6: return pred zapisem best.json i hot-football.json (stary best se nezmeni)
     const iFail = src.indexOf("THE OVER 6 SELHAL"), iRet = src.indexOf('return;', iFail);
-    const iBest = src.indexOf("writeFileSync('best.json'"), iHot = src.indexOf("writeFileSync('hot.json'");
-    ok(iFail > 0 && iRet > iFail && iRet < iBest && iBest < iHot, 'zdroj: pri selhani se best.json ani hot.json nezapisuji');
-    ok(src.split("writeFileSync('best.json'").length === 2 && src.split("writeFileSync('hot.json'").length === 2, 'zdroj: best/hot zapisovany jen na jednom miste');
+    const iBest = src.indexOf("writeFileSync('best.json'"), iHot = src.indexOf("writeFileSync('hot-football.json'"), iCopy = src.indexOf("writeFileSync('hot.json'");
+    ok(iFail > 0 && iRet > iFail && iRet < iBest && iBest < iHot && iHot < iCopy, 'zdroj: pri selhani se best.json, hot-football.json ani kopie hot.json nezapisuji');
+    ok(src.split("writeFileSync('best.json'").length === 2 && src.split("writeFileSync('hot-football.json'").length === 2, 'zdroj: best/hot-football zapisovany jen na jednom miste');
+    ok(src.split("writeFileSync('hot.json'").length === 2 && src.split("writeJsonAtomic('hot.json'").length === 2, 'zdroj: hot.json jen kopie (bez prepinace) nebo smiseny ACCA vyber');
+    for (const frag of ["if(canWrite('best.json'))writeFileSync('best.json'", "if(canWrite('hot-football.json'))writeFileSync('hot-football.json'", "if(!MIXED_HOT&&canWrite('hot.json'))writeFileSync('hot.json'", "if(MIXED_HOT&&canWrite('hot.json')){"])
+        ok(src.includes(frag), 'zdroj: hot zapis chranen HOT_TARGETS: ' + frag);
+    const iMixed = src.indexOf("writeJsonAtomic('hot.json'");
+    ok(iMixed > 0 && iMixed < iFail, 'zdroj: ACCA hot.json nezavisi na vysledku THE OVER 6');
 
     const wf = readFileSync(new URL('./.github/workflows/daily-picks.yml', import.meta.url), 'utf-8').replace(/\r/g, '');
     ok(/node backup-plan\.mjs\n/.test(wf), 'workflow: rozhoduje backup-plan.mjs');
     ok(!/git log -1 --format=%cd[^\n]*-- hot\.json/.test(wf), 'workflow: uz ne jen datum commitu hot.json');
     ok(/HOT_ONLY: \$\{\{ steps\.guard\.outputs\.mode == 'hot-only'/.test(wf), 'workflow: HOT_ONLY z rezimu');
-    ok(/hot-only" \]; then\s+git add hot\.json best\.json\s+node backup-plan\.mjs --assert-hot-only \|\| exit 1/.test(wf), 'workflow: HOT ONLY stage jen hot+best a kontrola');
+    ok(/hot-only" \]; then\s+git add hot\.json hot-football\.json best\.json\s+node backup-plan\.mjs --assert-hot-only \|\| exit 1/.test(wf), 'workflow: HOT ONLY stage jen hot soubory a kontrola');
+    ok(/git add hot\.json hot-football\.json live1\.json best\.json tips-kombik\.json react1\.json react2\.json react3\.json league-goals\.json/.test(wf), 'workflow: FULL commituje i hot-football.json');
+    ok((wf.match(/HOT_TARGETS: \$\{\{ steps\.guard\.outputs\.targets \}\}/g) || []).length === 2, 'workflow: HOT_TARGETS pro generator i kontrolu commitu');
+    ok(/API_HOCKEY_KEY: \$\{\{ secrets\.API_HOCKEY_KEY \}\}/.test(wf) && /ACCA_MIXED_HOT: \$\{\{ vars\.ACCA_MIXED_HOT \|\| '0' \}\}/.test(wf), 'workflow: hokejovy klic a prepinac ACCA_MIXED_HOT');
+    ok(/node test-acca-hot\.mjs/.test(wf), 'workflow: test-acca-hot v Run tests');
     ok(/cancel-in-progress: false/.test(wf) && /group: daily-picks/.test(wf), 'workflow: soubeh serializovan');
     ok(/git pull --ff-only[^\n]*\|\| \{[^\n]*skip=true/.test(wf), 'workflow: neuspesny pull => beh se neprovede');
     ok(/node test-backup\.mjs/.test(wf), 'workflow: test-backup v Run tests');

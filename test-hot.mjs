@@ -1,4 +1,4 @@
-// Testy doplneni THE OVER 6 (hot.json). Spusteni: node test-hot.mjs
+// Testy doplneni THE OVER 6 (hot-football.json; drive hot.json). Spusteni: node test-hot.mjs
 import { readFileSync } from 'fs';
 import { completeHotSelection, buildHotOutput, assertHot, isValidHotCandidate, hotDiagnostics, hotFunnelStats } from './fetch-matches.mjs';
 
@@ -111,10 +111,10 @@ const uniq = a => new Set(a.map(m => m.fixtureId)).size === a.length;
 // --- staticke kontroly integrace v main()
 {
     const src = readFileSync(new URL('./fetch-matches.mjs', import.meta.url), 'utf-8');
-    const hotSec = src.slice(src.indexOf('// === hot.json (THE OVER 6)'));
-    ok(/if\(!output\)\{[\s\S]*?hot\.json NEBYL AKTUALIZOVAN[\s\S]*?return;\s*\}/.test(hotSec), 'main: pri selhani return pred zapisem');
-    ok(hotSec.indexOf("writeFileSync('hot.json'") > hotSec.indexOf('if(!output)'), 'main: zapis hot.json az po kontrole');
-    ok(!/writeFileSync\('hot\.json',JSON\.stringify\(\[\]/.test(src), 'main: prazdny hot.json se uz nezapisuje');
+    const hotSec = src.slice(src.indexOf('// === hot-football.json (THE OVER 6)'));
+    ok(/if\(!output\)\{[\s\S]*?hot-football\.json NEBYL AKTUALIZOVAN[\s\S]*?return;\s*\}/.test(hotSec), 'main: pri selhani return pred zapisem');
+    ok(hotSec.indexOf("writeFileSync('hot-football.json'") > hotSec.indexOf('if(!output)') && hotSec.indexOf("writeFileSync('hot.json'") > hotSec.indexOf('if(!output)'), 'main: zapis hot-football.json (i kopie hot.json) az po kontrole');
+    ok(!/writeFileSync\('hot(-football)?\.json',JSON\.stringify\(\[\]/.test(src), 'main: prazdny THE OVER 6 se uz nezapisuje');
     ok(src.indexOf('const hotPoolNoDedup=pool;') < src.indexOf('pool=pool.filter(m=>{if(isDuplicate'), 'main: snapshot pred externim dedupem');
     const failBlock = hotSec.slice(hotSec.indexOf('if(!output){'), hotSec.indexOf('return;', hotSec.indexOf('if(!output){')));
     ok(!/writeFileSync|process\.exit/.test(failBlock), 'main: pri selhani se nezapisuje hot/best a proces se neukoncuje chybou');
@@ -124,7 +124,7 @@ const uniq = a => new Set(a.map(m => m.fixtureId)).size === a.length;
     const wf = readFileSync(new URL('./.github/workflows/daily-picks.yml', import.meta.url), 'utf-8');
     ok(/node test-hot\.mjs/.test(wf), 'workflow: test-hot v Run tests');
     ok(/node backup-plan\.mjs/.test(wf), 'workflow: zaloha se ridi overenym stavem (backup-plan.mjs), stary hot.json ji nepreskoci');
-    ok(src.indexOf("writeJsonAtomic('react3.json'") < src.indexOf('// === hot.json (THE OVER 6)'), 'main: react2/react3 zapsany pred hot (nezavisle)');
+    ok(src.indexOf("writeJsonAtomic('react3.json'") < src.indexOf('// === hot-football.json (THE OVER 6)'), 'main: react2/react3 zapsany pred hot (nezavisle)');
 }
 
 // --- diagnostika: zapnuti/vypnuti nemeni vyber ani vystup

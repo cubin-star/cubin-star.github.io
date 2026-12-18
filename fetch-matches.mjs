@@ -1,5 +1,6 @@
 import { writeFileSync, existsSync, readFileSync, renameSync, appendFileSync } from 'fs';
 import { loadEngine, pragueDate, evaluateEngine, planEngineSelection, toFeedItem, assertFeed, ACCA_COUNT, QUAD_COUNT } from './engine-picks.mjs';
+import { generateMixedHot, createFootballGuard } from './acca-hot.mjs';
 
 const API_KEY = process.env.API_FOOTBALL_KEY1;
 
@@ -518,16 +519,22 @@ function leagueTier(name,country,type){
     return isStrong?3:4;
 }
 
-export { leagueTier, norm, leagueLevel };
+export { leagueTier, norm, leagueLevel, balanceGroups };
 function maskKey(k){if(!k)return'(none)';if(k.length<=8)return'***';return k.slice(0,4)+'...'+k.slice(-4)+' (len='+k.length+')';}
 function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
 // Atomicky zapis JSON: nejdriv docasny soubor, pak prejmenovani. Pri padu
 // procesu tak nikdy nezustane napul zapsany soubor.
-// HOT ONLY (zalozni beh): zapisuje se vyhradne hot.json a best.json. Ostatni
-// denni soubory (ACCA/QUAD 4, react1, tips, live1) uz byly rano publikovane.
-export const HOT_ONLY_WRITABLE=new Set(['hot.json','best.json']);
+// HOT ONLY (zalozni beh): zapisuje se vyhradne hot.json (ACCA mobil), hot-football.json
+// (THE OVER 6) a best.json. Ostatni denni soubory (ACCA/QUAD 4, react1, tips, live1)
+// uz byly rano publikovane. HOT_TARGETS (z backup-plan.mjs) zapis dale omezi jen na
+// soubory, ktere jeste nejsou dnesni - jiz publikovany tiket se tak neprepise.
+export const HOT_ONLY_WRITABLE=new Set(['hot.json','hot-football.json','best.json']);
 export function isHotOnly(env=process.env){return env.HOT_ONLY==='1';}
-export function shouldWriteFile(name,hotOnly){return !hotOnly||HOT_ONLY_WRITABLE.has(name);}
+export function hotOnlyTargets(env=process.env){const t=String(env.HOT_TARGETS||'').split(',').map(x=>x.trim()).filter(f=>HOT_ONLY_WRITABLE.has(f));return new Set(t.length?t:HOT_ONLY_WRITABLE);}
+export function shouldWriteFile(name,hotOnly,targets=HOT_ONLY_WRITABLE){return !hotOnly||(HOT_ONLY_WRITABLE.has(name)&&targets.has(name));}
+// Smiseny vyber fotbal + hokej do hot.json (ACCA mobil). Bez ACCA_MIXED_HOT=1 je
+// hot.json kopii hot-football.json (prechodny rezim pro bezpecne nasazeni).
+export function isMixedHot(env=process.env){return env.ACCA_MIXED_HOT==='1';}
 function writeJsonAtomic(path,data){const tmp=path+'.tmp';writeFileSync(tmp,JSON.stringify(data,null,2),'utf-8');renameSync(tmp,path);}
 // Nazvy soutezi podle league.id z /leagues - FVE engine posila jen leagueId,
 // ale ACCA/QUAD backendy vyzaduji neprazdne pole league.
@@ -1353,7 +1360,7 @@ async function main(){
     // 0) FVE ENGINE - prioritni zdroj pro react2.json (ACCA) a react3.json (QUAD 4).
     // Ceka se nejvys do 09:30 Europe/Prague, pak se pokracuje puvodnim vyberem.
     const HOT_ONLY=isHotOnly();
-    if(HOT_ONLY)console.log('REZIM HOT ONLY: FVE ENGINE se nenacita, zapisuje se jen hot.json a best.json.\n');
+    if(HOT_ONLY)console.log('REZIM HOT ONLY: FVE ENGINE se nenacita, zapisuje se jen '+[...hotOnlyTargets()].join(', ')+'.\n');
     const engineLoad=HOT_ONLY?{doc:null,error:'hot-only',today:pragueDate(new Date())}:await loadEngine({log:m=>console.log(m)});
 
     // 1) Nacti existujici vybery jinych botu (fotbal.json, live2.json z GitHubu) -> dedup set
@@ -1668,12 +1675,43 @@ async function main(){
     if(shouldWriteFile('live1.json',HOT_ONLY))writeFileSync('live1.json',JSON.stringify(live1,null,2),'utf-8');
     if(HOT_ONLY)console.log('HOT ONLY: tips-kombik/react1/react2/react3/live1 NEZAPSANY (ponechany ranni verze).');
     console.log('live1.json: '+live1.length+' matches (tier 1+2)');
-    // === hot.json (THE OVER 6) =============================================
+    // === hot.json (ACCA mobil) ===============================================
+    // Smiseny vyber fotbal Over 2.5 + hokej Over 5.5 podle spolecneho zebricku
+    // golovosti soutezi (acca-hot.mjs). Puvodni fotbalovy vyber (THE OVER 6) jde
+    // nize do hot-football.json a vznika z nej best.json. Pri nedostatku 6
+    // vyhovujicich zapasu nebo chybe API se podminky NEUVOLNUJI a zapise se
+    // prazdne pole - aplikace ukaze "Not enough quality matches", nikdy vcerejsi tiket.
+    const hotTargets=hotOnlyTargets();
+    const canWrite=f=>shouldWriteFile(f,HOT_ONLY,hotTargets);
+    const MIXED_HOT=isMixedHot();
+    if(MIXED_HOT&&canWrite('hot.json')){
+        let accaOut=[];
+        console.log('\nACCA (hot.json): smiseny vyber fotbal Over 2.5 + hokej Over 5.5');
+        try{
+            // Fotbal dodrzuje stavajici dedup hot vyberu: fotbal.json/live2.json, dvojice
+            // zapas+tip z ostatnich hlavnich souboru a globalni limit ligy (bez uvolneni).
+            const others=mainPickers.filter(p=>p!==hotPicker).flatMap(p=>p.selected);
+            const leagueFixtures=new Map();
+            for(const m of others){if(!leagueFixtures.has(m.leagueId))leagueFixtures.set(m.leagueId,new Set());leagueFixtures.get(m.leagueId).add(m.fixtureId);}
+            const guard=createFootballGuard({isExternalDuplicate:m=>isDuplicate(m,dedupSet),blockedPicks:new Set(others.map(pickKey)),leagueFixtures});
+            const acca=await generateMixedHot({footballFixtures:fixtures,nowMs:now.getTime(),footballKey:API_KEY,hockeyKey:process.env.API_HOCKEY_KEY,guard,groupFn:balanceGroups,log:m=>console.log('   '+m)});
+            console.log('   ACCA API: fotbal '+acca.requests.football+' req, hokej '+acca.requests.hockey+' req');
+            if(acca.output){
+                accaOut=acca.output;
+                for(const p of acca.picks)console.log('   + #'+p.rank+' '+p.sport+' | '+p.country+' | '+p.leagueName+' | '+p.home+' - '+p.away+' | '+p.kickoff+' | '+p.tip+' @ '+p.odds+' (median '+p.median+', bookmakeru '+p.bookmakers+') | '+p.ranking.over+'/'+p.ranking.played);
+            }else console.log('::warning title=ACCA hot.json prazdny::Vyhovujicich zapasu jen '+acca.picks.length+'/6 - podminky se neuvolnuji, hot.json = []');
+        }catch(e){accaOut=[];console.log('::error title=ACCA hot.json prazdny::'+e.message);}
+        writeJsonAtomic('hot.json',accaOut);
+        console.log('hot.json (ACCA) zapsan: '+accaOut.length+' zapasu');
+        if(process.env.GITHUB_STEP_SUMMARY){try{appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## ACCA hot.json: '+(accaOut.length?'OK ('+accaOut.length+' zapasu)':'PRAZDNY (nedostatek vyhovujicich zapasu)')+'\n');}catch{}}
+    }
+
+    // === hot-football.json (THE OVER 6) ====================================
     // Nejdriv puvodni vyber beze zmen; jen kdyz je kratky, postupne doplneni.
-    // Nekompletni hot.json se NEZAPISUJE (backend by ho odmitl a stary tiket by
-    // se tvaril jako dnesni) - zustane predchozi soubor a log to jasne rekne.
+    // Nekompletni hot-football.json se NEZAPISUJE (backend by ho odmitl a stary
+    // tiket by se tvaril jako dnesni) - zustane predchozi soubor a log to jasne rekne.
     const hotRes=completeHotSelection({selected,rescuePool:hotRescuePool,goalStats});
-    console.log('\nTHE OVER 6 (hot.json): puvodni algoritmus vybral '+hotRes.base+'/'+PICK_COUNT+' zapasu');
+    console.log('\nTHE OVER 6 (hot-football.json): puvodni algoritmus vybral '+hotRes.base+'/'+PICK_COUNT+' zapasu');
     for(const st of hotRes.steps.slice(1))console.log('   stupen '+st.step+' ('+st.label+'): doplneno '+st.added);
     for(const m of hotRes.picks.filter(p=>p.hotStep>0))console.log('   + DOPLNENO [stupen '+m.hotStep+'] '+m.league+' ('+m.country+') | '+m.match+' | '+m.tip+' @ '+m.odds+' | '+m.kickoff);
     let output=null,hotError='';
@@ -1685,23 +1723,25 @@ async function main(){
         if(!output||process.env.HOT_DIAG==='1')for(const l of hotDiag.details)console.log(l);
     }
     if(!output){
-        const msg='THE OVER 6 SELHAL: hot.json NEBYL AKTUALIZOVAN (zustava predchozi soubor). Kandidatu: '+hotRes.candidates+', vybrano: '+hotRes.picks.length+'/'+PICK_COUNT+'. Duvod: '+hotError;
+        const msg='THE OVER 6 SELHAL: hot-football.json NEBYL AKTUALIZOVAN (zustava predchozi soubor). Kandidatu: '+hotRes.candidates+', vybrano: '+hotRes.picks.length+'/'+PICK_COUNT+'. Duvod: '+hotError;
         console.error('\n'+'!'.repeat(78));
         console.error('!!!!!!!! '+msg);
-        console.error('!!!!!!!! hot.json i best.json NEBYLY prepsany a mohou obsahovat data z PREDCHOZIHO dne - NEJDE o dnesni vyber.');
+        console.error('!!!!!!!! hot-football.json i best.json'+(MIXED_HOT?'':' (a hot.json)')+' NEBYLY prepsany a mohou obsahovat data z PREDCHOZIHO dne - NEJDE o dnesni vyber.');
         console.error('!!!!!!!! Ostatni soubory (tips-kombik, react1, react2, react3, live1) byly vygenerovany normalne.');
         console.error('!'.repeat(78)+'\n');
         console.log('::error title=THE OVER 6 neaktualizovan::'+msg);
-        if(process.env.GITHUB_STEP_SUMMARY){try{appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## THE OVER 6: SELHALO\n\n'+msg+'\n\nhot.json i best.json nebyly prepsany a mohou obsahovat data z predchoziho dne (nejde o dnesni vyber). Ostatni soubory byly vygenerovany normalne.\n');}catch{}}
+        if(process.env.GITHUB_STEP_SUMMARY){try{appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## THE OVER 6: SELHALO\n\n'+msg+'\n\nhot-football.json i best.json nebyly prepsany a mohou obsahovat data z predchoziho dne (nejde o dnesni vyber). Ostatni soubory byly vygenerovany normalne.\n');}catch{}}
         console.log('('+reqCount+' API req)');
         return;
     }
     const best=[...hotRes.picks].sort((a,b)=>parseFloat(b.odds)-parseFloat(a.odds)).slice(0,3).map(m=>({league:m.league,match:m.match,kickoff:m.kickoff,tip:m.tip,odds:m.odds}));
-    writeFileSync('best.json',JSON.stringify(best,null,2),'utf-8');
+    if(canWrite('best.json'))writeFileSync('best.json',JSON.stringify(best,null,2),'utf-8');
     // fixtureId je originalni ID zapasu z API-Football (fix.fixture.id) - stejne
     // jako v react2.json/react3.json, aby se vysledky daly parovat primo podle ID.
-    writeFileSync('hot.json',JSON.stringify(output,null,2),'utf-8');
-    console.log('\nTHE OVER 6 OK: '+output.length+' matches -> hot.json'+(hotRes.base<PICK_COUNT?' (doplneno '+(PICK_COUNT-hotRes.base)+' uvolnenim omezeni)':'')+' ('+reqCount+' API req)\n');
+    if(canWrite('hot-football.json'))writeFileSync('hot-football.json',JSON.stringify(output,null,2),'utf-8');
+    // Prechodny rezim (bez ACCA_MIXED_HOT=1): hot.json je totozny s hot-football.json.
+    if(!MIXED_HOT&&canWrite('hot.json'))writeFileSync('hot.json',JSON.stringify(output,null,2),'utf-8');
+    console.log('\nTHE OVER 6 OK: '+output.length+' matches -> hot-football.json'+(MIXED_HOT?'':' + hot.json')+(hotRes.base<PICK_COUNT?' (doplneno '+(PICK_COUNT-hotRes.base)+' uvolnenim omezeni)':'')+' ('+reqCount+' API req)\n');
     if(process.env.GITHUB_STEP_SUMMARY){try{appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## THE OVER 6: OK ('+output.length+' zapasu, z toho doplneno '+(PICK_COUNT-hotRes.base)+')\n');}catch{}}
     const gc=Math.ceil(output.length/2);
     for(let g=1;g<=gc;g++){const gm=output.filter(m=>m.group===g);const go=gm.reduce((a,m)=>a*parseFloat(m.odds),1);console.log('  Gr.'+g+' ('+go.toFixed(2)+'):');gm.forEach(m=>console.log('     ['+m.league+'] '+m.match+' | '+m.tip+' @ '+m.odds+' | '+m.kickoff));}

@@ -178,6 +178,8 @@ section('H. Zachovani filtru, pasem a poctu');
         // --- Regresni kontrola integrace: zadny produkcni vystup ani
         // bezpecnostni mechanismus nesmel pri prenosu do aktualni verze zmizet.
         ['vystup hot.json', /writeFileSync\('hot\.json'/],
+        ['vystup hot-football.json (THE OVER 6)', /writeFileSync\('hot-football\.json'/],
+        ['vystup smiseny ACCA hot.json', /writeJsonAtomic\('hot\.json'/],
         ['vystup best.json', /writeFileSync\('best\.json'/],
         ['vystup live1.json', /writeFileSync\('live1\.json'/],
         ['vystup react1.json', /writeFileSync\('react1\.json'/],

@@ -1,0 +1,56 @@
+[
+  {
+    "fixtureId": 1653668,
+    "league": "Coupe de France",
+    "match": "Reims - Rouen",
+    "kickoff": "2026-12-18T18:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.95",
+    "group": 1
+  },
+  {
+    "fixtureId": 1656992,
+    "league": "Ligue 2",
+    "match": "MSP Batna - Khroub",
+    "kickoff": "2026-12-18T15:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.49",
+    "group": 1
+  },
+  {
+    "fixtureId": 1565337,
+    "league": "Liga I",
+    "match": "Farul Constanta - Arges Pitesti",
+    "kickoff": "2026-12-18T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.95",
+    "group": 2
+  },
+  {
+    "fixtureId": 1635370,
+    "league": "Premier League",
+    "match": "Express - Police",
+    "kickoff": "2026-12-18T17:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.44",
+    "group": 2
+  },
+  {
+    "fixtureId": 1621714,
+    "league": "Liga Alef",
+    "match": "Maccabi Kiryat Malachi - Maccabi Yavne",
+    "kickoff": "2026-12-18T12:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.06",
+    "group": 3
+  },
+  {
+    "fixtureId": 1653778,
+    "league": "Cup",
+    "match": "Al Salt - Al Faisaly",
+    "kickoff": "2026-12-18T17:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.10",
+    "group": 3
+  }
+]
