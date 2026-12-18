@@ -1,5 +1,35 @@
 [
   {
+    "sport": "football",
+    "league": "UEFA Europa Conference League",
+    "match": "FC Midtjylland vs HNK Hajduk Split",
+    "tip": "Over 1.5",
+    "odds": "1.21",
+    "date": "2026-12-17T20:00:00+00:00",
+    "score": "0:0",
+    "result": "✗"
+  },
+  {
+    "sport": "hockey",
+    "league": "SHL",
+    "match": "Farjestad vs Orebro",
+    "tip": "Over 3.5",
+    "odds": "1.23",
+    "date": "2026-12-17T18:00:00+00:00",
+    "score": "5:1",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "Fjordkraft-ligaen",
+    "match": "Stavanger vs Stjernen",
+    "tip": "Over 3.5",
+    "odds": "1.18",
+    "date": "2026-12-17T17:30:00+00:00",
+    "score": "6:1",
+    "result": "✓"
+  },
+  {
     "sport": "basketball",
     "league": "NCAA",
     "match": "Boise State vs Utah Valley State",
@@ -1968,35 +1998,5 @@
     "date": "2026-10-16T23:00:00+00:00",
     "score": "1:5",
     "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "First NL",
-    "match": "Dinamo Zagreb U21 vs Karlovac 1919",
-    "tip": "Over 1.5",
-    "odds": "1.29",
-    "date": "2026-10-16T13:30:00+00:00",
-    "score": "0:1",
-    "result": "✗"
-  },
-  {
-    "sport": "basketball",
-    "league": "B League",
-    "match": "Brave Thunders vs Ibaraki Robots",
-    "tip": "Over 155.5",
-    "odds": "1.29",
-    "date": "2026-10-16T10:05:00+00:00",
-    "score": "74:82",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "NHL",
-    "match": "Ottawa Senators vs New York Islanders",
-    "tip": "Over 3.5",
-    "odds": "1.20",
-    "date": "2026-10-15T23:00:00+00:00",
-    "score": "2:1",
-    "result": "✗"
   }
 ]
