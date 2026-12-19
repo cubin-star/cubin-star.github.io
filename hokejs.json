@@ -1,9 +1,16 @@
 [
   {
-    "league": "Hockey Allsvenskan",
-    "match": "MODO vs BIK Karlskoga",
+    "league": "Liiga",
+    "match": "KooKoo vs Pelicans",
     "tip": "Over 3.5",
-    "odds": "1.27",
-    "date": "2026-12-18T18:00:00+00:00"
+    "odds": "1.24",
+    "date": "2026-12-19T15:00:00+00:00"
+  },
+  {
+    "league": "AHL",
+    "match": "Colorado Eagles vs Tucson Roadrunners",
+    "tip": "Over 3.5",
+    "odds": "1.19",
+    "date": "2026-12-20T01:05:00+00:00"
   }
 ]
