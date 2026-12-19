@@ -1,24 +1,24 @@
 [
   {
-    "League": "Süper Lig",
-    "Match": "Amed vs Göztepe",
+    "League": "League Two",
+    "Match": "Edinburgh City vs Stranraer",
     "Tip": "Over 2.5",
-    "Odds": "1.86",
-    "Date": "2026-12-18T17:00:00+00:00"
+    "Odds": "1.70",
+    "Date": "2026-12-19T15:00:00+00:00"
   },
   {
-    "League": "Jupiler Pro League",
-    "Match": "Antwerp vs OH Leuven",
+    "League": "Premiership",
+    "Match": "ST Mirren vs Falkirk",
     "Tip": "Over 2.5",
-    "Odds": "1.75",
-    "Date": "2026-12-18T19:45:00+00:00"
+    "Odds": "1.71",
+    "Date": "2026-12-19T15:00:00+00:00"
   },
   {
-    "League": "Premier League",
-    "Match": "Cardiff MET vs GAP Connah S Quay FC",
+    "League": "National League",
+    "Match": "AFC Hornchurch vs Harrogate Town",
     "Tip": "Over 2.5",
-    "Odds": "1.85",
-    "Date": "2026-12-18T19:45:00+00:00",
+    "Odds": "1.83",
+    "Date": "2026-12-19T12:30:00+00:00",
     "locked": true
   }
 ]
