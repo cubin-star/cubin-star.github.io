@@ -1,17 +1,12 @@
-# Automatická aktualizace hokejových tipů
-# Spouští se každý den v 7:00 UTC (9:00 CET zimní / 8:00 CEST letní čas)
+# Profi Hockey Overs - denni tipy do hokey.json
+# Kazdy den v 7:00 UTC (8:00 SEC zimni / 9:00 SELC letni cas) vybere az 2 hokejove
+# zapasy Over 5.5 v zakladni hraci dobe (REG60, API-Hockey bet 52) podle zebricku
+# acca/hockey_league_ranking.json (pho/generate_tips.py) a commitne pouze hokey.json.
+# Mobilni aplikace cte https://raw.githubusercontent.com/cubin-star/cubin-star.github.io/main/hokey.json
+# Rucni spusteni: Actions -> Update Hockey Tips -> Run workflow
+# (volba dry_run pouze vypise vyber a nic nezapise).
 #
-# SETUP:
-# 1. Tento soubor zkopírujte do repozitáře cubin-star.github.io:
-#    .github/workflows/update-tips.yml
-# 2. Soubor bot/generate_tips.py zkopírujte do kořene repozitáře:
-#    scripts/generate_tips.py
-# 3. Na GitHubu přidejte secret:
-#    Settings → Secrets and variables → Actions → New repository secret
-#    Name: API_HOCKEY_KEY
-#    Value: (váš klíč z api-sports.io)
-# 4. V Settings → Actions → General povolte:
-#    "Read and write permissions" pro GITHUB_TOKEN
+# Secret: API_HOCKEY_KEY (klic z api-sports.io).
 
 name: 🏒 Update Hockey Tips
 
@@ -19,10 +14,26 @@ on:
   schedule:
     - cron: '0 7 * * *'    # Každý den v 7:00 UTC
   workflow_dispatch:         # Ruční spuštění tlačítkem na GitHubu
+    inputs:
+      dry_run:
+        description: 'Dry-run: pouze vypsat vyber, nezapisovat hokey.json'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pho-tips
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
 
 jobs:
   update-tips:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repo
@@ -33,19 +44,43 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install dependencies
-        run: pip install requests
+      - name: Offline testy
+        run: python -m unittest discover -s pho -p 'test_*.py' -v
 
       - name: Generate tips
+        id: gen
+        continue-on-error: true
         env:
           API_HOCKEY_KEY: ${{ secrets.API_HOCKEY_KEY }}
-        run: python scripts/generate_tips.py
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python pho/generate_tips.py
 
       - name: Commit & Push
+        if: ${{ !inputs.dry_run }}
         run: |
+          CHANGED="$(git status --porcelain)"
+          if [ -z "$CHANGED" ]; then
+            echo "hokey.json beze zmeny."
+            exit 0
+          fi
+          if [ "$CHANGED" != " M hokey.json" ]; then
+            echo "::error::Neocekavane zmeny mimo hokey.json:"
+            echo "$CHANGED"
+            exit 1
+          fi
           git config user.name "hockey-tips-bot"
           git config user.email "bot@users.noreply.github.com"
           git add hokey.json
-          git diff --cached --quiet || git commit -m "🏒 Daily tips $(date -u +%Y-%m-%d)"
-          git pull --rebase origin main
-          git push
+          git commit -m "🏒 Daily tips $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "Push selhal (pokus $i/3), cekam 5 s..."
+            sleep 5
+          done
+          exit 1
+
+      - name: Vysledek generatoru
+        if: ${{ steps.gen.outcome == 'failure' }}
+        run: |
+          echo "::error::Generator skoncil technickou chybou - novy vyber nebyl zverejnen, hokey.json zustal beze zmeny (viz log kroku Generate tips)."
+          exit 1
