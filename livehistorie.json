@@ -1,5 +1,26 @@
 [
   {
+    "league": "Championship",
+    "homeTeam": "Burnley",
+    "awayTeam": "Stoke City",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "0:2",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-19T15:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 2.28 | Shots: 17/12 | winXG: 1.50 | losingXG: 0.78 losingSOT: 3 | @HT | Pre O2.5: 1.85",
+    "apiFixtureId": 1563337,
+    "tipSource": "A+C",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "Serie B",
     "homeTeam": "Juve Stabia",
     "awayTeam": "Mantova",
