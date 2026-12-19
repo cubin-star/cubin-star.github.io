@@ -1,5 +1,26 @@
 [
   {
+    "league": "HNL",
+    "homeTeam": "HNK Rijeka",
+    "awayTeam": "NK Slaven Belupo",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-19T17:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.06 | Shots: 11/5 | winXG: 0.67 | losingXG: 0.39 losingSOT: 1 | @HT | Pre O2.5: 1.64",
+    "apiFixtureId": 1548584,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Ligat Ha'al",
     "homeTeam": "Ironi Tiberias",
     "awayTeam": "Ironi Kiryat Shmona",
