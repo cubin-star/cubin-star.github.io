@@ -1,5 +1,26 @@
 [
   {
+    "league": "J1 League",
+    "homeTeam": "V-varen Nagasaki",
+    "awayTeam": "Urawa",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "0:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-19T05:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:1 | xG: 1.04 | Shots: 20/5 | winXG: 0.70 | losingXG: 0.34 losingSOT: 3 | @HT | Pre O2.5: 1.69",
+    "apiFixtureId": 1556200,
+    "tipSource": "C",
+    "tipEvalA": false,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "Coupe de France",
     "homeTeam": "Versailles",
     "awayTeam": "Nantes",
