@@ -1,65 +1,107 @@
 [
   {
-    "league": "Ligat Ha'al",
-    "match": "Hapoel Katamon - Hapoel Petah Tikva",
-    "kickoff": "2026-12-18T13:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.97"
-  },
-  {
-    "league": "Liga I",
-    "match": "Farul Constanta - Arges Pitesti",
-    "kickoff": "2026-12-18T16:00:00+01:00",
+    "league": "Coupe de France",
+    "match": "St-Pryvé St-Hilaire - Orleans",
+    "kickoff": "2026-12-19T15:30:00+01:00",
     "tip": "Over 2.5",
     "odds": "1.95"
   },
   {
-    "league": "Coupe de France",
-    "match": "Clermont Foot - RED Star FC 93",
-    "kickoff": "2026-12-18T20:45:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.00"
-  },
-  {
-    "league": "Coupe de France",
-    "match": "Reims - Rouen",
-    "kickoff": "2026-12-18T18:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.95"
-  },
-  {
-    "league": "Coupe de France",
-    "match": "Versailles - Nantes",
-    "kickoff": "2026-12-18T20:45:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.00"
-  },
-  {
-    "league": "Championship",
-    "match": "West Brom - Sheffield Utd",
-    "kickoff": "2026-12-18T21:00:00+01:00",
+    "league": "Premier League",
+    "match": "Leeds - Fulham",
+    "kickoff": "2026-12-19T16:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.05"
   },
   {
-    "league": "J1 League",
-    "match": "Avispa Fukuoka - Shimizu S-pulse",
-    "kickoff": "2026-12-19T06:30:00+01:00",
+    "league": "Championship",
+    "match": "Derby - Lincoln",
+    "kickoff": "2026-12-19T16:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.50"
+    "odds": "2.03"
   },
   {
-    "league": "J1 League",
-    "match": "Kashima - Tokyo Verdy",
-    "kickoff": "2026-12-19T07:00:00+01:00",
+    "league": "Championship",
+    "match": "Wrexham - QPR",
+    "kickoff": "2026-12-19T16:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.95"
+    "odds": "2.14"
   },
   {
-    "league": "J1 League",
-    "match": "Kyoto Sanga - Fagiano Okayama",
-    "kickoff": "2026-12-19T05:00:00+01:00",
+    "league": "Ligat Ha'al",
+    "match": "Maccabi Petah Tikva - Bnei Sakhnin",
+    "kickoff": "2026-12-19T17:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.21"
+  },
+  {
+    "league": "Segunda División",
+    "match": "Burgos - Girona",
+    "kickoff": "2026-12-19T18:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.00"
+  },
+  {
+    "league": "Segunda División",
+    "match": "Sabadell - Las Palmas",
+    "kickoff": "2026-12-19T14:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.96"
+  },
+  {
+    "league": "La Liga",
+    "match": "Valencia - Espanyol",
+    "kickoff": "2026-12-19T16:15:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.10"
+  },
+  {
+    "league": "Segunda Liga",
+    "match": "Amarante - Chaves",
+    "kickoff": "2026-12-19T15:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.21"
+  },
+  {
+    "league": "Serie B",
+    "match": "Empoli - Sampdoria",
+    "kickoff": "2026-12-19T17:15:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.99"
+  },
+  {
+    "league": "Serie B",
+    "match": "Vicenza Virtus - Sudtirol",
+    "kickoff": "2026-12-19T15:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.02"
+  },
+  {
+    "league": "Super League 1",
+    "match": "Kifisia - Atromitos",
+    "kickoff": "2026-12-19T19:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.99"
+  },
+  {
+    "league": "Super League 1",
+    "match": "Volos NFC - Levadiakos",
+    "kickoff": "2026-12-19T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.19"
+  },
+  {
+    "league": "Primeira Liga",
+    "match": "Alverca - GIL Vicente",
+    "kickoff": "2026-12-19T19:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.19"
+  },
+  {
+    "league": "Primeira Liga",
+    "match": "Arouca - Casa Pia",
+    "kickoff": "2026-12-19T21:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.15"
   }
 ]

@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1563345,
+    "fixtureId": 1563346,
     "league": "Championship",
-    "match": "West Brom - Sheffield Utd",
-    "kickoff": "2026-12-18T21:00:00+01:00",
+    "match": "Wrexham - QPR",
+    "kickoff": "2026-12-19T16:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.05",
+    "odds": "2.14",
     "group": 1
   },
   {
-    "fixtureId": 1551932,
-    "league": "Eerste Divisie",
-    "match": "MVV - FC OSS",
-    "kickoff": "2026-12-18T20:00:00+01:00",
-    "tip": "Home win",
-    "odds": "2.15",
-    "group": 1
-  },
-  {
-    "fixtureId": 1555577,
-    "league": "Ligat Ha'al",
-    "match": "Hapoel Katamon - Hapoel Petah Tikva",
-    "kickoff": "2026-12-18T13:00:00+01:00",
-    "tip": "Home win",
-    "odds": "2.07",
-    "group": 2
-  },
-  {
-    "fixtureId": 1556196,
-    "league": "J1 League",
-    "match": "Kyoto Sanga - Fagiano Okayama",
-    "kickoff": "2026-12-19T05:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.10",
-    "group": 2
-  },
-  {
-    "fixtureId": 1564467,
-    "league": "League One",
-    "match": "Cambridge United - Stevenage",
-    "kickoff": "2026-12-18T20:45:00+01:00",
+    "fixtureId": 1575572,
+    "league": "Primeira Liga",
+    "match": "Alverca - GIL Vicente",
+    "kickoff": "2026-12-19T19:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.19",
+    "group": 1
+  },
+  {
+    "fixtureId": 1552262,
+    "league": "Eredivisie",
+    "match": "Excelsior - AZ Alkmaar",
+    "kickoff": "2026-12-19T16:30:00+01:00",
+    "tip": "Away win",
+    "odds": "1.75",
+    "group": 2
+  },
+  {
+    "fixtureId": 1601664,
+    "league": "Serie B",
+    "match": "Benevento - Pisa",
+    "kickoff": "2026-12-19T15:00:00+01:00",
+    "tip": "Home win",
+    "odds": "2.25",
+    "group": 2
+  },
+  {
+    "fixtureId": 1555582,
+    "league": "Ligat Ha'al",
+    "match": "Maccabi Petah Tikva - Bnei Sakhnin",
+    "kickoff": "2026-12-19T17:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.21",
     "group": 3
   },
   {
-    "fixtureId": 1555102,
-    "league": "Challenge League",
-    "match": "FC Aarau - FC Winterthur",
-    "kickoff": "2026-12-18T20:15:00+01:00",
-    "tip": "Away win",
-    "odds": "1.78",
+    "fixtureId": 1550244,
+    "league": "Serie A",
+    "match": "Sassuolo - Parma",
+    "kickoff": "2026-12-19T15:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.85",
     "group": 3
   }
 ]

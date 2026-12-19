@@ -1,74 +1,74 @@
 [
   {
-    "fixtureId": 1550241,
-    "league": "Serie A",
-    "match": "Frosinone - Lazio",
-    "kickoff": "2026-12-18T18:30:00+01:00",
-    "tip": "Away win",
-    "odds": "2.10",
-    "group": 1
-  },
-  {
-    "fixtureId": 1555577,
-    "league": "Ligat Ha'al",
-    "match": "Hapoel Katamon - Hapoel Petah Tikva",
-    "kickoff": "2026-12-18T13:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.97",
-    "group": 1
-  },
-  {
-    "fixtureId": 1555235,
-    "league": "Liga Leumit",
-    "match": "Hapoel Acre - Kafr Qasim",
-    "kickoff": "2026-12-18T14:00:00+01:00",
+    "fixtureId": 1593389,
+    "league": "Super League 1",
+    "match": "Kifisia - Atromitos",
+    "kickoff": "2026-12-19T19:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "1.99",
-    "group": 2
+    "group": 1
   },
   {
-    "fixtureId": 1565337,
-    "league": "Liga I",
-    "match": "Farul Constanta - Arges Pitesti",
-    "kickoff": "2026-12-18T16:00:00+01:00",
+    "fixtureId": 1570502,
+    "league": "La Liga",
+    "match": "Valencia - Espanyol",
+    "kickoff": "2026-12-19T16:15:00+01:00",
     "tip": "Home win",
-    "odds": "2.00",
+    "odds": "2.18",
+    "group": 1
+  },
+  {
+    "fixtureId": 1563338,
+    "league": "Championship",
+    "match": "Derby - Lincoln",
+    "kickoff": "2026-12-19T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.03",
     "group": 2
   },
   {
-    "fixtureId": 1609178,
-    "league": "Serie C - Girone C",
-    "match": "SS Monopoli - AZ Picerno",
-    "kickoff": "2026-12-18T20:30:00+01:00",
+    "fixtureId": 1575573,
+    "league": "Primeira Liga",
+    "match": "Arouca - Casa Pia",
+    "kickoff": "2026-12-19T21:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.10",
-    "group": 3
+    "odds": "2.15",
+    "group": 2
   },
   {
-    "fixtureId": 1556194,
-    "league": "J1 League",
-    "match": "Kashima - Tokyo Verdy",
-    "kickoff": "2026-12-19T07:00:00+01:00",
+    "fixtureId": 1653674,
+    "league": "Coupe de France",
+    "match": "St-Pryvé St-Hilaire - Orleans",
+    "kickoff": "2026-12-19T15:30:00+01:00",
     "tip": "Over 2.5",
     "odds": "1.95",
     "group": 3
   },
   {
-    "fixtureId": 1555106,
-    "league": "Challenge League",
-    "match": "FC WIL 1900 - Stade Lausanne-Ouchy",
-    "kickoff": "2026-12-18T19:30:00+01:00",
+    "fixtureId": 1552269,
+    "league": "Eredivisie",
+    "match": "Utrecht - Heerenveen",
+    "kickoff": "2026-12-19T21:00:00+01:00",
     "tip": "Away win",
-    "odds": "2.15",
+    "odds": "2.20",
+    "group": 3
+  },
+  {
+    "fixtureId": 1647738,
+    "league": "CAF Confederation Cup",
+    "match": "Red Arrows - Singida Black Stars",
+    "kickoff": "2026-12-19T14:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.77",
     "group": 4
   },
   {
-    "fixtureId": 1576566,
-    "league": "Segunda Liga",
-    "match": "Academica - AVS",
-    "kickoff": "2026-12-18T21:15:00+01:00",
-    "tip": "Home win",
-    "odds": "1.75",
+    "fixtureId": 1570077,
+    "league": "Segunda División",
+    "match": "Real Sociedad II - Cordoba",
+    "kickoff": "2026-12-19T18:30:00+01:00",
+    "tip": "Away win",
+    "odds": "2.25",
     "group": 4
   }
 ]
