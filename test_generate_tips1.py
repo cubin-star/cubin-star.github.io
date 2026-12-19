@@ -51,6 +51,38 @@ def league(league_id, over, played=100):
     return {"league_id": league_id, "country": "C", "league": f"L{league_id}", "played": played, "over": over}
 
 
+def fx(fid, league_id, name, country, home, away, kickoff, status="NS", rnd="Regular Season - 1"):
+    """Zapas ve formatu API-Football /fixtures."""
+    return {"fixture": {"id": fid, "timestamp": int(kickoff.timestamp()), "status": {"short": status}},
+            "league": {"id": league_id, "name": name, "country": country, "round": rnd},
+            "teams": {"home": {"name": home}, "away": {"name": away}}}
+
+
+def pfo_tip(league_name, match, kickoff, odds="1.80"):
+    """Tip ve formatu tips.json (pfo.to_tip)."""
+    return {"league": league_name, "match": match, "kickoff": kickoff.astimezone(u.pfo.PRAGUE).isoformat(),
+            "tip": "Over 2.5", "odds": odds}
+
+
+def pfo_league(league_id):
+    return {"league_id": league_id, "league": f"L{league_id}", "country": "C", "match": "?"}
+
+
+K = NOW + timedelta(hours=6)
+NL_TIP = pfo_tip("Eerste Divisie", "MVV - FC Oss", K)
+EN_TIP = pfo_tip("National League", "Sutton Utd - Kidderminster Harriers", K + timedelta(hours=1))
+# Stejnojmenne souteze v ruznych zemich (realna league ID ze zebricku).
+SAME_NAME_FIXTURES = [
+    fx(1, 89, "Eerste Divisie", "Netherlands", "MVV", "FC Oss", K),
+    fx(2, 89, "Eerste Divisie", "Netherlands", "Jong PSV", "Helmond Sport", K),
+    fx(3, 568, "Eerste Divisie", "Suriname", "Inter Moengotapoe", "Robinhood", K),
+    fx(4, 43, "National League", "England", "Sutton Utd", "Kidderminster Harriers", K + timedelta(hours=1)),
+    fx(5, 588, "National League", "Myanmar", "Yangon United", "Shan United", K + timedelta(hours=1)),
+    fx(6, 43, "National League", "England", "Aldershot Town", "Boston United", K + timedelta(hours=2)),
+]
+SAME_NAME_IDS = {89, 568, 43, 588}
+
+
 class FormatTests(unittest.TestCase):
     def test_dumps_matches_original_bytes(self):
         self.assertEqual(u.dumps_tips(json.loads(ORIGINAL)).encode("utf-8"), ORIGINAL.encode("utf-8"))
@@ -141,6 +173,109 @@ class PfoDedupTests(unittest.TestCase):
         self.assertIsInstance(u.read_pfo_tips(ROOT / "tips.json"), list)
 
 
+class PfoLeagueTests(unittest.TestCase):
+    def ids(self, leagues):
+        return [(l["league_id"], l["country"]) for l in leagues]
+
+    def test_same_name_leagues_exist_in_ranking(self):
+        ranking = {l["league_id"]: (l["country"], l["league"]) for l in u.pfo.load_ranking()}
+        self.assertEqual(ranking[89], ("Netherlands", "Eerste Divisie"))
+        self.assertEqual(ranking[568], ("Suriname", "Eerste Divisie"))
+        self.assertEqual(ranking[43], ("England", "National League"))
+        self.assertEqual(ranking[588], ("Myanmar", "National League"))
+
+    def test_identifies_league_id_and_country_from_fixtures(self):
+        leagues = u.identify_pfo_leagues([NL_TIP, EN_TIP], SAME_NAME_FIXTURES, SAME_NAME_IDS)
+        self.assertEqual(self.ids(leagues), [(89, "Netherlands"), (43, "England")])
+
+    def test_same_name_league_in_other_country_stays(self):
+        by_league = u.pfo.filter_fixtures(SAME_NAME_FIXTURES, SAME_NAME_IDS, NOW, {})
+        leagues = u.identify_pfo_leagues([NL_TIP, EN_TIP], SAME_NAME_FIXTURES, SAME_NAME_IDS)
+        stats = {}
+        u.exclude_pfo_matches(by_league, [NL_TIP, EN_TIP], stats, log=lambda *_: None)
+        u.exclude_pfo_leagues(by_league, leagues, stats, log=lambda *_: None)
+        self.assertEqual({k: [c["fixture_id"] for c in v] for k, v in by_league.items()}, {568: [3], 588: [5]})
+        self.assertEqual(stats, {"zapas je v tips.json (PFO)": 2, "soutez je v tips.json (PFO)": 2})
+
+    def test_all_matches_of_pfo_league_excluded_even_other_teams(self):
+        by_league = {1: [cand(11, 1, "Jong PSV", "Helmond Sport"), cand(12, 1, "Den Bosch", "Emmen", 3),
+                         cand(13, 1, "Roda JC", "Vitesse", 20)],
+                     2: [cand(21, 2, "X", "Y")]}
+        stats, logs = {}, []
+        self.assertEqual(u.exclude_pfo_leagues(by_league, [pfo_league(1)], stats, log=logs.append), 3)
+        self.assertEqual(list(by_league), [2])
+        self.assertEqual(stats["soutez je v tips.json (PFO)"], 3)
+        self.assertEqual(len(logs), 3)
+        self.assertEqual(u.exclude_pfo_leagues(by_league, [], {}, log=lambda *_: None), 0)
+        self.assertEqual(list(by_league), [2])
+
+    def test_formatting_differences_need_same_kickoff(self):
+        fuzzy = [fx(1, 89, "Eerste Divisie", "Netherlands", "MVV Maastricht", "TOP Oss", K)]
+        self.assertEqual(self.ids(u.identify_pfo_leagues([NL_TIP], fuzzy, {89})), [(89, "Netherlands")])
+        later = [fx(1, 89, "Eerste Divisie", "Netherlands", "MVV Maastricht", "TOP Oss", K + timedelta(hours=2))]
+        with self.assertRaises(ValueError):
+            u.identify_pfo_league(NL_TIP, later)
+
+    def test_exact_names_win_over_formatting_match(self):
+        fixtures = [fx(1, 89, "Eerste Divisie", "Netherlands", "MVV", "FC Oss", K + timedelta(minutes=30)),
+                    fx(2, 568, "eerste  divisie", "Suriname", "MVV Maastricht", "TOP Oss", K)]
+        self.assertEqual(u.identify_pfo_league(NL_TIP, fixtures)["league_id"], 89)
+
+    def test_league_name_must_match(self):
+        other = [fx(1, 90, "KNVB Beker", "Netherlands", "MVV", "FC Oss", K)]
+        with self.assertRaises(ValueError):
+            u.identify_pfo_league(NL_TIP, other)
+
+    def test_ambiguous_league_raises(self):
+        both = [fx(1, 89, "Eerste Divisie", "Netherlands", "MVV", "FC Oss", K),
+                fx(9, 568, "Eerste Divisie", "Suriname", "MVV", "FC Oss", K)]
+        with self.assertRaisesRegex(ValueError, "vice soutezi"):
+            u.identify_pfo_league(NL_TIP, both)
+        fuzzy_both = [fx(1, 89, "Eerste Divisie", "Netherlands", "MVV Maastricht", "TOP Oss", K),
+                      fx(9, 568, "Eerste Divisie", "Suriname", "M.V.V.", "Oss", K)]
+        with self.assertRaisesRegex(ValueError, "vice soutezi"):
+            u.identify_pfo_league(NL_TIP, fuzzy_both)
+
+    def test_missing_fixture_raises(self):
+        with self.assertRaisesRegex(ValueError, "zapas nenalezen"):
+            u.identify_pfo_leagues([NL_TIP], [], SAME_NAME_IDS)
+        with self.assertRaisesRegex(ValueError, "zapas nenalezen"):
+            u.identify_pfo_leagues([NL_TIP, EN_TIP], SAME_NAME_FIXTURES[:3], SAME_NAME_IDS)
+
+    def test_league_outside_ranking_raises(self):
+        with self.assertRaisesRegex(ValueError, "neni v zebricku"):
+            u.identify_pfo_leagues([NL_TIP], SAME_NAME_FIXTURES, {568, 43, 588})
+
+    def test_no_pfo_tips(self):
+        self.assertEqual(u.identify_pfo_leagues([], SAME_NAME_FIXTURES, SAME_NAME_IDS), [])
+
+    def test_read_pfo_tips_requires_league_and_kickoff(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "tips.json"
+            for bad in [dict(NL_TIP, kickoff="2026-12-19T20:00:00"), dict(NL_TIP, kickoff="zitra"),
+                        dict(NL_TIP, league=""), {k: v for k, v in NL_TIP.items() if k != "kickoff"}]:
+                path.write_text(json.dumps([bad]), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    u.read_pfo_tips(path)
+
+    def test_pfo_kickoff_utc(self):
+        self.assertEqual(u.pfo_kickoff(PFO_TIPS[0]), datetime(2026, 12, 19, 19, 0, tzinfo=timezone.utc))
+        self.assertEqual(u.pfo_kickoff(NL_TIP), K)
+
+    def test_fetch_pfo_fixtures_only_uncovered_days(self):
+        calls = []
+
+        class Api:
+            def get(self, path, params):
+                calls.append((path, params))
+                return {"response": [fx(7, 89, "Eerste Divisie", "Netherlands", "A", "B", K)]}
+        old = pfo_tip("Eerste Divisie", "A - B", NOW - timedelta(days=2))
+        self.assertEqual(u.fetch_pfo_fixtures(Api(), [NL_TIP, EN_TIP], NOW), [])
+        self.assertEqual(calls, [])
+        self.assertEqual(len(u.fetch_pfo_fixtures(Api(), [NL_TIP, old], NOW)), 1)
+        self.assertEqual(calls, [("fixtures", {"date": "2026-12-17", "timezone": "UTC"})])
+
+
 class SelectionTests(unittest.TestCase):
     def test_pfo_rules_three_picks_without_pfo_match(self):
         ranking = [league(1, 90), league(2, 80), league(3, 70), league(4, 60), league(5, 50)]
@@ -167,6 +302,46 @@ class SelectionTests(unittest.TestCase):
         tips = u.fmt(picks)
         self.assertEqual([t.get("locked", False) for t in tips], [False, False, True])
         self.assertEqual(tips[2]["Odds"], "1.75")
+
+    def test_no_pick_from_pfo_league_even_other_teams(self):
+        ranking = [league(1, 90), league(2, 80), league(3, 70), league(4, 60), league(5, 50)]
+        by_league = {
+            1: [cand(11, 1, "Jong PSV", "Helmond Sport", 2), cand(12, 1, "Den Bosch", "Emmen", 3)],
+            2: [cand(21, 2, "X", "Y", 2)],
+            3: [cand(31, 3, "Q", "R", 2)],
+            4: [cand(41, 4, "S", "T", 2), cand(42, 4, "S2", "T2", 3)],
+            5: [cand(51, 5, "U", "V", 2)],
+        }
+        calls = []
+
+        def fetch(fid):
+            calls.append(fid)
+            return u.pfo.over25_odds(odds_response("1.95", "1.95", "1.95"))
+
+        stats = {}
+        u.exclude_pfo_matches(by_league, PFO_TIPS, stats, log=lambda *_: None)
+        u.exclude_pfo_leagues(by_league, [pfo_league(1)], stats, log=lambda *_: None)
+        picks = u.pfo.select(ranking, by_league, fetch, stats, log=lambda *_: None)
+        self.assertEqual([p["fixture_id"] for p in picks], [21, 31, 41])
+        self.assertEqual(len({p["league_id"] for p in picks}), len(picks))  # max. 1 zapas ze souteze
+        self.assertFalse({11, 12} & set(calls))
+        self.assertEqual(stats["soutez je v tips.json (PFO)"], 2)
+
+    def test_too_few_matches_without_relaxation(self):
+        ranking = [league(1, 90), league(2, 80), league(3, 70)]
+        by_league = {
+            1: [cand(11, 1, "Jong PSV", "Helmond Sport", 2)],
+            2: [cand(21, 2, "X", "Y", 2), cand(22, 2, "Z", "W", 3)],
+            3: [cand(31, 3, "Q", "R", 2)],
+        }
+        odds = {11: ["1.85"] * 3, 21: ["1.85"] * 3, 22: ["1.80"] * 3, 31: ["2.10"] * 3}
+        u.exclude_pfo_leagues(by_league, [pfo_league(1)], {}, log=lambda *_: None)
+        picks = u.pfo.select(ranking, by_league, lambda fid: u.pfo.over25_odds(odds_response(*odds[fid])), {},
+                             log=lambda *_: None)
+        self.assertEqual([p["fixture_id"] for p in picks], [21])  # 2. zapas ze stejne souteze se nepridava
+        tips = u.fmt(picks)
+        self.assertEqual(len(tips), 1)
+        self.assertNotIn("locked", tips[0])
 
 
 def run(state="completed", conclusion="success", created="2026-12-19T06:41:00Z", rid=1, event="schedule"):
@@ -239,28 +414,27 @@ class MainTests(unittest.TestCase):
         self.fotbal = d / "fotbal.json"
         self.fotbal.write_text(ORIGINAL, encoding="utf-8")
         self.tips = d / "tips.json"
-        self.tips.write_text(json.dumps(PFO_TIPS, indent=2), encoding="utf-8")
         self.calls = []
         self.now = datetime.now(timezone.utc)
+        self.k = datetime.fromtimestamp(int((self.now + timedelta(hours=6)).timestamp()), timezone.utc)
+        self.ids = [l["league_id"] for l in u.pfo.load_ranking()[:5]]
+        # Tip PFO v soutezi ids[0]; v /fixtures je zapsan odlisne (M.V.V. - Oss).
+        self.write_pfo([pfo_tip("L0", "MVV - FC OSS", self.k)])
 
     def tearDown(self):
         self.dir.cleanup()
 
-    def fake_api(self, fail=False):
+    def write_pfo(self, tips):
+        self.tips.write_text(json.dumps(tips, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    def default_fixtures(self):
+        return [fx(1, self.ids[0], "L0", "Spain", "M.V.V.", "Oss", self.k)] + [
+            fx(i + 2, lid, f"L{i}", "Spain", f"Home{i}", f"Away{i}", self.k) for i, lid in enumerate(self.ids)]
+
+    def fake_api(self, fail=False, fixtures=None, odds=None):
         test = self
-        ranking = u.pfo.load_ranking()
-        ids = [l["league_id"] for l in ranking[:5]]
-        k = self.now + timedelta(hours=6)
-        fixtures = [
-            {"fixture": {"id": 1, "timestamp": int(k.timestamp()), "status": {"short": "NS"}},
-             "league": {"id": ids[0], "name": "A", "country": "Spain", "round": "Regular Season - 1"},
-             "teams": {"home": {"name": "M.V.V."}, "away": {"name": "Oss"}}},
-        ] + [
-            {"fixture": {"id": i + 2, "timestamp": int(k.timestamp()), "status": {"short": "NS"}},
-             "league": {"id": lid, "name": f"L{i}", "country": "Spain", "round": "Regular Season - 1"},
-             "teams": {"home": {"name": f"Home{i}"}, "away": {"name": f"Away{i}"}}}
-            for i, lid in enumerate(ids)
-        ]
+        fixtures = self.default_fixtures() if fixtures is None else fixtures
+        odds = odds or {}
 
         class FakeApi(u.pfo.Api):
             def get(self, path, params):
@@ -270,8 +444,11 @@ class MainTests(unittest.TestCase):
                     raise u.pfo.ApiError("HTTP 500 (po 3 pokusech)")
                 if path == "fixtures":
                     return {"response": fixtures}
-                return {"response": odds_response("1.80", "1.85", "1.90")}
+                return {"response": odds_response(*odds.get(params["fixture"], ("1.80", "1.85", "1.90")))}
         return FakeApi
+
+    def odds_calls(self):
+        return {params["fixture"] for path, params in self.calls if path == "odds"}
 
     def run_main(self, api, env=None, first_live=date(2000, 1, 1), argv=()):
         environ = {"API_FOOTBALL_KEY1": "test", "DRY_RUN": ""}
@@ -281,18 +458,59 @@ class MainTests(unittest.TestCase):
                 mock.patch.dict("os.environ", environ), mock.patch("builtins.print"):
             return u.main(list(argv))
 
+    def published(self):
+        return json.loads(self.fotbal.read_text(encoding="utf-8"))
+
     def test_end_to_end_offline(self):
         self.assertEqual(self.run_main(self.fake_api()), 0)
         raw = self.fotbal.read_text(encoding="utf-8")
         tips = json.loads(raw)
         self.assertEqual(len(tips), 3)
-        self.assertEqual([t["Match"] for t in tips], ["Home0 vs Away0", "Home1 vs Away1", "Home2 vs Away2"])
+        # Soutez L0 z tips.json je vyloucena cela - i zapas Home0 s jinymi tymy.
+        self.assertEqual([t["Match"] for t in tips], ["Home1 vs Away1", "Home2 vs Away2", "Home3 vs Away3"])
+        self.assertEqual([t["League"] for t in tips], ["L1", "L2", "L3"])
         self.assertEqual([list(t) for t in tips], [["League", "Match", "Tip", "Odds", "Date"]] * 2
                          + [["League", "Match", "Tip", "Odds", "Date", "locked"]])
         self.assertTrue(all(t["Tip"] == "Over 2.5" and t["Odds"] == "1.85" for t in tips))
         self.assertTrue(all(t["Date"].endswith("+00:00") for t in tips))
         self.assertEqual(raw, u.dumps_tips(tips))
-        self.assertNotIn(("odds", {"fixture": 1, "bet": 5}), self.calls)
+        self.assertFalse({1, 2} & self.odds_calls())  # zapas ani soutez z tips.json se neposuzuji
+
+    def test_empty_pfo_tips_excludes_nothing(self):
+        self.write_pfo([])
+        self.assertEqual(self.run_main(self.fake_api()), 0)
+        self.assertEqual([t["Match"] for t in self.published()], ["M.V.V. vs Oss", "Home1 vs Away1", "Home2 vs Away2"])
+
+    def test_same_name_league_in_other_country_is_allowed(self):
+        self.write_pfo([pfo_tip("Eerste Divisie", "MVV - FC Oss", self.k)])
+        fixtures = [fx(1, 89, "Eerste Divisie", "Netherlands", "MVV", "FC Oss", self.k),
+                    fx(2, 89, "Eerste Divisie", "Netherlands", "Jong PSV", "Helmond Sport", self.k),
+                    fx(3, 568, "Eerste Divisie", "Suriname", "Inter Moengotapoe", "Robinhood", self.k)]
+        self.assertEqual(self.run_main(self.fake_api(fixtures=fixtures)), 0)
+        self.assertEqual(self.published(), [{"League": "Eerste Divisie", "Match": "Inter Moengotapoe vs Robinhood",
+                                             "Tip": "Over 2.5", "Odds": "1.85", "Date": self.k.isoformat()}])
+        self.assertEqual(self.odds_calls(), {3})
+
+    def test_insufficient_matches_publishes_only_available(self):
+        # ids[0]: vyborny kurz, ale soutez z tips.json; ostatni souteze kurzove nevyhovuji.
+        odds = {2: ["1.95"] * 3, 3: ["1.80"] * 3, 4: ["2.10"] * 3, 5: ["1.60"] * 3, 6: ["1.90", "1.90"]}
+        self.assertEqual(self.run_main(self.fake_api(odds=odds)), 0)
+        tips = self.published()
+        self.assertEqual([t["Match"] for t in tips], ["Home1 vs Away1"])
+        self.assertNotIn("locked", tips[0])
+        self.assertFalse({1, 2} & self.odds_calls())
+
+    def test_unidentified_pfo_league_blocks_publication(self):
+        self.write_pfo([pfo_tip("L0", "Sutton Utd - Kidderminster Harriers", self.k)])
+        self.assertEqual(self.run_main(self.fake_api()), 1)
+        self.assertEqual(self.fotbal.read_text(encoding="utf-8"), ORIGINAL)
+        self.assertEqual(self.odds_calls(), set())
+
+    def test_ambiguous_pfo_league_blocks_publication(self):
+        fixtures = self.default_fixtures() + [fx(99, self.ids[1], "L0", "Chile", "MVV Maastricht", "TOP Oss", self.k)]
+        self.assertEqual(self.run_main(self.fake_api(fixtures=fixtures)), 1)
+        self.assertEqual(self.fotbal.read_text(encoding="utf-8"), ORIGINAL)
+        self.assertEqual(self.odds_calls(), set())
 
     def test_not_live_before_first_date(self):
         tomorrow = (self.now + timedelta(days=1)).date()

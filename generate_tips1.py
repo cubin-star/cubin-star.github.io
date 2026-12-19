@@ -1,5 +1,5 @@
 """
-Ultimate Football Overs - Daily Tip Generator v20
+Ultimate Football Overs - Daily Tip Generator v21
 
 Vyber zapasu je prevzaty z Profi Football Overs: pouzivaji se primo funkce
 pfo/generate_tips.py a stejny zebricek pfo/league_ranking.json (527 soutezi).
@@ -13,6 +13,12 @@ pfo/generate_tips.py a stejny zebricek pfo/league_ranking.json (527 soutezi).
 Navic: nikdy se nevybere zapas, ktery je v tips.json (Profi Football Overs). Porovnava se
 podle normalizovanych nazvu tymu (diakritika, velikost pismen, interpunkce, zkratky typu
 Utd/United), takze odlisne formatovani nazvu duplicitu nepropusti.
+Navic: nikdy se nevybere zadny zapas ze souteze, ktera je v tips.json (ani s jinymi tymy).
+tips.json neobsahuje league ID ani zemi, proto se soutez kazdeho tipu PFO urci z aktualnich
+/fixtures: zapas se stejnym nazvem souteze a presne stejnymi tymy (PFO je zapisuje primo z API),
+jinak normalizovana shoda obou tymu pri shodnem vykopu -> API league ID. Vylucuje se podle
+league ID, takze stejnojmenna soutez v jine zemi (napr. Premier League) zustava povolena.
+Pokud soutez tipu PFO nelze urcit jednoznacne, jde o technickou chybu (vyber se nezverejni).
 
 Workflow .github/workflows/generate-tips.yml bezi v 07:00 UTC, az po PFO (06:30 UTC).
 Pred generovanim `--wait-pfo` overi uspesny dnesni ostry beh PFO; bez nej se novy vyber
@@ -101,6 +107,9 @@ def read_pfo_tips(path=None):
     for tip in data:
         if not isinstance(tip, dict) or not str(tip.get("match") or "").strip():
             raise ValueError(f"tips.json obsahuje neplatny tip: {tip!r}")
+        if not str(tip.get("league") or "").strip():
+            raise ValueError(f"tips.json obsahuje tip bez souteze: {tip!r}")
+        pfo_kickoff(tip)
     return data
 
 
@@ -136,6 +145,85 @@ def exclude_pfo_matches(by_league, pfo_tips, stats, log=print):
         else:
             del by_league[league_id]
     stats["zapas je v tips.json (PFO)"] = removed
+    return removed
+
+
+# ===== VYRAZENI SOUTEZI Z tips.json (PFO) =====
+
+def pfo_kickoff(tip):
+    """Vykop tipu PFO v UTC (tips.json: ISO 8601 s casovou zonou Europe/Prague)."""
+    kickoff = datetime.fromisoformat(str(tip.get("kickoff") or ""))
+    if kickoff.tzinfo is None:
+        raise ValueError(f"tips.json obsahuje vykop bez casove zony: {tip.get('kickoff')!r}")
+    return kickoff.astimezone(timezone.utc)
+
+
+def fetch_pfo_fixtures(api, pfo_tips, now):
+    """/fixtures pro dny vykopu tipu PFO, ktere nepokryva pfo.fetch_fixtures (dny spusteni a spusteni + 24 h)."""
+    covered = {now.date(), (now + pfo.WINDOW).date()}
+    fixtures = []
+    for day in sorted({pfo_kickoff(t).date() for t in pfo_tips} - covered):
+        fixtures += api.get("fixtures", {"date": day.isoformat(), "timezone": "UTC"}).get("response") or []
+    return fixtures
+
+
+def _league_name(name):
+    return " ".join(str(name or "").split()).casefold()
+
+
+def identify_pfo_league(tip, fixtures):
+    """Urci soutez tipu PFO (API league ID a zeme) podle aktualnich /fixtures.
+    Hleda se zapas se stejnym nazvem souteze a presne stejnymi tymy, jinak se stejnym nazvem souteze,
+    stejnym vykopem a normalizovanou shodou obou tymu. Samotny nazev souteze nestaci (stejnojmenne
+    souteze v ruznych zemich) - league ID se vzdy prevezme z nalezeneho zapasu.
+    Zadny nebo nejednoznacny vysledek -> ValueError (soutez nelze spolehlive urcit)."""
+    name = _league_name(tip["league"])
+    match = str(tip["match"]).strip()
+    kickoff = int(pfo_kickoff(tip).timestamp())
+    teams = pfo_teams(tip)
+    exact, similar = {}, {}
+    for f in fixtures:
+        league = f.get("league") or {}
+        if league.get("id") is None or _league_name(league.get("name")) != name:
+            continue
+        home, away = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
+        if f"{home} - {away}" == match:
+            exact[f["fixture"]["id"]] = f
+        elif (f["fixture"].get("timestamp") == kickoff and len(teams) == 2
+              and same_team(home, teams[0]) and same_team(away, teams[1])):
+            similar[f["fixture"]["id"]] = f
+    found = list((exact or similar).values())
+    ids = sorted({f["league"]["id"] for f in found})
+    if len(ids) != 1:
+        problem = f"vice soutezi (league ID {ids})" if ids else "zapas nenalezen"
+        raise ValueError(f"soutez tipu PFO '{match}' ({tip['league']}, {tip['kickoff']}) nelze "
+                         f"jednoznacne urcit z /fixtures: {problem}")
+    league = found[0]["league"]
+    return {"league_id": league["id"], "league": league.get("name", ""), "country": league.get("country", ""),
+            "match": match}
+
+
+def identify_pfo_leagues(pfo_tips, fixtures, ranking_ids):
+    """Souteze vsech tipu PFO. PFO vybira jen ze zebricku - soutez mimo nej znamena chybne urceni."""
+    leagues = []
+    for tip in pfo_tips:
+        league = identify_pfo_league(tip, fixtures)
+        if league["league_id"] not in ranking_ids:
+            raise ValueError(f"soutez tipu PFO '{league['match']}' ({league['country']} / {league['league']}, "
+                             f"ID {league['league_id']}) neni v zebricku")
+        leagues.append(league)
+    return leagues
+
+
+def exclude_pfo_leagues(by_league, pfo_leagues, stats, log=print):
+    """Odstrani z kandidatu vsechny zapasy ze soutezi tipu PFO (podle league ID, i s jinymi tymy)."""
+    removed = 0
+    for league in pfo_leagues:
+        for c in by_league.pop(league["league_id"], []):
+            removed += 1
+            log(f"    Vyrazeno (soutez je v tips.json PFO): {c['home']} - {c['away']} "
+                f"({c['country']} / {c['league']}, ID {c['league_id']})")
+    stats["soutez je v tips.json (PFO)"] = removed
     return removed
 
 
@@ -243,9 +331,9 @@ def main(argv=None):
 
     dry_run = args.dry_run or os.environ.get("DRY_RUN") == "1"
     now = datetime.now(timezone.utc).replace(microsecond=0)
-    print(f"== generate_tips1 v20 (pravidla PFO) == spusteni {now:%Y-%m-%d %H:%M:%S} UTC | "
+    print(f"== generate_tips1 v21 (pravidla PFO) == spusteni {now:%Y-%m-%d %H:%M:%S} UTC | "
           f"okno do {now + pfo.WINDOW:%Y-%m-%d %H:%M} UTC | {pfo.TIP} | median {pfo.MIN_ODDS}-{pfo.MAX_ODDS}, "
-          f"min. {pfo.MIN_BOOKMAKERS} bookmakeri | {NUM_TIPS} tipy bez zapasu z tips.json"
+          f"min. {pfo.MIN_BOOKMAKERS} bookmakeri | {NUM_TIPS} tipy bez zapasu a soutezi z tips.json"
           f"{' | DRY-RUN' if dry_run else ''}")
     if not dry_run and now.date() < FIRST_LIVE_DATE:
         print(f"Novy algoritmus se ostre spousti az od {FIRST_LIVE_DATE:%d.%m.%Y} - fotbal.json se nemeni.")
@@ -262,8 +350,14 @@ def main(argv=None):
         ranking = pfo.load_ranking()
         print(f"Zebricek: {len(ranking)} soutezi")
         fixtures = pfo.fetch_fixtures(api, now)
+        pfo_leagues = identify_pfo_leagues(pfo_tips, fixtures + fetch_pfo_fixtures(api, pfo_tips, now),
+                                           {l["league_id"] for l in ranking})
+        pfo_league_ids = {l["league_id"] for l in pfo_leagues}
+        print("Souteze z tips.json (PFO), vyrazuji se cele: " + ("; ".join(
+            f"{l['country']} / {l['league']} (ID {l['league_id']})" for l in pfo_leagues) or "-"))
         by_league = pfo.filter_fixtures(fixtures, {l["league_id"] for l in ranking}, now, stats)
         exclude_pfo_matches(by_league, pfo_tips, stats)
+        exclude_pfo_leagues(by_league, pfo_leagues, stats)
         print(f"Zapasy z /fixtures: {len(fixtures)} | soutezi s kandidaty: {len(by_league)}\n")
         picks = pfo.select(ranking, by_league,
                            lambda fid: pfo.over25_odds(api.get("odds", {"fixture": fid, "bet": pfo.BET_ID})
@@ -271,6 +365,8 @@ def main(argv=None):
                            stats)
         if any(is_pfo_match(p, pfo_tips) for p in picks):
             raise RuntimeError("vyber obsahuje zapas z tips.json")
+        if any(p["league_id"] in pfo_league_ids for p in picks):
+            raise RuntimeError("vyber obsahuje soutez z tips.json")
     except Exception as e:
         print(f"\nTECHNICKA CHYBA: {type(e).__name__}: {e}")
         print("Novy vyber se nezverejni, fotbal.json zustava beze zmeny.")
