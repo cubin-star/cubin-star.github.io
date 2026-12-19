@@ -10,7 +10,7 @@ import { join } from 'path';
 
 export const ACCA = Object.freeze({
     count: 6,
-    minOddsMilli: 1950,          // 1.95 vcetne, porovnava se median PRED zaokrouhlenim
+    minOddsMilli: 1850,          // 1.85 vcetne, porovnava se median PRED zaokrouhlenim (jen smiseny mobilni ACCA)
     maxOddsMilli: 2600,          // 2.60 vcetne
     minBookmakers: 3,
     maxPerCountry: 2,
@@ -138,7 +138,7 @@ export function evaluateOdds(odds) {
     const cents = Math.floor((median2 + 10) / 20);                       // ROUND_HALF_UP na 0.01
     const base = { bookmakers: n, median2, median, odds: (cents / 100).toFixed(2) };
     if (n < ACCA.minBookmakers) return { ...base, ok: false, reason: 'mene nez ' + ACCA.minBookmakers + ' bookmakeri' };
-    if (median2 < 2 * ACCA.minOddsMilli) return { ...base, ok: false, reason: 'median < 1.95' };
+    if (median2 < 2 * ACCA.minOddsMilli) return { ...base, ok: false, reason: 'median < 1.85' };
     if (median2 > 2 * ACCA.maxOddsMilli) return { ...base, ok: false, reason: 'median > 2.60' };
     return { ...base, ok: true, reason: 'vyhovuje' };
 }
@@ -237,7 +237,7 @@ export function assertMixedHot(output) {
         if (output.some(m => !Number.isInteger(m.fixtureId) || m.fixtureId <= 0)) errors.push('neplatne fixtureId');
         if (new Set(output.map((m, i) => sports[i] + ':' + m.fixtureId)).size !== output.length) errors.push('duplicitni zapas (sport+ID)');
         if (new Set(output.map(m => m.league)).size !== output.length) errors.push('vice zapasu z jedne souteze');
-        if (output.some(m => typeof m.odds !== 'string' || !(parseFloat(m.odds) >= ACCA.minOddsMilli / 1000 && parseFloat(m.odds) <= ACCA.maxOddsMilli / 1000))) errors.push('kurz mimo 1.95-2.60');
+        if (output.some(m => typeof m.odds !== 'string' || !(parseFloat(m.odds) >= ACCA.minOddsMilli / 1000 && parseFloat(m.odds) <= ACCA.maxOddsMilli / 1000))) errors.push('kurz mimo 1.85-2.60');
         if (output.some(m => typeof m.kickoff !== 'string' || !ISO_TZ_RE.test(m.kickoff))) errors.push('neplatny kickoff');
         if (output.some(m => !m.match || !String(m.match).includes(' - '))) errors.push('neplatny match');
         for (let g = 1; g <= ACCA.count / 2; g++) { const n = output.filter(m => m.group === g).length; if (n !== 2) errors.push('skupina ' + g + ' ma ' + n + ' zapasu'); }

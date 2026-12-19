@@ -28,7 +28,7 @@ const GOOD = [2.10, 2.10, 2.10];
 // --- trhy a parametry
 ok(SPORTS.football.bet === 5 && SPORTS.football.tip === 'Over 2.5', 'trh: fotbal bet 5 Over 2.5');
 ok(SPORTS.hockey.bet === 52 && SPORTS.hockey.tip === 'Over 5.5', 'trh: hokej bet 52 (Over/Under Reg Time) Over 5.5');
-ok(ACCA.count === 6 && ACCA.minOddsMilli === 1950 && ACCA.maxOddsMilli === 2600 && ACCA.minBookmakers === 3 && ACCA.maxPerCountry === 2 && ACCA.minPlayed === 30, 'parametry ACCA: 6 zapasu, 1.95-2.60, 3 bookmakeri, max 2 ze zeme, min 30 zapasu');
+ok(ACCA.count === 6 && ACCA.minOddsMilli === 1850 && ACCA.maxOddsMilli === 2600 && ACCA.minBookmakers === 3 && ACCA.maxPerCountry === 2 && ACCA.minPlayed === 30, 'parametry ACCA: 6 zapasu, 1.85-2.60, 3 bookmakeri, max 2 ze zeme, min 30 zapasu');
 ok(ACCA.windowMs === 24 * 3600e3, 'okno 24 h');
 ok(1000 / ACCA.minIntervalMs <= 4 && 60000 / ACCA.minIntervalMs <= 240, 'API: max 4 req/s a 240 req/min');
 
@@ -105,12 +105,48 @@ ok(1000 / ACCA.minIntervalMs <= 4 && 60000 / ACCA.minIntervalMs <= 240, 'API: ma
     ok(bookmakerOdds(r, 4, 'Over 5.5').get(2) === 3000 && bookmakerOdds(r, 52, 'Over 2.5').size === 0, 'kurz: jiny bet/tip se nemicha');
     const ev = a => evaluateOdds(new Map(a.map((o, i) => [i, parseOddMilli(String(o))])));
     ok(!ev([2.1, 2.1]).ok && /3 bookmakeri/.test(ev([2.1, 2.1]).reason), 'kurz: min. 3 bookmakeri');
-    ok(ev([1.95, 1.95, 1.95]).ok && ev([2.60, 2.60, 2.60]).ok, 'pasmo: hranice 1.95 a 2.60 vcetne');
-    ok(!ev([1.94, 1.95, 1.949]).ok && !ev([2.61, 2.60, 2.601]).ok, 'pasmo: tesne mimo');
-    ok(ev([1.94, 1.96, 1.90, 2.30]).median === 1.95 && ev([1.94, 1.96, 1.90, 2.30]).ok, 'median: sudy pocet = prumer prostrednich (1.95 projde)');
-    ok(!ev([1.945, 1.95, 1.90, 2.30]).ok && ev([1.945, 1.95, 1.90, 2.30]).odds === '1.95', 'median: 1.9475 se NEzaokrouhli do pasma');
+    ok(ev([1.85, 1.85, 1.85]).ok && ev([2.60, 2.60, 2.60]).ok, 'pasmo: hranice 1.85 a 2.60 vcetne');
+    ok(!ev([1.84, 1.85, 1.849]).ok && !ev([2.61, 2.60, 2.601]).ok, 'pasmo: tesne mimo');
+    ok(ev([1.84, 1.86, 1.80, 2.30]).median === 1.85 && ev([1.84, 1.86, 1.80, 2.30]).ok, 'median: sudy pocet = prumer prostrednich (1.85 projde)');
+    ok(!ev([1.845, 1.85, 1.80, 2.30]).ok && ev([1.845, 1.85, 1.80, 2.30]).odds === '1.85', 'median: 1.8475 se NEzaokrouhli do pasma');
     ok(!ev([2.60, 2.605, 2.70, 2.00]).ok && ev([2.60, 2.605, 2.70, 2.00]).odds === '2.60', 'median: 2.6025 je mimo pasmo i kdyz zaokrouhleny 2.60');
     ok(ev([1.95, 1.96, 1.90, 2.30]).odds === '1.96' && ev([2.0, 2.2, 2.1]).odds === '2.10', 'median: zaokrouhleni ROUND_HALF_UP na 0.01');
+}
+
+// --- hranice pasma 1.85-2.60 pro oba sporty (fotbal Over 2.5 bet 5, hokej Over 5.5 REG60 bet 52), median pred zaokrouhlenim
+{
+    // presny median v tisicinach (API kurzy maji 2-3 desetinna mista, median 1.8499 / 2.6001 tak lze zadat jen primo)
+    const exact = v => evaluateOdds(new Map([[1, v], [2, v], [3, v]]));
+    for (const sport of ['football', 'hockey']) {
+        const sp = SPORTS[sport];
+        const q = odds => evaluateOdds(bookmakerOdds(resp(sp.bet, sp.tip, odds), sp.bet, sp.tip));
+        const L = 'hranice ' + sport + ' ' + sp.tip + ': ';
+        const lo = exact(1849.9), hi = exact(2600.1);
+        ok(!lo.ok && lo.reason === 'median < 1.85' && lo.median === 1.8499 && lo.odds === '1.85', L + '1.8499 neprojde (zaokrouhleny 1.85 nerozhoduje)');
+        ok(!hi.ok && hi.reason === 'median > 2.60' && hi.median === 2.6001 && hi.odds === '2.60', L + '2.6001 neprojde (zaokrouhleny 2.60 nerozhoduje)');
+        ok(!q([1.849, 1.850, 1.849, 1.850]).ok && q([1.849, 1.850, 1.849, 1.850]).median === 1.8495, L + 'kurzy bookmakeru s medianem 1.8495 neprojdou');
+        ok(!q([2.600, 2.601, 2.600, 2.601]).ok && q([2.600, 2.601, 2.600, 2.601]).median === 2.6005, L + 'kurzy bookmakeru s medianem 2.6005 neprojdou');
+        ok(!q([1.84, 1.84, 1.84]).ok && !q([2.61, 2.61, 2.61]).ok, L + '1.84 a 2.61 neprojdou');
+        for (const [odds, med] of [[[1.85, 1.85, 1.85], 1.85], [[1.84, 1.86, 1.80, 2.30], 1.85], [[1.90, 1.90, 1.90], 1.90], [[2.60, 2.60, 2.60], 2.60], [[2.59, 2.61, 2.00, 2.70], 2.60]]) {
+            const r = q(odds);
+            ok(r.ok && r.reason === 'vyhovuje' && r.median === med && r.odds === med.toFixed(2), L + med.toFixed(2) + ' projde (' + odds.join('/') + ')');
+        }
+        ok(exact(1850).ok && exact(1900).ok && exact(2600).ok, L + 'presne 1.85, 1.90 a 2.60 projdou');
+        ok(q([1.94, 1.94, 1.94]).ok && q([1.86, 1.86, 1.86]).ok, L + 'pasmo 1.85-1.95 nove povoleno');
+    }
+    // cely vyber: v kazdem sportu projdou jen souteze s medianem 1.85, 1.90 a 2.60
+    const band = { 1: [1.849, 1.850, 1.849, 1.850], 2: [1.85, 1.85, 1.85], 3: [1.90, 1.90, 1.90], 4: [2.60, 2.60, 2.60], 5: [2.600, 2.601, 2.600, 2.601] };
+    const ranking = [], fixtures = [], oddsBy = {};
+    for (const [sport, base] of [['football', 100], ['hockey', 200]])
+        for (const k of [1, 2, 3, 4, 5]) {
+            ranking.push(R(sport, base + k, 90 - k - (sport === 'hockey' ? 0.5 : 0), 100));
+            fixtures.push(fx(sport, base + k, base + k));
+            oddsBy[sport + ':' + (base + k)] = band[k];
+        }
+    const res = await run(ranking, fixtures, oddsBy);
+    ok(res.ok && res.picks.length === 6, 'hranice vyber: 6 zapasu (3 fotbal + 3 hokej)');
+    ok(res.picks.map(p => p.sport + ':' + p.leagueId + '=' + p.odds).sort().join() === 'football:102=1.85,football:103=1.90,football:104=2.60,hockey:202=1.85,hockey:203=1.90,hockey:204=2.60', 'hranice vyber: 1.85/1.90/2.60 vybrany, 1.8495 a 2.6005 vyrazeny v obou sportech');
+    ok(res.picks.every(p => p.tip === SPORTS[p.sport].tip), 'hranice vyber: spravny tip sportu');
 }
 
 // --- vyber: poradi soutezi, 1 zapas ze souteze, nejvyssi median, shoda -> drivejsi vykop
@@ -165,7 +201,7 @@ ok(1000 / ACCA.minIntervalMs <= 4 && 60000 / ACCA.minIntervalMs <= 240, 'API: ma
 {
     const ranking = Array.from({ length: 8 }, (_, i) => R(i % 2 ? 'hockey' : 'football', i + 1, 80 - i, 100));
     const fixtures = ranking.map((l, i) => fx(l.sport, 100 + i, l.leagueId));
-    const odds = Object.fromEntries(fixtures.map((f, i) => [f.sport + ':' + f.id, i < 5 ? GOOD : (i === 5 ? [2.1, 2.1] : [1.90, 1.90, 1.90])]));
+    const odds = Object.fromEntries(fixtures.map((f, i) => [f.sport + ':' + f.id, i < 5 ? GOOD : (i === 5 ? [2.1, 2.1] : [1.84, 1.84, 1.84])]));
     const res = await run(ranking, fixtures, odds);
     ok(!res.ok && res.picks.length === 5, 'nedostatek: 5/6 -> ok=false, kurz/bookmakeri se neuvolni');
 }
@@ -211,7 +247,8 @@ ok(1000 / ACCA.minIntervalMs <= 4 && 60000 / ACCA.minIntervalMs <= 240, 'API: ma
     throws(() => assertMixedHot(mut(0, { league: 'Germany - Bundesliga' })), 'validace: chybi prefix sportu');
     throws(() => assertMixedHot(mut(2, { fixtureId: 1, league: 'FOOTBALL | X \u2013 Y' })), 'validace: duplicitni fotbalove ID');
     throws(() => assertMixedHot(mut(2, { league: base[0].league })), 'validace: dva zapasy z jedne souteze');
-    throws(() => assertMixedHot(mut(2, { odds: '1.94' })), 'validace: kurz pod 1.95');
+    throws(() => assertMixedHot(mut(2, { odds: '1.84' })), 'validace: kurz pod 1.85');
+    assertMixedHot(mut(2, { odds: '1.85' })); assertMixedHot(mut(3, { odds: '1.90' })); assertMixedHot(mut(1, { odds: '2.60' })); pass++;
     throws(() => assertMixedHot(mut(2, { odds: '2.61' })), 'validace: kurz nad 2.60');
     throws(() => assertMixedHot(mut(2, { group: 1 })), 'validace: skupiny 3x2');
     throws(() => assertMixedHot(mut(2, { kickoff: '2026-12-19T20:00:00' })), 'validace: kickoff s casovou zonou');
