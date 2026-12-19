@@ -1,11 +1,11 @@
 [
   {
-    "league": "Championship",
-    "homeTeam": "Burnley",
-    "awayTeam": "Stoke City",
+    "league": "League Two",
+    "homeTeam": "Accrington ST",
+    "awayTeam": "Chesterfield",
     "tip": "Over 2.5",
     "odds": "",
-    "halftimeScore": "0:2",
+    "halftimeScore": "2:0",
     "liveOdds": "",
     "finalScore": "",
     "result": "",
@@ -13,12 +13,12 @@
     "kickoff": "2026-12-19T15:00:00.000Z",
     "resolvedAt": "",
     "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 2.28 | Shots: 17/12 | winXG: 1.50 | losingXG: 0.78 losingSOT: 3 | @HT | Pre O2.5: 1.85",
-    "apiFixtureId": 1563337,
-    "tipSource": "A+C",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.77 | Shots: 12/2 | winXG: 0.60 | losingXG: 0.17 losingSOT: 0 | @HT | Pre O2.5: 1.85",
+    "apiFixtureId": 1563911,
+    "tipSource": "A",
     "tipEvalA": true,
     "tipEvalB": false,
-    "tipEvalC": true
+    "tipEvalC": false
   },
   {
     "league": "Serie B",
