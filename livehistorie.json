@@ -1,8 +1,8 @@
 [
   {
     "league": "League Two",
-    "homeTeam": "Accrington ST",
-    "awayTeam": "Chesterfield",
+    "homeTeam": "Port Vale",
+    "awayTeam": "Rotherham",
     "tip": "Over 2.5",
     "odds": "",
     "halftimeScore": "2:0",
@@ -13,8 +13,8 @@
     "kickoff": "2026-12-19T15:00:00.000Z",
     "resolvedAt": "",
     "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.77 | Shots: 12/2 | winXG: 0.60 | losingXG: 0.17 losingSOT: 0 | @HT | Pre O2.5: 1.85",
-    "apiFixtureId": 1563911,
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.17 | Shots: 13/6 | winXG: 0.76 | losingXG: 0.41 losingSOT: 1 | @HT | Pre O2.5: 1.83",
+    "apiFixtureId": 1563918,
     "tipSource": "A",
     "tipEvalA": true,
     "tipEvalB": false,
