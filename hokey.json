@@ -1,16 +1,14 @@
 [
   {
-    "league": "SHL",
-    "match": "Linkoping vs Orebro",
+    "league": "Erste Liga",
+    "match": "Csikszereda vs DEAC",
     "tip": "Over 5.5",
-    "odds": "2.08",
-    "qualified15": true
+    "odds": "1.72"
   },
   {
-    "league": "National League",
-    "match": "Zug vs Langnau Tigers",
+    "league": "Swiss League",
+    "match": "Visp vs Chur",
     "tip": "Over 5.5",
-    "odds": "1.79",
-    "qualified15": true
+    "odds": "1.79"
   }
 ]
