@@ -15,24 +15,5 @@
         "odds": "1.78"
       }
     ]
-  },
-  {
-    "date": "2026-12-18T05:30:00Z",
-    "matches": [
-      {
-        "league": "Eerste Divisie",
-        "match": "MVV - FC OSS",
-        "tip": "Over 2.5",
-        "odds": "1.71",
-        "score": "1:6",
-        "result": "✓"
-      },
-      {
-        "league": "National League",
-        "match": "Sutton Utd - Kidderminster Harriers",
-        "tip": "Over 2.5",
-        "odds": "1.99"
-      }
-    ]
   }
 ]
