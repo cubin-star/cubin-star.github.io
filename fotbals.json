@@ -1,9 +1,16 @@
 [
   {
-    "League": "Eredivisie",
-    "Match": "Fortuna Sittard vs Sparta Rotterdam",
+    "League": "Campeonato de Portugal Prio - Group C",
+    "Match": "AD Nogueirense vs Fátima",
     "Tip": "Over 1.5",
-    "Odds": "1.19",
-    "Date": "2026-12-19T17:45:00+00:00"
+    "Odds": "1.27",
+    "Date": "2026-12-20T15:00:00+00:00"
+  },
+  {
+    "League": "Primeira Liga",
+    "Match": "Estrela vs Maritimo",
+    "Tip": "Over 1.5",
+    "Odds": "1.28",
+    "Date": "2026-12-20T18:00:00+00:00"
   }
 ]

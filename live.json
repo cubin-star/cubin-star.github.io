@@ -1,100 +1,44 @@
 [
   {
-    "League": "Premier League",
-    "Match": "Eastern vs Warriors",
+    "League": "C-League",
+    "Match": "Boeung Ket vs Dangkor Senchey",
     "Tip": "Over 1.5",
     "Odds": "1.12",
-    "Date": "2026-12-19T07:00:00+00:00"
+    "Date": "2026-12-20T11:00:00+00:00"
   },
   {
-    "League": "2. Lig",
-    "Match": "68 Aksaray Belediyespor vs Menemen FK",
-    "Tip": "Over 1.5",
-    "Odds": "1.17",
-    "Date": "2026-12-19T10:00:00+00:00"
-  },
-  {
-    "League": "Thai League 2",
-    "Match": "Nong Bua Pitchaya vs Songkhla",
-    "Tip": "Over 1.5",
-    "Odds": "1.14",
-    "Date": "2026-12-19T11:00:00+00:00"
-  },
-  {
-    "League": "Campionato Primavera - 2",
-    "Match": "Modena U19 vs Mantova U19",
-    "Tip": "Over 1.5",
-    "Odds": "1.12",
-    "Date": "2026-12-19T13:30:00+00:00"
-  },
-  {
-    "League": "Bundesliga",
-    "Match": "FSV Mainz 05 vs 1. FC Köln",
-    "Tip": "Over 1.5",
-    "Odds": "1.16",
-    "Date": "2026-12-19T14:30:00+00:00"
-  },
-  {
-    "League": "Tercera División RFEF - Group 7",
-    "Match": "Leganés II vs Parla Escuela",
-    "Tip": "Over 1.5",
-    "Odds": "1.18",
-    "Date": "2026-12-19T14:30:00+00:00"
-  },
-  {
-    "League": "Segunda División RFEF - Group 1",
-    "Match": "Llanera vs Eibar II",
-    "Tip": "Over 1.5",
-    "Odds": "1.19",
-    "Date": "2026-12-19T14:45:00+00:00"
-  },
-  {
-    "League": "League Two",
-    "Match": "Kelty Hearts vs Clyde",
-    "Tip": "Over 1.5",
-    "Odds": "1.14",
-    "Date": "2026-12-19T15:00:00+00:00"
-  },
-  {
-    "League": "Non League Premier - Southern South",
-    "Match": "Yate Town vs Chichester City",
-    "Tip": "Over 1.5",
-    "Odds": "1.16",
-    "Date": "2026-12-19T15:00:00+00:00"
-  },
-  {
-    "League": "Eredivisie",
-    "Match": "Excelsior vs AZ Alkmaar",
-    "Tip": "Over 1.5",
-    "Odds": "1.16",
-    "Date": "2026-12-19T15:30:00+00:00"
-  },
-  {
-    "League": "HNL",
-    "Match": "HNK Rijeka vs NK Slaven Belupo",
-    "Tip": "Over 1.5",
-    "Odds": "1.18",
-    "Date": "2026-12-19T17:00:00+00:00"
-  },
-  {
-    "League": "Segunda División",
-    "Match": "Real Sociedad II vs Cordoba",
+    "League": "2. Bundesliga",
+    "Match": "1. FC Heidenheim vs Eintracht Braunschweig",
     "Tip": "Over 1.5",
     "Odds": "1.13",
-    "Date": "2026-12-19T17:30:00+00:00"
+    "Date": "2026-12-20T12:30:00+00:00"
   },
   {
-    "League": "Tercera División RFEF - Group 2",
-    "Match": "Gijón Industrial vs Colunga",
-    "Tip": "Over 1.5",
-    "Odds": "1.18",
-    "Date": "2026-12-19T17:30:00+00:00"
-  },
-  {
-    "League": "Eredivisie",
-    "Match": "Utrecht vs Heerenveen",
+    "League": "Division 1",
+    "Match": "Al Urooba vs Gulf United",
     "Tip": "Over 1.5",
     "Odds": "1.12",
-    "Date": "2026-12-19T20:00:00+00:00"
+    "Date": "2026-12-20T12:45:00+00:00"
+  },
+  {
+    "League": "Campionato",
+    "Match": "Pennarossa vs Cailungo",
+    "Tip": "Over 1.5",
+    "Odds": "1.12",
+    "Date": "2026-12-20T14:00:00+00:00"
+  },
+  {
+    "League": "Campeonato de Portugal Prio - Group C",
+    "Match": "AD Nogueirense vs Fátima",
+    "Tip": "Over 1.5",
+    "Odds": "1.27",
+    "Date": "2026-12-20T15:00:00+00:00"
+  },
+  {
+    "League": "Jupiler Pro League",
+    "Match": "KVC Westerlo vs Gent",
+    "Tip": "Over 1.5",
+    "Odds": "1.20",
+    "Date": "2026-12-20T18:15:00+00:00"
   }
 ]
