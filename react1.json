@@ -1,58 +1,58 @@
 [
   {
-    "fixtureId": 1593393,
-    "league": "Super League 1",
-    "match": "Volos NFC - Levadiakos",
-    "kickoff": "2026-12-19T16:00:00+01:00",
+    "fixtureId": 1575579,
+    "league": "Primeira Liga",
+    "match": "Santa Clara - Vitória SC",
+    "kickoff": "2026-12-20T21:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.19"
+    "odds": "2.14"
   },
   {
-    "fixtureId": 1651290,
-    "league": "King's Cup",
-    "match": "Al Shabab - Al Hala",
-    "kickoff": "2026-12-19T16:00:00+01:00",
+    "fixtureId": 1557525,
+    "league": "Premier League",
+    "match": "Nottingham Forest - Everton",
+    "kickoff": "2026-12-20T15:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.05"
+    "odds": "2.10"
   },
   {
-    "fixtureId": 1597058,
-    "league": "Non League Premier - Southern Central",
-    "match": "Banbury United - Redditch United",
-    "kickoff": "2026-12-19T16:00:00+01:00",
+    "fixtureId": 1612838,
+    "league": "Tercera División RFEF - Group 1",
+    "match": "Alondras - Portonovo SD",
+    "kickoff": "2026-12-20T16:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.95"
+    "odds": "1.96"
   },
   {
-    "fixtureId": 1575258,
-    "league": "Bundesliga",
-    "match": "RB Leipzig - Borussia Dortmund",
-    "kickoff": "2026-12-19T18:30:00+01:00",
+    "fixtureId": 1601666,
+    "league": "Serie B",
+    "match": "Catanzaro - Arezzo",
+    "kickoff": "2026-12-20T15:00:00+01:00",
     "tip": "Home win",
     "odds": "1.75"
   },
   {
-    "fixtureId": 1550238,
-    "league": "Serie A",
-    "match": "AS Roma - Juventus",
-    "kickoff": "2026-12-19T20:45:00+01:00",
+    "fixtureId": 1575260,
+    "league": "Bundesliga",
+    "match": "SC Freiburg - VfB Stuttgart",
+    "kickoff": "2026-12-20T15:30:00+01:00",
     "tip": "Home win",
-    "odds": "1.98"
+    "odds": "2.03"
   },
   {
-    "fixtureId": 1555449,
-    "league": "Super League",
-    "match": "FC Basel 1893 - FC Zurich",
-    "kickoff": "2026-12-19T20:30:00+01:00",
+    "fixtureId": 1585873,
+    "league": "1. Lig",
+    "match": "İstanbulspor - Sivasspor",
+    "kickoff": "2026-12-20T11:30:00+01:00",
+    "tip": "Home win",
+    "odds": "2.07"
+  },
+  {
+    "fixtureId": 1558712,
+    "league": "Jupiler Pro League",
+    "match": "Union St. Gilloise - Club Brugge KV",
+    "kickoff": "2026-12-20T18:30:00+01:00",
     "tip": "Home win",
     "odds": "2.15"
-  },
-  {
-    "fixtureId": 1557522,
-    "league": "Premier League",
-    "match": "Leeds - Fulham",
-    "kickoff": "2026-12-19T16:00:00+01:00",
-    "tip": "Home win",
-    "odds": "1.88"
   }
 ]

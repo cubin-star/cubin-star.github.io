@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1563346,
-    "league": "Championship",
-    "match": "Wrexham - QPR",
-    "kickoff": "2026-12-19T16:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.14",
-    "group": 1
-  },
-  {
-    "fixtureId": 1575572,
-    "league": "Primeira Liga",
-    "match": "Alverca - GIL Vicente",
-    "kickoff": "2026-12-19T19:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.19",
-    "group": 1
-  },
-  {
-    "fixtureId": 1552262,
-    "league": "Eredivisie",
-    "match": "Excelsior - AZ Alkmaar",
-    "kickoff": "2026-12-19T16:30:00+01:00",
+    "fixtureId": 1575262,
+    "league": "Bundesliga",
+    "match": "Union Berlin - 1899 Hoffenheim",
+    "kickoff": "2026-12-20T17:30:00+01:00",
     "tip": "Away win",
-    "odds": "1.75",
+    "odds": "1.79",
+    "group": 1
+  },
+  {
+    "fixtureId": 1550242,
+    "league": "Serie A",
+    "match": "Genoa - Udinese",
+    "kickoff": "2026-12-20T18:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.38",
+    "group": 1
+  },
+  {
+    "fixtureId": 1575575,
+    "league": "Primeira Liga",
+    "match": "Estrela - Maritimo",
+    "kickoff": "2026-12-20T19:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.95",
     "group": 2
   },
   {
-    "fixtureId": 1601664,
-    "league": "Serie B",
-    "match": "Benevento - Pisa",
-    "kickoff": "2026-12-19T15:00:00+01:00",
-    "tip": "Home win",
+    "fixtureId": 1560304,
+    "league": "NB I",
+    "match": "Budapest Honved - Gyori ETO FC",
+    "kickoff": "2026-12-20T13:00:00+01:00",
+    "tip": "Away win",
     "odds": "2.25",
     "group": 2
   },
   {
-    "fixtureId": 1555582,
-    "league": "Ligat Ha'al",
-    "match": "Maccabi Petah Tikva - Bnei Sakhnin",
-    "kickoff": "2026-12-19T17:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.21",
+    "fixtureId": 1555453,
+    "league": "Super League",
+    "match": "FC Thun - FC Sion",
+    "kickoff": "2026-12-20T16:30:00+01:00",
+    "tip": "Away win",
+    "odds": "1.97",
     "group": 3
   },
   {
-    "fixtureId": 1550244,
-    "league": "Serie A",
-    "match": "Sassuolo - Parma",
-    "kickoff": "2026-12-19T15:00:00+01:00",
-    "tip": "Home win",
-    "odds": "1.85",
+    "fixtureId": 1570496,
+    "league": "La Liga",
+    "match": "Celta Vigo - Atletico Madrid",
+    "kickoff": "2026-12-20T16:15:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.10",
     "group": 3
   }
 ]

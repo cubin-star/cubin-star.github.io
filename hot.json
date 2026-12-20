@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1585404,
-    "league": "FOOTBALL | England – National League",
-    "match": "Sutton Utd - Kidderminster Harriers",
-    "kickoff": "2026-12-19T13:30:00+01:00",
+    "fixtureId": 1591436,
+    "league": "FOOTBALL | Turkey – 2. Lig",
+    "match": "İnegöl Kafkas Gençlik - Erbaaspor",
+    "kickoff": "2026-12-20T13:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.02",
+    "odds": "1.87",
     "group": 1
   },
   {
-    "fixtureId": 428958,
-    "league": "HOCKEY | Switzerland – National League",
-    "match": "Bern - Ajoie",
-    "kickoff": "2026-12-19T19:45:00+01:00",
-    "tip": "Over 5.5",
-    "odds": "2.05",
-    "group": 1
-  },
-  {
-    "fixtureId": 1597058,
-    "league": "FOOTBALL | England – Non League Premier - Southern Central",
-    "match": "Banbury United - Redditch United",
-    "kickoff": "2026-12-19T16:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.95",
-    "group": 2
-  },
-  {
-    "fixtureId": 1570502,
-    "league": "FOOTBALL | Spain – La Liga",
-    "match": "Valencia - Espanyol",
-    "kickoff": "2026-12-19T16:15:00+01:00",
+    "fixtureId": 1550245,
+    "league": "FOOTBALL | Italy – Serie A",
+    "match": "Torino - Cagliari",
+    "kickoff": "2026-12-20T15:00:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.10",
+    "group": 1
+  },
+  {
+    "fixtureId": 1573393,
+    "league": "FOOTBALL | Spain – Segunda División RFEF - Group 5",
+    "match": "Gimnástica Segoviana - Numancia",
+    "kickoff": "2026-12-20T17:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.24",
     "group": 2
   },
   {
-    "fixtureId": 439313,
-    "league": "HOCKEY | Austria – Alps Hockey League",
-    "match": "KHL Sisak - Merano",
-    "kickoff": "2026-12-19T19:30:00+01:00",
+    "fixtureId": 1584506,
+    "league": "FOOTBALL | Turkey – Süper Lig",
+    "match": "Gençlerbirliği S.K. - Çorum FK",
+    "kickoff": "2026-12-20T11:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.85",
+    "group": 2
+  },
+  {
+    "fixtureId": 443410,
+    "league": "HOCKEY | Poland – Polish Hockey League",
+    "match": "Jastrzebie - Torun",
+    "kickoff": "2026-12-20T17:00:00+01:00",
     "tip": "Over 5.5",
-    "odds": "1.99",
+    "odds": "1.90",
     "group": 3
   },
   {
-    "fixtureId": 1635050,
-    "league": "FOOTBALL | Vietnam – V.League 2",
-    "match": "Sanna Khanh Hoa - Văn Hiến",
-    "kickoff": "2026-12-19T11:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.07",
+    "fixtureId": 447305,
+    "league": "HOCKEY | Austria – ICE Hockey League",
+    "match": "Vienna Capitals - Salzburg",
+    "kickoff": "2026-12-20T16:00:00+01:00",
+    "tip": "Over 5.5",
+    "odds": "1.95",
     "group": 3
   }
 ]
