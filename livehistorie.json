@@ -1,5 +1,26 @@
 [
   {
+    "league": "Jupiler Pro League",
+    "homeTeam": "KVC Westerlo",
+    "awayTeam": "Gent",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-20T18:15:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.97 | Shots: 14/6 | winXG: 1.35 | losingXG: 0.62 losingSOT: 1 | @HT | Pre O2.5: 1.67",
+    "apiFixtureId": 1558715,
+    "tipSource": "A+B",
+    "tipEvalA": true,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "Liga I",
     "homeTeam": "Uta Arad",
     "awayTeam": "Universitatea Cluj",
