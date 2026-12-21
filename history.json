@@ -1,5 +1,55 @@
 [
   {
+    "sport": "football",
+    "league": "Primeira Liga",
+    "match": "Estrela vs Maritimo",
+    "tip": "Over 1.5",
+    "odds": "1.28",
+    "date": "2026-12-20T18:00:00+00:00",
+    "score": "1:1",
+    "result": "✓"
+  },
+  {
+    "sport": "basketball",
+    "league": "Primera FEB",
+    "match": "Tizona Burgos vs Estudiantes",
+    "tip": "Over 160.5",
+    "odds": "1.30",
+    "date": "2026-12-20T17:00:00+00:00",
+    "score": "87:96",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "Polish Hockey League",
+    "match": "Jastrzebie vs Torun",
+    "tip": "Over 3.5",
+    "odds": "1.20",
+    "date": "2026-12-20T16:00:00+00:00",
+    "score": "2:4",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "ICE Hockey League",
+    "match": "Milano vs Graz99ers",
+    "tip": "Over 3.5",
+    "odds": "1.21",
+    "date": "2026-12-20T16:00:00+00:00",
+    "score": "1:2",
+    "result": "✗"
+  },
+  {
+    "sport": "football",
+    "league": "Campeonato de Portugal Prio - Group C",
+    "match": "AD Nogueirense vs Fátima",
+    "tip": "Over 1.5",
+    "odds": "1.27",
+    "date": "2026-12-20T15:00:00+00:00",
+    "score": "1:1",
+    "result": "✓"
+  },
+  {
     "sport": "hockey",
     "league": "AHL",
     "match": "Colorado Eagles vs Tucson Roadrunners",
@@ -1947,56 +1997,6 @@
     "odds": "1.25",
     "date": "2026-10-21T04:00:00+00:00",
     "score": "0:2",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Liga MX",
-    "match": "FC Juarez vs Atlante FC",
-    "tip": "Over 1.5",
-    "odds": "1.21",
-    "date": "2026-10-21T01:00:00+00:00",
-    "score": "0:1",
-    "result": "✗"
-  },
-  {
-    "sport": "hockey",
-    "league": "National League",
-    "match": "Servette vs Lugano",
-    "tip": "Over 3.5",
-    "odds": "1.19",
-    "date": "2026-10-20T17:45:00+00:00",
-    "score": "2:5",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Serie A",
-    "match": "Monza vs Cagliari",
-    "tip": "Over 1.5",
-    "odds": "1.33",
-    "date": "2026-10-19T16:30:00+00:00",
-    "score": "4:0",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Serie A",
-    "match": "AC Milan vs Atalanta",
-    "tip": "Over 1.5",
-    "odds": "1.21",
-    "date": "2026-10-18T16:00:00+00:00",
-    "score": "3:2",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Extraliga",
-    "match": "Slovan Bratislava vs Nitra",
-    "tip": "Over 3.5",
-    "odds": "1.20",
-    "date": "2026-10-18T14:00:00+00:00",
-    "score": "0:4",
     "result": "✓"
   }
 ]
