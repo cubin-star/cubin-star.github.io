@@ -1,24 +1,24 @@
 [
   {
-    "League": "3. Liga",
-    "Match": "Fortuna Düsseldorf vs Rot-Weiß Essen",
+    "League": "Liga 1",
+    "Match": "Isenmulang Kalteng vs PSM Makassar",
     "Tip": "Over 2.5",
-    "Odds": "1.70",
-    "Date": "2026-12-20T18:30:00+00:00"
+    "Odds": "1.83",
+    "Date": "2026-12-21T08:30:00+00:00"
   },
   {
-    "League": "Liga 2",
-    "Match": "Bekasi City vs PSIS Semarang",
+    "League": "Primeira Liga",
+    "Match": "Famalicao vs FC Porto",
     "Tip": "Over 2.5",
-    "Odds": "1.77",
-    "Date": "2026-12-20T12:00:00+00:00"
+    "Odds": "1.85",
+    "Date": "2026-12-21T20:45:00+00:00"
   },
   {
-    "League": "Segunda División RFEF - Group 5",
-    "Match": "Real Ávila vs CF Talavera",
+    "League": "1. Division",
+    "Match": "Olympiakos vs Pafos",
     "Tip": "Over 2.5",
-    "Odds": "1.95",
-    "Date": "2026-12-20T16:00:00+00:00",
+    "Odds": "1.81",
+    "Date": "2026-12-21T17:00:00+00:00",
     "locked": true
   }
 ]
