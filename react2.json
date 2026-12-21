@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1575262,
-    "league": "Bundesliga",
-    "match": "Union Berlin - 1899 Hoffenheim",
-    "kickoff": "2026-12-20T17:30:00+01:00",
+    "fixtureId": 1557521,
+    "league": "Premier League",
+    "match": "Chelsea - Aston Villa",
+    "kickoff": "2026-12-21T21:00:00+01:00",
+    "tip": "Home win",
+    "odds": "2.10",
+    "group": 1
+  },
+  {
+    "fixtureId": 1637021,
+    "league": "Super League 2",
+    "match": "Asteras Tripolis II - Panionios",
+    "kickoff": "2026-12-21T14:00:00+01:00",
     "tip": "Away win",
     "odds": "1.79",
     "group": 1
   },
   {
-    "fixtureId": 1550242,
-    "league": "Serie A",
-    "match": "Genoa - Udinese",
-    "kickoff": "2026-12-20T18:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.38",
-    "group": 1
-  },
-  {
-    "fixtureId": 1575575,
-    "league": "Primeira Liga",
-    "match": "Estrela - Maritimo",
-    "kickoff": "2026-12-20T19:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.95",
+    "fixtureId": 1585877,
+    "league": "1. Lig",
+    "match": "Mardin 1969 - Pendikspor",
+    "kickoff": "2026-12-21T15:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.84",
     "group": 2
   },
   {
-    "fixtureId": 1560304,
-    "league": "NB I",
-    "match": "Budapest Honved - Gyori ETO FC",
-    "kickoff": "2026-12-20T13:00:00+01:00",
-    "tip": "Away win",
-    "odds": "2.25",
+    "fixtureId": 1654472,
+    "league": "Professional League",
+    "match": "Sohar - Al Nasr",
+    "kickoff": "2026-12-21T13:50:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.02",
     "group": 2
   },
   {
-    "fixtureId": 1555453,
-    "league": "Super League",
-    "match": "FC Thun - FC Sion",
-    "kickoff": "2026-12-20T16:30:00+01:00",
-    "tip": "Away win",
-    "odds": "1.97",
+    "fixtureId": 1603048,
+    "league": "Pro League",
+    "match": "Al-Ittihad FC - Al Shabab",
+    "kickoff": "2026-12-21T18:00:00+01:00",
+    "tip": "Home win",
+    "odds": "2.05",
     "group": 3
   },
   {
-    "fixtureId": 1570496,
-    "league": "La Liga",
-    "match": "Celta Vigo - Atletico Madrid",
-    "kickoff": "2026-12-20T16:15:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.10",
+    "fixtureId": 1555581,
+    "league": "Ligat Ha'al",
+    "match": "Maccabi Haifa - Maccabi Tel Aviv",
+    "kickoff": "2026-12-21T19:30:00+01:00",
+    "tip": "Away win",
+    "odds": "1.83",
     "group": 3
   }
 ]

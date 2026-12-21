@@ -1,58 +1,58 @@
 [
   {
-    "fixtureId": 1575579,
-    "league": "Primeira Liga",
-    "match": "Santa Clara - Vitória SC",
-    "kickoff": "2026-12-20T21:30:00+01:00",
+    "fixtureId": 1657931,
+    "league": "Ligue 2",
+    "match": "Mégrine - CS Chebba",
+    "kickoff": "2026-12-21T14:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.14"
+    "odds": "2.43"
   },
   {
-    "fixtureId": 1557525,
+    "fixtureId": 1660233,
     "league": "Premier League",
-    "match": "Nottingham Forest - Everton",
-    "kickoff": "2026-12-20T15:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.10"
-  },
-  {
-    "fixtureId": 1612838,
-    "league": "Tercera División RFEF - Group 1",
-    "match": "Alondras - Portonovo SD",
-    "kickoff": "2026-12-20T16:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.96"
-  },
-  {
-    "fixtureId": 1601666,
-    "league": "Serie B",
-    "match": "Catanzaro - Arezzo",
-    "kickoff": "2026-12-20T15:00:00+01:00",
+    "match": "Police - SNIM",
+    "kickoff": "2026-12-21T18:00:00+01:00",
     "tip": "Home win",
-    "odds": "1.75"
+    "odds": "1.90"
   },
   {
-    "fixtureId": 1575260,
-    "league": "Bundesliga",
-    "match": "SC Freiburg - VfB Stuttgart",
-    "kickoff": "2026-12-20T15:30:00+01:00",
+    "fixtureId": 1605819,
+    "league": "Campeonato de Portugal Prio - Group C",
+    "match": "O Elvas - Atlético Malveira",
+    "kickoff": "2026-12-21T20:45:00+01:00",
     "tip": "Home win",
-    "odds": "2.03"
+    "odds": "1.87"
   },
   {
-    "fixtureId": 1585873,
-    "league": "1. Lig",
-    "match": "İstanbulspor - Sivasspor",
-    "kickoff": "2026-12-20T11:30:00+01:00",
-    "tip": "Home win",
-    "odds": "2.07"
+    "fixtureId": 1604100,
+    "league": "Division 1",
+    "match": "Al Orubah - Al Wehda Club",
+    "kickoff": "2026-12-21T13:25:00+01:00",
+    "tip": "Away win",
+    "odds": "1.80"
   },
   {
-    "fixtureId": 1558712,
-    "league": "Jupiler Pro League",
-    "match": "Union St. Gilloise - Club Brugge KV",
-    "kickoff": "2026-12-20T18:30:00+01:00",
+    "fixtureId": 1650771,
+    "league": "Liga Nusantara",
+    "match": "Persikutim - Donggala United",
+    "kickoff": "2026-12-21T13:00:00+01:00",
     "tip": "Home win",
-    "odds": "2.15"
+    "odds": "1.83"
+  },
+  {
+    "fixtureId": 1629185,
+    "league": "FKF Premier League",
+    "match": "Ulinzi Stars - APS Bomet",
+    "kickoff": "2026-12-21T11:00:00+01:00",
+    "tip": "Away win",
+    "odds": "2.01"
+  },
+  {
+    "fixtureId": 1555237,
+    "league": "Liga Leumit",
+    "match": "Hapoel Kfar Shalem - Bnei Yehuda",
+    "kickoff": "2026-12-21T18:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.91"
   }
 ]

@@ -1,74 +1,74 @@
 [
   {
-    "fixtureId": 1558713,
-    "league": "Jupiler Pro League",
-    "match": "Standard Liege - Anderlecht",
-    "kickoff": "2026-12-20T13:30:00+01:00",
-    "tip": "Away win",
-    "odds": "2.05",
-    "group": 1
-  },
-  {
-    "fixtureId": 1560307,
-    "league": "NB I",
-    "match": "Puskas Academy - Zalaegerszegi TE",
-    "kickoff": "2026-12-20T17:30:00+01:00",
+    "fixtureId": 1637027,
+    "league": "Super League 2",
+    "match": "Pyrgos 1968 - Panthrakikos",
+    "kickoff": "2026-12-21T14:00:00+01:00",
     "tip": "Home win",
-    "odds": "2.10",
+    "odds": "2.20",
     "group": 1
   },
   {
-    "fixtureId": 1575577,
-    "league": "Primeira Liga",
-    "match": "Nacional - Moreirense",
-    "kickoff": "2026-12-20T16:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.40",
-    "group": 2
-  },
-  {
-    "fixtureId": 1565336,
-    "league": "Liga I",
-    "match": "Dinamo Bucuresti - Rapid",
-    "kickoff": "2026-12-20T19:00:00+01:00",
-    "tip": "Over 2.5",
+    "fixtureId": 1585876,
+    "league": "1. Lig",
+    "match": "Manisa F.K. - Sarıyer",
+    "kickoff": "2026-12-21T18:00:00+01:00",
+    "tip": "Home win",
     "odds": "1.95",
+    "group": 1
+  },
+  {
+    "fixtureId": 1660234,
+    "league": "Premier League",
+    "match": "Tevragh-Zeïne - Kaédi",
+    "kickoff": "2026-12-21T20:50:00+01:00",
+    "tip": "Home win",
+    "odds": "1.81",
     "group": 2
   },
   {
-    "fixtureId": 1570498,
-    "league": "La Liga",
-    "match": "Getafe - Levante",
-    "kickoff": "2026-12-20T18:30:00+01:00",
+    "fixtureId": 1657933,
+    "league": "Ligue 2",
+    "match": "Kerkennah - Sporting Ben Arous",
+    "kickoff": "2026-12-21T14:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.17",
-    "group": 3
+    "odds": "2.52",
+    "group": 2
   },
   {
-    "fixtureId": 1653826,
-    "league": "Superliga",
-    "match": "Prishtina - Malisheva",
-    "kickoff": "2026-12-20T13:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.98",
-    "group": 3
-  },
-  {
-    "fixtureId": 1557526,
+    "fixtureId": 1641390,
     "league": "Premier League",
-    "match": "Sunderland - Crystal Palace",
-    "kickoff": "2026-12-20T15:00:00+01:00",
+    "match": "Negelle Arsi - Welwalo Adigrat Uni",
+    "kickoff": "2026-12-21T14:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.95",
+    "group": 3
+  },
+  {
+    "fixtureId": 1655373,
+    "league": "Super League",
+    "match": "Naivas - Spitfire FC",
+    "kickoff": "2026-12-21T13:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.07",
+    "odds": "2.01",
+    "group": 3
+  },
+  {
+    "fixtureId": 1570494,
+    "league": "La Liga",
+    "match": "Athletic Club - Real Betis",
+    "kickoff": "2026-12-21T21:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.92",
     "group": 4
   },
   {
-    "fixtureId": 1552263,
-    "league": "Eredivisie",
-    "match": "Feyenoord - Twente",
-    "kickoff": "2026-12-20T14:30:00+01:00",
+    "fixtureId": 1629180,
+    "league": "FKF Premier League",
+    "match": "Mara Sugar - Murang'a SEAL",
+    "kickoff": "2026-12-21T13:00:00+01:00",
     "tip": "Home win",
-    "odds": "2.05",
+    "odds": "2.15",
     "group": 4
   }
 ]
