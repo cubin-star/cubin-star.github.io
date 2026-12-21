@@ -1,5 +1,26 @@
 [
   {
+    "league": "Liga I",
+    "homeTeam": "Universitatea Craiova",
+    "awayTeam": "Oţelul",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-21T18:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 1.35 | Shots: 16/7 | winXG: 0.94 | losingXG: 0.41 losingSOT: 3 | @HT | Pre O2.5: 1.67",
+    "apiFixtureId": 1565341,
+    "tipSource": "C",
+    "tipEvalA": false,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "A-League",
     "homeTeam": "Macarthur",
     "awayTeam": "Central Coast Mariners",
