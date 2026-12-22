@@ -1,5 +1,26 @@
 [
   {
+    "league": "Premier League",
+    "homeTeam": "National Bank of Egypt",
+    "awayTeam": "Olympic El Qanah",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-22T18:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 1.03 | Shots: 13/3 | winXG: 0.77 | losingXG: 0.26 losingSOT: 2 | @HT | Pre O2.5: 2.13",
+    "apiFixtureId": 1612312,
+    "tipSource": "C",
+    "tipEvalA": false,
+    "tipEvalB": false,
+    "tipEvalC": true
+  },
+  {
     "league": "Indian Super League",
     "homeTeam": "Goa",
     "awayTeam": "ATK Mohun Bagan",
