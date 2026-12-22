@@ -1,5 +1,26 @@
 [
   {
+    "league": "Indian Super League",
+    "homeTeam": "Goa",
+    "awayTeam": "ATK Mohun Bagan",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-22T14:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.02 | Shots: 13/7 | winXG: 0.66 | losingXG: 0.36 losingSOT: 2 | @HT | Pre O2.5: 1.65",
+    "apiFixtureId": 1642229,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Liga I",
     "homeTeam": "Universitatea Craiova",
     "awayTeam": "Oţelul",
