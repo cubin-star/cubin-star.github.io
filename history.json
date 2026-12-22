@@ -1,6 +1,46 @@
 [
   {
     "sport": "football",
+    "league": "La Liga",
+    "match": "Athletic Club vs Real Betis",
+    "tip": "Over 1.5",
+    "odds": "1.21",
+    "date": "2026-12-21T20:00:00+00:00",
+    "score": "2:1",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "National League",
+    "match": "Fribourg vs Langnau Tigers",
+    "tip": "Over 3.5",
+    "odds": "1.22",
+    "date": "2026-12-21T18:45:00+00:00",
+    "score": "3:1",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Süper Lig",
+    "match": "Trabzonspor vs Kocaelispor",
+    "tip": "Over 1.5",
+    "odds": "1.21",
+    "date": "2026-12-21T17:00:00+00:00",
+    "score": "0:2",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "Extraliga",
+    "match": "Trinec vs Plzen",
+    "tip": "Over 3.5",
+    "odds": "1.28",
+    "date": "2026-12-21T16:00:00+00:00",
+    "score": "5:2",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
     "league": "Primeira Liga",
     "match": "Estrela vs Maritimo",
     "tip": "Over 1.5",
@@ -1958,45 +1998,5 @@
     "date": "2026-10-22T16:45:00+00:00",
     "score": "1:0",
     "result": "✗"
-  },
-  {
-    "sport": "football",
-    "league": "CONCACAF Central American Cup",
-    "match": "Firpo vs Deportivo Saprissa",
-    "tip": "Over 1.5",
-    "odds": "1.25",
-    "date": "2026-10-22T00:30:00+00:00",
-    "score": "0:0",
-    "result": "✗"
-  },
-  {
-    "sport": "football",
-    "league": "La Liga",
-    "match": "Levante vs Athletic Club",
-    "tip": "Over 1.5",
-    "odds": "1.30",
-    "date": "2026-10-21T18:00:00+00:00",
-    "score": "3:1",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "J1 League",
-    "match": "Kyoto Sanga vs Kashima",
-    "tip": "Over 1.5",
-    "odds": "1.24",
-    "date": "2026-10-21T10:00:00+00:00",
-    "score": "2:2",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "J2 League",
-    "match": "Montedio Yamagata vs Consadole Sapporo",
-    "tip": "Over 1.5",
-    "odds": "1.25",
-    "date": "2026-10-21T04:00:00+00:00",
-    "score": "0:2",
-    "result": "✓"
   }
 ]
