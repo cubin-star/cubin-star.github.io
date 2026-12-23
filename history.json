@@ -1,5 +1,45 @@
 [
   {
+    "sport": "basketball",
+    "league": "NCAA",
+    "match": "LSU vs Louisiana Lafayette",
+    "tip": "Over 129.5",
+    "odds": "1.20",
+    "date": "2026-12-22T23:00:00+00:00",
+    "score": "83:66",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Primeira Liga",
+    "match": "SC Braga vs Academico Viseu",
+    "tip": "Over 1.5",
+    "odds": "1.21",
+    "date": "2026-12-22T18:45:00+00:00",
+    "score": "3:2",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "ICE Hockey League",
+    "match": "HK Olimpija vs Vienna Capitals",
+    "tip": "Over 3.5",
+    "odds": "1.18",
+    "date": "2026-12-22T18:15:00+00:00",
+    "score": "6:2",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Segunda Liga",
+    "match": "FC Porto B vs Sporting CP B",
+    "tip": "Over 1.5",
+    "odds": "1.20",
+    "date": "2026-12-22T18:00:00+00:00",
+    "score": "1:2",
+    "result": "✓"
+  },
+  {
     "sport": "football",
     "league": "La Liga",
     "match": "Athletic Club vs Real Betis",
@@ -1958,45 +1998,5 @@
     "date": "2026-10-23T17:00:00+00:00",
     "score": "3:4",
     "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "NHL",
-    "match": "New York Islanders vs Los Angeles Kings",
-    "tip": "Over 3.5",
-    "odds": "1.21",
-    "date": "2026-10-22T23:30:00+00:00",
-    "score": "2:3",
-    "result": "✓"
-  },
-  {
-    "sport": "basketball",
-    "league": "NBA",
-    "match": "Philadelphia 76ers vs Cleveland Cavaliers",
-    "tip": "Over 221.5",
-    "odds": "1.20",
-    "date": "2026-10-22T23:00:00+00:00",
-    "score": "114:106",
-    "result": "✗"
-  },
-  {
-    "sport": "hockey",
-    "league": "Fjordkraft-ligaen",
-    "match": "Valerenga vs Frisk Asker",
-    "tip": "Over 3.5",
-    "odds": "1.18",
-    "date": "2026-10-22T17:00:00+00:00",
-    "score": "5:2",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "UEFA Europa League",
-    "match": "Sturm Graz vs Marseille",
-    "tip": "Over 1.5",
-    "odds": "1.20",
-    "date": "2026-10-22T16:45:00+00:00",
-    "score": "1:0",
-    "result": "✗"
   }
 ]
