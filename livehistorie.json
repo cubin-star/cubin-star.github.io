@@ -1,6 +1,27 @@
 [
   {
     "league": "Premier League",
+    "homeTeam": "AL Masry",
+    "awayTeam": "El Gouna FC",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-23T15:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 0.84 | Shots: 12/4 | winXG: 0.67 | losingXG: 0.17 losingSOT: 1 | @HT | Pre O2.5: 2.2",
+    "apiFixtureId": 1612313,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
+    "league": "Premier League",
     "homeTeam": "National Bank of Egypt",
     "awayTeam": "Olympic El Qanah",
     "tip": "Over 1.5",
