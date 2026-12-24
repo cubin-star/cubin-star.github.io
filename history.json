@@ -1,6 +1,56 @@
 [
   {
     "sport": "basketball",
+    "league": "Eurocup",
+    "match": "Venezia vs Maxima Roma",
+    "tip": "Over 160.5",
+    "odds": "1.29",
+    "date": "2026-12-23T19:00:00+00:00",
+    "score": "86:79",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "National League",
+    "match": "Ambri-Piotta vs Davos",
+    "tip": "Over 3.5",
+    "odds": "1.18",
+    "date": "2026-12-23T18:45:00+00:00",
+    "score": "5:1",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "DEL",
+    "match": "Adler Mannheim vs Straubing Tigers",
+    "tip": "Over 3.5",
+    "odds": "1.20",
+    "date": "2026-12-23T18:30:00+00:00",
+    "score": "4:1",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Super League 1",
+    "match": "Olympiakos Piraeus vs AEK Athens FC",
+    "tip": "Over 1.5",
+    "odds": "1.25",
+    "date": "2026-12-23T18:00:00+00:00",
+    "score": "1:1",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Segunda Liga",
+    "match": "Portimonense vs Lusitânia Lourosa",
+    "tip": "Over 1.5",
+    "odds": "1.32",
+    "date": "2026-12-23T18:00:00+00:00",
+    "score": "1:0",
+    "result": "✗"
+  },
+  {
+    "sport": "basketball",
     "league": "NCAA",
     "match": "LSU vs Louisiana Lafayette",
     "tip": "Over 129.5",
@@ -1947,56 +1997,6 @@
     "odds": "1.19",
     "date": "2026-10-25T14:00:00+00:00",
     "score": "0:3",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "National League",
-    "match": "Servette vs Zurich",
-    "tip": "Over 3.5",
-    "odds": "1.18",
-    "date": "2026-10-25T13:00:00+00:00",
-    "score": "1:5",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Extraliga",
-    "match": "Trinec vs Karlovy Vary",
-    "tip": "Over 3.5",
-    "odds": "1.30",
-    "date": "2026-10-25T09:30:00+00:00",
-    "score": "2:1",
-    "result": "✗"
-  },
-  {
-    "sport": "football",
-    "league": "Allsvenskan",
-    "match": "Kalmar FF vs IF Brommapojkarna",
-    "tip": "Over 1.5",
-    "odds": "1.20",
-    "date": "2026-10-24T15:30:00+00:00",
-    "score": "0:3",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Mestis",
-    "match": "RoKi vs KeuPa",
-    "tip": "Over 3.5",
-    "odds": "1.19",
-    "date": "2026-10-24T14:00:00+00:00",
-    "score": "2:3",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Hockey Allsvenskan",
-    "match": "Ostersund vs Vasteras",
-    "tip": "Over 3.5",
-    "odds": "1.26",
-    "date": "2026-10-23T17:00:00+00:00",
-    "score": "3:4",
     "result": "✓"
   }
 ]
