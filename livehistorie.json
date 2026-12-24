@@ -1,5 +1,26 @@
 [
   {
+    "league": "Thai League 1",
+    "homeTeam": "Pattani",
+    "awayTeam": "Chonburi FC",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "0:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-24T11:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:1 | xG: 1.02 | Shots: 13/4 | winXG: 0.69 | losingXG: 0.33 losingSOT: 1 | @HT | Pre O2.5: 1.64",
+    "apiFixtureId": 1598122,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "Premier League",
     "homeTeam": "AL Masry",
     "awayTeam": "El Gouna FC",
