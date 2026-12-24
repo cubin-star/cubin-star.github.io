@@ -15,5 +15,24 @@
         "odds": "1.78"
       }
     ]
+  },
+  {
+    "date": "2026-12-23T05:30:00Z",
+    "matches": [
+      {
+        "league": "Football League - Lowland League",
+        "match": "Musselburgh Athletic - Berwick Rangers",
+        "tip": "Over 2.5",
+        "odds": "1.90"
+      },
+      {
+        "league": "Elite One",
+        "match": "Colombe - Canon",
+        "tip": "Over 2.5",
+        "odds": "1.99",
+        "score": "5:0",
+        "result": "✓"
+      }
+    ]
   }
 ]
