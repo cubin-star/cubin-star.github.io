@@ -1,24 +1,24 @@
 [
   {
-    "League": "Thai League 1",
-    "Match": "Sukhothai FC vs BG Pathum United",
+    "League": "Birinci Dasta",
+    "Match": "Karvan vs Səbail",
     "Tip": "Over 2.5",
-    "Odds": "1.81",
-    "Date": "2026-12-23T11:30:00+00:00"
+    "Odds": "1.86",
+    "Date": "2026-12-24T10:00:00+00:00"
   },
   {
-    "League": "Pro League",
-    "Match": "Al-Ittihad Kalba vs Baniyas SC",
+    "League": "League",
+    "Match": "Al Jazeera vs Al Arabi",
     "Tip": "Over 2.5",
-    "Odds": "1.72",
-    "Date": "2026-12-23T12:50:00+00:00"
+    "Odds": "2.00",
+    "Date": "2026-12-24T12:00:00+00:00"
   },
   {
-    "League": "League One",
-    "Match": "Alloa Athletic vs East Fife",
+    "League": "Premier League",
+    "Match": "Ceramica Cleopatra vs Al Ahly",
     "Tip": "Over 2.5",
-    "Odds": "1.88",
-    "Date": "2026-12-23T19:45:00+00:00",
+    "Odds": "1.93",
+    "Date": "2026-12-24T18:00:00+00:00",
     "locked": true
   }
 ]
