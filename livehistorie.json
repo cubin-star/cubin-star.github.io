@@ -1,5 +1,26 @@
 [
   {
+    "league": "Premier League",
+    "homeTeam": "Ceramica Cleopatra",
+    "awayTeam": "Al Ahly",
+    "tip": "Over 2.5",
+    "odds": "",
+    "halftimeScore": "2:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-24T18:00:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.11 | Shots: 14/7 | winXG: 0.72 | losingXG: 0.39 losingSOT: 2 | @HT | Pre O2.5: 1.9649999999999999",
+    "apiFixtureId": 1612317,
+    "tipSource": "A",
+    "tipEvalA": true,
+    "tipEvalB": false,
+    "tipEvalC": false
+  },
+  {
     "league": "Pro League",
     "homeTeam": "Sharjah FC",
     "awayTeam": "Al Ain",
