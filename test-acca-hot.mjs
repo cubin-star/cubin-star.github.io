@@ -4,8 +4,9 @@ import {
     ACCA, SPORTS, EXCLUDED_LEAGUE_RE, EXCLUDED_ROUND_RE, EXCLUDED_COUNTRIES, parseRanking, compareRank, buildCombinedRanking,
     loadCombinedRanking, eligibilityReason, fromFootballFixture, fromHockeyGame, parseOddMilli, bookmakerOdds, evaluateOdds,
     createFootballGuard, selectMixed, buildMixedOutput, assertMixedHot, leagueLabel, displayCountry, createLimiter, createApi,
-    generateMixedHot, pragueDates, sportOfItem,
+    generateMixedHot, pragueDates, sportOfItem, createScorer,
 } from './acca-hot.mjs';
+import { OVER_SPORTS, WEIGHTS, compute, poissonOver, neutralGoals, parseFootball, parseHockey } from './over-score.mjs';
 import { balanceGroups } from './fetch-matches.mjs';
 import { isTodayContent } from './backup-plan.mjs';
 
@@ -22,7 +23,9 @@ const R = (sport, leagueId, over, played, country = 'Country' + leagueId) => ({ 
 const resp = (bet, tip, odds) => [{ bookmakers: odds.map((o, i) => ({ id: i + 1, bets: [{ id: bet, values: [{ value: 'Under ' + tip.split(' ')[1], odd: '1.50' }, { value: tip, odd: String(o) }] }] })) }];
 // oddsBy: { 'football:1': [kurzy], ... } -> mock API odpovedi se spravnym bet ID a tipem sportu
 const mockOdds = oddsBy => { const calls = []; const f = async c => { calls.push(c.sport + ':' + c.id); const sp = SPORTS[c.sport]; return resp(sp.bet, sp.tip, oddsBy[c.sport + ':' + c.id] || []); }; f.calls = calls; return f; };
-const run = (ranking, fixtures, oddsBy, extra = {}) => selectMixed({ ranking: buildCombinedRanking(ranking), fixtures, fetchOdds: mockOdds(oddsBy), nowMs: NOW, ...extra });
+// neutralni OVER SCORE (bez historie): vsichni kandidati souteze shodne -> rozhoduje median, vykop, ID
+const neutralScorer = () => { const calls = []; const s = async (lg, qs) => { calls.push(lg.sport + ':' + lg.leagueId + '=' + qs.map(q => q.c.id).join('/')); return qs.map(() => compute(OVER_SPORTS[lg.sport].overGoals, lg.over / lg.played, null, null, null, [], [], 0)); }; s.calls = calls; return s; };
+const run = (ranking, fixtures, oddsBy, extra = {}) => selectMixed({ ranking: buildCombinedRanking(ranking), fixtures, fetchOdds: mockOdds(oddsBy), nowMs: NOW, scorer: neutralScorer(), ...extra });
 const GOOD = [2.10, 2.10, 2.10];
 
 // --- trhy a parametry
@@ -307,6 +310,138 @@ ok(1000 / ACCA.minIntervalMs <= 4 && 60000 / ACCA.minIntervalMs <= 240, 'API: ma
     await rejects(generateMixedHot({ ...base, hockeyKey: '' }), 'API: chybejici API_HOCKEY_KEY -> chyba (ne cisty fotbal)');
     await rejects(generateMixedHot({ ...base, fetchImpl: async () => jsonRes({ errors: { token: 'bad' } }) }), 'API: chyba API -> vyjimka, zadny castecny vyber');
     await rejects(generateMixedHot({ ...base, fetchImpl: async () => jsonRes({}, 500) }), 'API: opakovane 5xx -> vyjimka');
+}
+
+// --- OVER SCORE (over-score.mjs): sdilene vektory s over_score.py, parsovani 90 min / REG60
+{
+    const V = JSON.parse(readFileSync(new URL('./over_score_vectors.json', import.meta.url), 'utf-8'));
+    for (const c of V.compute) {
+        const r = compute(c.k, c.p0, c.home, c.away, c.season, c.matches, c.h2h, c.now);
+        const e = c.expected;
+        ok(Math.abs(r.score - e.score) < 1e-9 && r.key === e.key, 'OVER SCORE vektor ' + c.name + ': ' + r.score + ' = ' + e.score + ' (Python)');
+        ok(Object.entries(e.metrics).every(([k, v]) => Math.abs(r.metrics[k] - v) < 1e-9) && JSON.stringify(r.samples) === JSON.stringify(e.samples), 'OVER SCORE vektor ' + c.name + ': 5 metrik a vzorky shodne s Pythonem');
+    }
+    ok(V.poisson_over.every(v => Math.abs(poissonOver(v.lam, v.k) - v.value) < 1e-12), 'OVER SCORE: Poisson T(L) shodny s Pythonem');
+    ok(V.neutral_goals.every(v => Math.abs(neutralGoals(v.p0, v.k) - v.lambda0) < 1e-9), 'OVER SCORE: neutralni goly L0 shodne s Pythonem');
+    ok(WEIGHTS.map(w => w[1]).join() === '0.3,0.25,0.2,0.15,0.1' && Math.abs(WEIGHTS.reduce((s, w) => s + w[1], 0) - 1) < 1e-12, 'OVER SCORE: vahy 30/25/20/15/10 %');
+    ok(OVER_SPORTS.football.overGoals === 3 && OVER_SPORTS.hockey.overGoals === 6, 'OVER SCORE: fotbal Over 2.5 (3+ goly), hokej Over 5.5 (6+ golu)');
+    const empty = compute(3, 0.35, 1, 2, 2026, [], [], 1e9);
+    ok(Math.abs(empty.score - 35) < 1e-6 && Object.values(empty.metrics).every(v => Math.abs(v - 35) < 1e-6), 'OVER SCORE: bez historie neutralne 100*p0 (35 %)');
+    const f = (st, ft, et) => parseFootball({ fixture: { id: 1, timestamp: 100, status: { short: st } }, league: { id: 9, season: 2026, round: 'Regular Season - 1' }, teams: { home: { id: 1 }, away: { id: 2 } }, goals: { home: ft[0] + et[0], away: ft[1] + et[1] }, score: { fulltime: { home: ft[0], away: ft[1] } } });
+    ok(f('AET', [1, 1], [1, 0]).hg + f('AET', [1, 1], [1, 0]).ag === 2 && f('PEN', [0, 2], [0, 0]).ag === 2, 'fotbal: AET/PEN = skore po 90 min');
+    ok(['NS', 'PST', 'CANC', 'ABD', 'AWD', 'WO', '1H'].every(s => f(s, [2, 1], [0, 0]) === null), 'fotbal: nedohrane/zrusene/kontumace se nepocitaji');
+    const h = (st, periods, scores, stage = 'Regular Season') => parseHockey({ id: 1, timestamp: 100, status: { short: st }, stage, league: { id: 9, season: 2025 }, teams: { home: { id: 1 }, away: { id: 2 } },
+        periods: periods ? { first: periods[0], second: periods[1], third: periods[2], overtime: '1-0', penalties: null } : {}, scores: { home: scores[0], away: scores[1] } });
+    const aot = h('AOT', ['1-1', '1-1', '0-0'], [3, 2]);
+    ok(aot.hg === 2 && aot.ag === 2, 'hokej: AOT = REG60 2:2 (prodlouzeni se nepocita)');
+    ok(h('AP', ['2-2', '1-1', '0-0'], [4, 3]).hg === 3 && h('FT', null, [4, 3]).hg === 4, 'hokej: AP bez najezdu; FT bez tretin = konecne skore');
+    ok(h('AOT', null, [4, 3]) === null && h('FT', ['1-1', '1-1', '1-1'], [3, 3], 'Play Offs') === null && h('NS', ['1-1', '1-1', '1-1'], [3, 3]) === null, 'hokej: REG60 neznamy / play-off / NS se nepocita');
+}
+
+// --- OVER SCORE ve vyberu: jen pro 2+ vyhovujici zapasy souteze
+{
+    const DAY = 864e5;
+    const ffix = (id, lid, ms, h, a, g) => ({ fixture: { id, timestamp: Math.floor(ms / 1000), status: { short: 'FT' } }, league: { id: lid, season: 2026, round: 'Regular Season - 3' },
+        teams: { home: { id: h }, away: { id: a } }, score: { fulltime: { home: g[0], away: g[1] } } });
+    const hgame = (id, lid, ms, h, a, p, status = 'FT') => ({ id, timestamp: Math.floor(ms / 1000), status: { short: status }, stage: 'Regular Season', week: null, league: { id: lid, season: 2026 },
+        teams: { home: { id: h }, away: { id: a } }, periods: { first: p[0], second: p[1], third: p[2] }, scores: { home: 0, away: 0 } });
+    // tym `home` odehral 5 zapasu doma, tym `away` 5 zapasu venku (souper 99)
+    const teamHist = (make, lid, home, away, res, base) => Array.from({ length: 5 }, (_, i) => [make(base + i, lid, NOW - (i + 1) * 7 * DAY, home, 99, res), make(base + 10 + i, lid, NOW - (i + 1) * 7 * DAY, 99, away, res)]).flat();
+    const fakeApi = routes => { const paths = []; return { paths, get: async p => { paths.push(p); for (const [prefix, v] of routes) if (p.startsWith(prefix)) { if (v instanceof Error) throw v; return { errors: [], response: typeof v === 'function' ? v(p) : v }; } return { errors: [], response: [] }; } }; };
+    const fbHist = { '/fixtures?league=10&season=2026': [...teamHist(ffix, 10, 21, 22, [3, 1], 1000), ...teamHist(ffix, 10, 23, 24, [0, 0], 1100)] };
+    const hkHist = { '/games?league=20&season=2026': [...teamHist(hgame, 20, 11, 12, ['2-1', '1-1', '1-1']), ...teamHist(hgame, 20, 13, 14, ['1-1', '0-0', '0-0'], 1100)].map((g, i) => ({ ...g, id: 5000 + i })) };
+    const setup = (fbRoutes = Object.entries(fbHist), hkRoutes = Object.entries(hkHist)) => {
+        const fb = fakeApi(fbRoutes), hk = fakeApi(hkRoutes);
+        return { fb, hk, scorer: createScorer({ fb, hk, nowMs: NOW }) };
+    };
+    const ranking = [R('football', 10, 90, 100), R('hockey', 20, 35, 100), R('football', 30, 60, 100), R('hockey', 40, 50, 100), R('football', 50, 45, 100), R('hockey', 60, 40, 100), R('football', 70, 30, 100)];
+    const t = (id, h, a, hrs) => ({ season: 2026, homeId: h, awayId: a, kickoff: at(hrs) });
+    const fixtures = [fx('football', 1, 10, t(1, 21, 22, 3)), fx('football', 2, 10, t(2, 23, 24, 4)), fx('hockey', 3, 20, t(3, 11, 12, 3)), fx('hockey', 4, 20, t(4, 13, 14, 4)),
+        fx('football', 5, 30), fx('hockey', 6, 40), fx('football', 7, 50), fx('hockey', 8, 60), fx('football', 9, 70, t(9, 31, 32, 3)), fx('football', 19, 70, t(19, 33, 34, 4))];
+    const odds = { 'football:1': [1.90, 1.90, 1.90], 'football:2': [2.50, 2.50, 2.50], 'hockey:3': [2.00, 2.00, 2.00], 'hockey:4': [2.55, 2.55, 2.55],
+        'football:5': GOOD, 'hockey:6': GOOD, 'football:7': GOOD, 'hockey:8': GOOD, 'football:9': GOOD, 'football:19': GOOD };
+    const s1 = setup();
+    const res = await run(ranking, fixtures, odds, { scorer: s1.scorer });
+    ok(res.ok && res.picks.map(p => p.sport + ':' + p.id).join() === 'football:1,football:5,hockey:6,football:7,hockey:8,hockey:3', 'OVER SCORE: vyssi skore (1.90 / 2.00) vyhrava nad vyssim kurzem (2.50 / 2.55) u fotbalu 90 % i hokeje 35 %');
+    ok(res.picks[0].overScore.score > 60 && res.picks[2].overScore === null, 'OVER SCORE: vybrane skore ulozeno jen interne; jediny kandidat bez skore');
+    ok(JSON.stringify(s1.fb.paths) === JSON.stringify(['/fixtures?league=10&season=2026', '/fixtures/headtohead?h2h=21-22', '/fixtures/headtohead?h2h=23-24']), 'OVER SCORE API fotbal: historie souteze 1x + H2H dvojic (' + s1.fb.paths.join(' ') + ')');
+    ok(JSON.stringify(s1.hk.paths) === JSON.stringify(['/games?league=20&season=2026', '/games/h2h?h2h=11-12', '/games/h2h?h2h=13-14']), 'OVER SCORE API hokej: /games league+season + /games/h2h');
+    ok(s1.scorer.requests().football === 3 && s1.scorer.requests().hockey === 3, 'OVER SCORE: pocitadlo pozadavku na historii');
+    ok(!s1.fb.paths.some(p => p.includes('league=70')), 'OVER SCORE: po naplneni 6 zapasu se dalsi soutez neskoruje');
+    const out = buildMixedOutput(res.picks, balanceGroups);
+    assertMixedHot(out); pass++;
+    ok(out.every(m => Object.keys(m).join() === 'fixtureId,league,match,kickoff,tip,odds,group'), 'OVER SCORE: hot.json kontrakt beze zmen (bez skore v JSON)');
+    ok(out.find(m => m.fixtureId === 1).odds === '1.90' && out.find(m => m.fixtureId === 3 && m.tip === 'Over 5.5').odds === '2.00', 'OVER SCORE: kurz vybraneho zapasu nezmenen');
+
+    // jediny vyhovujici zapas -> zadna historie; zablokovany (guard) ani mimo kurz se neskoruji
+    const s2 = setup();
+    const r2 = await run(ranking, fixtures, { ...odds, 'football:2': [2.61, 2.61, 2.61], 'hockey:4': [2.2, 2.2] }, { scorer: s2.scorer });
+    ok(r2.picks[0].id === 1 && r2.picks[5].id === 3 && s2.fb.paths.length === 0 && s2.hk.paths.length === 0, 'OVER SCORE: jediny vyhovujici zapas bez dodatecnych pozadavku');
+    const s3 = setup();
+    await run(ranking, fixtures, odds, { scorer: s3.scorer, guard: c => (c.sport === 'football' && c.id === 2 ? 'duplicita' : null) });
+    ok(s3.fb.paths.length === 0 && s3.hk.paths.length === 3, 'OVER SCORE: dedup (guard) pred skorovanim - zbyl 1 fotbalovy kandidat');
+    // limit zeme se uplatni pred skorovanim
+    const s4 = setup();
+    const rc = [R('football', 80, 95, 100, 'Spain'), R('hockey', 81, 94, 100, 'Spain'), R('football', 10, 90, 100, 'Spain')];
+    const fc = [fx('football', 80, 80, { country: 'Spain' }), fx('hockey', 81, 81, { country: 'Spain' }), fx('football', 1, 10, { ...t(1, 21, 22, 3), country: 'Spain' }), fx('football', 2, 10, { ...t(2, 23, 24, 4), country: 'Spain' })];
+    const r4 = await run(rc, fc, { ...odds, 'football:80': GOOD, 'hockey:81': GOOD }, { scorer: s4.scorer });
+    ok(r4.picks.length === 2 && r4.stats['limit zeme'] === 1 && s4.fb.paths.length === 0, 'OVER SCORE: soutez nad limitem 2 zapasu ze zeme se neskoruje');
+    // chybejici scorer = chyba programu
+    await rejects(selectMixed({ ranking: buildCombinedRanking(ranking), fixtures, fetchOdds: mockOdds(odds), nowMs: NOW }), 'OVER SCORE: selectMixed bez scorer -> chyba');
+
+    // shoda skore: vyssi NEZAOKROUHLENY median, pak drivejsi vykop, pak nizsi ID
+    const tie = [R('football', 10, 90, 100)];
+    const n = neutralScorer();
+    const rt = await run(tie, [fx('football', 1, 10, { kickoff: at(3) }), fx('football', 2, 10, { kickoff: at(4) })], { 'football:1': [2.096, 2.096, 2.096], 'football:2': [2.104, 2.104, 2.104] }, { scorer: n });
+    ok(rt.picks[0].id === 2 && rt.picks[0].odds === '2.10', 'shoda: oba 2.10 po zaokrouhleni -> vyssi nezaokrouhleny median 2.104');
+    ok(n.calls.join() === 'football:10=1/2', 'shoda: neutralni scorer volan jednou pro obe kandidaty');
+    const rk = await run(tie, [fx('football', 3, 10, { kickoff: at(5) }), fx('football', 4, 10, { kickoff: at(4) })], { 'football:3': GOOD, 'football:4': GOOD });
+    ok(rk.picks[0].id === 4, 'shoda: stejny median -> drivejsi vykop');
+    const ri = await run(tie, [fx('football', 6, 10, { kickoff: at(4) }), fx('football', 5, 10, { kickoff: at(4) })], { 'football:5': GOOD, 'football:6': GOOD });
+    ok(ri.picks[0].id === 5, 'shoda: stejny median i vykop -> nizsi ID');
+
+    // chybejici historie (prazdna odpoved) = neutralni, ne chyba; technicka chyba / neplatna odpoved = vyjimka
+    const s5 = setup([], []);
+    const r5 = await run(ranking, fixtures, odds, { scorer: s5.scorer });
+    ok(r5.picks[0].id === 2 && r5.picks[5].id === 4 && s5.fb.paths.length === 4, 'chybejici data: neutralni shoda -> vyssi median; kratka sezona -> i predchozi sezona (2025)');
+    ok(s5.fb.paths.includes('/fixtures?league=10&season=2025'), 'chybejici data: predchozi sezona stejne souteze');
+    await rejects(run(ranking, fixtures, odds, { scorer: setup([['/fixtures/headtohead', new Error('football /fixtures/headtohead: HTTP 500 (po 3 pokusech)')]]).scorer }), 'OVER SCORE: technicka chyba H2H -> vyjimka (ne 0 %)');
+    await rejects(run(ranking, fixtures, odds, { scorer: setup([['/fixtures?league=10', () => null]]).scorer }), 'OVER SCORE: neplatna odpoved historie -> vyjimka');
+    const capped = setup();
+    const capScorer = createScorer({ fb: capped.fb, hk: capped.hk, nowMs: NOW, maxRequests: 2 });
+    let capErr = '';
+    try { await run(ranking, fixtures, odds, { scorer: capScorer }); } catch (e) { capErr = e.message; }
+    ok(/limit 2 pozadavku/.test(capErr) && capped.fb.paths.length === 2, 'OVER SCORE: pojistka max. pozadavku na historii');
+    ok(ACCA.overScoreMaxRequests === 200, 'OVER SCORE: vychozi pojistka 200 pozadavku na sport');
+
+    // cely beh generateMixedHot: endpointy historie se spravnym klicem, cache dvojic, pocitadla
+    const urls = [];
+    const headers = { get: k => ({ 'x-ratelimit-requests-remaining': '7000', 'x-ratelimit-requests-limit': '7500' })[k.toLowerCase()] ?? null };
+    const jsonRes = data => ({ ok: true, status: 200, headers, json: async () => data });
+    const fetchImpl = async (url, opts) => {
+        urls.push(url + ' key=' + opts.headers['x-apisports-key']);
+        const r = response => jsonRes({ errors: [], response });
+        if (url.includes('/games?date=2026-12-19')) return r([11, 13].map((h, i) => ({ id: 1 + i, date: '2026-12-19T19:00:00+01:00', status: { short: 'NS' }, league: { id: 64, name: 'AIHL', season: 2026 },
+            country: { name: 'Australia' }, teams: { home: { id: h, name: 'H' + h }, away: { id: h + 1, name: 'A' + h } } })));
+        if (url.includes('/games?league=64&season=2026')) return r([...teamHist(hgame, 64, 11, 12, ['2-1', '1-1', '1-1'], 7000), ...teamHist(hgame, 64, 13, 14, ['1-1', '0-0', '0-0'], 7100)]);
+        if (url.includes('/fixtures?league=969&season=2026')) return r([...teamHist(ffix, 969, 21, 22, [3, 1], 8000), ...teamHist(ffix, 969, 23, 24, [0, 0], 8100)]);
+        if (url.includes('hockey') && url.includes('/odds?game=1&')) return r(resp(52, 'Over 5.5', [2.0, 2.0, 2.0]));
+        if (url.includes('hockey') && url.includes('/odds?game=2&')) return r(resp(52, 'Over 5.5', [2.5, 2.5, 2.5]));
+        if (url.includes('football') && url.includes('/odds?fixture=5&')) return r(resp(5, 'Over 2.5', [1.9, 1.9, 1.9]));
+        if (url.includes('football') && url.includes('/odds?fixture=6&')) return r(resp(5, 'Over 2.5', [2.4, 2.4, 2.4]));
+        return r([]);
+    };
+    const ffx = (id, h) => ({ fixture: { id, date: '2026-12-19T20:00:00+01:00', status: { short: 'NS' } }, league: { id: 969, name: 'Primeira Divisao', country: 'Macau', round: 'Regular Season - 3', season: 2026 },
+        teams: { home: { id: h, name: 'H' + h }, away: { id: h + 1, name: 'A' + h } } });
+    const g = await generateMixedHot({ footballFixtures: [ffx(5, 21), ffx(6, 23)], nowMs: NOW, footballKey: 'FK', hockeyKey: 'HK', groupFn: balanceGroups, fetchImpl, sleepFn: async () => {},
+        baseDir: new URL('.', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1') });
+    const hist = urls.filter(u => /league=|h2h/.test(u));
+    ok(JSON.stringify(hist) === JSON.stringify([
+        'https://v1.hockey.api-sports.io/games?league=64&season=2026 key=HK', 'https://v1.hockey.api-sports.io/games/h2h?h2h=11-12 key=HK', 'https://v1.hockey.api-sports.io/games/h2h?h2h=13-14 key=HK',
+        'https://v3.football.api-sports.io/fixtures?league=969&season=2026 key=FK', 'https://v3.football.api-sports.io/fixtures/headtohead?h2h=21-22 key=FK', 'https://v3.football.api-sports.io/fixtures/headtohead?h2h=23-24 key=FK']),
+        'API OVER SCORE: endpointy historie a H2H se spravnym klicem sportu');
+    ok(g.picks.map(p => p.sport + ':' + p.id).join() === 'hockey:1,football:5' && !g.ok && g.output === null, 'API OVER SCORE: vybran golovejsi par (nizsi kurz), neuplny tiket se nepublikuje');
+    ok(g.overScoreRequests.football === 3 && g.overScoreRequests.hockey === 3 && g.requests.football === 5, 'API OVER SCORE: pozadavky na historii zapocteny do pocitadla API');
 }
 
 console.log('\ntest-acca-hot: ' + pass + ' passed, ' + fail + ' failed');

@@ -12,9 +12,11 @@ Pravidla vyberu:
   play-off a pratelska utkani (B-tymy v beznych ligach jsou povoleny),
 - kurz Over 2.5 z API-Football (bet 5): median pres min. 3 ruzne bookmakery
   v rozmezi 1.70-2.00 vcetne, porovnava se pred zaokrouhlenim,
-- max. 1 zapas ze souteze; v soutezi zapas s nejvyssim medianem
-  (pri shode drivejsi vykop), zebricek se prochazi od 1. mista
-  a vyber konci po 2 zapasech.
+- max. 1 zapas ze souteze; zebricek se prochazi od 1. mista a vyber konci
+  po 2 zapasech. Jediny vyhovujici zapas souteze se vybere bez dalsich
+  statistik; z 2+ vyhovujicich zapas s nejvyssim OVER SCORE (over_score.py,
+  OVER_SCORE.md), pri shode vyssi nezaokrouhleny median, drivejsi vykop,
+  nizsi fixture ID.
 
 Vysledek je 2, 1 nebo 0 tipu (prazdne pole). Pri technicke chybe se novy vyber
 nezapise; z tips.json se pouze odstrani jiz zahajene zapasy a skript skonci kodem 1.
@@ -35,6 +37,10 @@ from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from fractions import Fraction
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+if str(Path(__file__).resolve().parent.parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import over_score  # noqa: E402  sdileny OVER SCORE (PFO, UFO, PHO)
 
 BASE_URL = "https://v3.football.api-sports.io"
 PFO_DIR = Path(__file__).resolve().parent
@@ -178,6 +184,9 @@ def filter_fixtures(fixtures, ranking_ids, now, stats):
                 "home": f["teams"]["home"]["name"],
                 "away": f["teams"]["away"]["name"],
                 "kickoff": kickoff,
+                "season": league.get("season"),
+                "home_id": f["teams"]["home"].get("id"),
+                "away_id": f["teams"]["away"].get("id"),
             })
         stats[reason or "postupuje ke kurzum"] = stats.get(reason or "postupuje ke kurzum", 0) + 1
     return by_league
@@ -229,7 +238,21 @@ def evaluate_odds(odds):
     return med, "vyhovuje"
 
 
-def select(ranking, by_league, fetch_odds, stats, log=print):
+def make_scorer(api, now):
+    """OVER SCORE pro soutez s 2+ vyhovujicimi zapasy. Historie souteze (fixtures league+season)
+    a H2H dvojice se v ramci jednoho behu stahuji nejvyse jednou; chyba API = ApiError."""
+    history = over_score.History(
+        over_score.FOOTBALL,
+        lambda league_id, season: api.get("fixtures", {"league": league_id, "season": season}).get("response"),
+        lambda league_id, home, away: api.get("fixtures/headtohead", {"h2h": f"{home}-{away}"}).get("response"),
+        now)
+    return lambda league, candidates: over_score.score_league(history, league, candidates)
+
+
+def select(ranking, by_league, fetch_odds, stats, log=print, *, scorer):
+    """Jeden zapas ze souteze v poradi zebricku. Ze vsech zapasu souteze, ktere splni kurzova
+    pravidla: jediny -> vybran hned, 2+ -> nejvyssi OVER SCORE (scorer), pri shode vyssi median,
+    drivejsi vykop, nizsi fixture_id."""
     picks = []
     for position, league in enumerate(ranking, 1):
         candidates = by_league.get(league["league_id"])
@@ -237,7 +260,7 @@ def select(ranking, by_league, fetch_odds, stats, log=print):
             continue
         log(f"#{position} {league['country']} / {league['league']} "
             f"(Over 2.5 {over_pct(league):.2f} %, {league['over']}/{league['played']}): {len(candidates)} zapas(u)")
-        best = None
+        qualifying = []
         for c in sorted(candidates, key=lambda c: (c["kickoff"], c["fixture_id"])):
             odds = fetch_odds(c["fixture_id"])
             med, reason = evaluate_odds(odds)
@@ -245,9 +268,9 @@ def select(ranking, by_league, fetch_odds, stats, log=print):
             med_text = f"{median(odds.values()):.4f}" if odds else "-"
             log(f"    {c['home']} - {c['away']} | {c['kickoff']:%Y-%m-%d %H:%M} UTC | "
                 f"bookmakeru {len(odds)} | median {med_text} | {reason}")
-            if med is not None and (best is None or (-med, c["kickoff"], c["fixture_id"])
-                                    < (-best["median"], best["kickoff"], best["fixture_id"])):
-                best = dict(c, median=med, bookmakers=len(odds), position=position, ranking=league)
+            if med is not None:
+                qualifying.append(dict(c, median=med, bookmakers=len(odds), position=position, ranking=league))
+        best = over_score.choose(qualifying, scorer, league, "fixture_id", log)
         if best:
             picks.append(best)
             if len(picks) == PICK_COUNT:
@@ -314,7 +337,7 @@ def main(argv=None):
         print(f"Zapasy z /fixtures: {len(fixtures)} | soutezi s kandidaty: {len(by_league)}\n")
         picks = select(ranking, by_league,
                        lambda fid: over25_odds(api.get("odds", {"fixture": fid, "bet": BET_ID}).get("response")),
-                       stats)
+                       stats, scorer=make_scorer(api, now))
     except Exception as e:
         print(f"\nTECHNICKA CHYBA: {type(e).__name__}: {e}")
         old = read_tips(TIPS_FILE)
@@ -334,7 +357,7 @@ def main(argv=None):
         r = p["ranking"]
         print(f"    #{p['position']} {p['country']} / {p['league']} (Over 2.5 {over_pct(r):.2f} %, "
               f"{r['over']}/{r['played']}) | {t['match']} | {t['kickoff']} | median {p['median']} -> "
-              f"{t['odds']} | bookmakeru {p['bookmakers']}")
+              f"{t['odds']} | bookmakeru {p['bookmakers']}{over_score.label(p)}")
     print_usage(api)
     if dry_run:
         print("\nDRY-RUN - tips.json se nezapisuje. Obsah by byl:\n" + dumps_tips(tips))

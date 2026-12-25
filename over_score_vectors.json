@@ -1,0 +1,906 @@
+{
+ "description": "Spolecne testovaci vektory OVER SCORE pro over_score.py a over-score.mjs (generovano referencni implementaci over_score.py).",
+ "compute": [
+  {
+   "name": "fotbal: plna ukazka (5 metrik, S i S-1, budouci a S-2 ignorovany)",
+   "k": 3,
+   "p0": 0.6,
+   "home": 1,
+   "away": 2,
+   "season": 2026,
+   "now": 10000000,
+   "matches": [
+    {
+     "id": 1,
+     "ts": 9000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 3,
+     "hg": 2,
+     "ag": 1
+    },
+    {
+     "id": 2,
+     "ts": 8000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 4,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 3,
+     "ts": 7000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 5,
+     "hg": 3,
+     "ag": 1
+    },
+    {
+     "id": 4,
+     "ts": 8500000,
+     "league": 100,
+     "season": 2026,
+     "home": 6,
+     "away": 1,
+     "hg": 1,
+     "ag": 1
+    },
+    {
+     "id": 5,
+     "ts": 6000000,
+     "league": 100,
+     "season": 2026,
+     "home": 7,
+     "away": 1,
+     "hg": 2,
+     "ag": 2
+    },
+    {
+     "id": 6,
+     "ts": 9500000,
+     "league": 100,
+     "season": 2026,
+     "home": 3,
+     "away": 2,
+     "hg": 1,
+     "ag": 0
+    },
+    {
+     "id": 7,
+     "ts": 7500000,
+     "league": 100,
+     "season": 2026,
+     "home": 4,
+     "away": 2,
+     "hg": 2,
+     "ag": 3
+    },
+    {
+     "id": 8,
+     "ts": 8200000,
+     "league": 100,
+     "season": 2026,
+     "home": 2,
+     "away": 5,
+     "hg": 4,
+     "ag": 0
+    },
+    {
+     "id": 9,
+     "ts": 5000000,
+     "league": 100,
+     "season": 2025,
+     "home": 1,
+     "away": 2,
+     "hg": 1,
+     "ag": 2
+    },
+    {
+     "id": 10,
+     "ts": 4000000,
+     "league": 100,
+     "season": 2025,
+     "home": 2,
+     "away": 1,
+     "hg": 0,
+     "ag": 1
+    },
+    {
+     "id": 11,
+     "ts": 4500000,
+     "league": 100,
+     "season": 2025,
+     "home": 1,
+     "away": 8,
+     "hg": 2,
+     "ag": 0
+    },
+    {
+     "id": 12,
+     "ts": 4200000,
+     "league": 100,
+     "season": 2025,
+     "home": 8,
+     "away": 2,
+     "hg": 3,
+     "ag": 3
+    },
+    {
+     "id": 13,
+     "ts": 11000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 5,
+     "ag": 5
+    },
+    {
+     "id": 14,
+     "ts": 1000000,
+     "league": 100,
+     "season": 2024,
+     "home": 1,
+     "away": 3,
+     "hg": 4,
+     "ag": 4
+    }
+   ],
+   "h2h": [
+    {
+     "id": 9,
+     "ts": 5000000,
+     "league": 100,
+     "season": 2025,
+     "home": 1,
+     "away": 2,
+     "hg": 1,
+     "ag": 2
+    },
+    {
+     "id": 10,
+     "ts": 4000000,
+     "league": 100,
+     "season": 2025,
+     "home": 2,
+     "away": 1,
+     "hg": 0,
+     "ag": 1
+    },
+    {
+     "id": 13,
+     "ts": 11000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 5,
+     "ag": 5
+    }
+   ],
+   "expected": {
+    "score": 61.68586369962619,
+    "key": 61685864,
+    "metrics": {
+     "venue": 65.99999999999999,
+     "form": 62.00962589216269,
+     "season_over": 62.0,
+     "season_goals": 55.889714843903505,
+     "h2h": 55.99999999999999
+    },
+    "samples": {
+     "home_home": 5,
+     "away_away": 4,
+     "home_last": 5,
+     "away_last": 5,
+     "home_season": 5,
+     "away_season": 3,
+     "h2h": 2
+    },
+    "lambda0": 3.10537859726335
+   }
+  },
+  {
+   "name": "fotbal: bez historie = neutralni 100*p0 (vysoka golovost 85 %)",
+   "k": 3,
+   "p0": 0.85,
+   "home": 1,
+   "away": 2,
+   "season": 2026,
+   "now": 10000000,
+   "matches": [],
+   "h2h": [],
+   "expected": {
+    "score": 85.0,
+    "key": 85000000,
+    "metrics": {
+     "venue": 85.0,
+     "form": 84.99999999999999,
+     "season_over": 85.0,
+     "season_goals": 84.99999999999999,
+     "h2h": 85.0
+    },
+    "samples": {
+     "home_home": 0,
+     "away_away": 0,
+     "home_last": 0,
+     "away_last": 0,
+     "home_season": 0,
+     "away_season": 0,
+     "h2h": 0
+    },
+    "lambda0": 4.723051563394666
+   }
+  },
+  {
+   "name": "fotbal: bez historie = neutralni 100*p0 (nizka golovost 35 %)",
+   "k": 3,
+   "p0": 0.35,
+   "home": 1,
+   "away": 2,
+   "season": 2026,
+   "now": 10000000,
+   "matches": [],
+   "h2h": [],
+   "expected": {
+    "score": 35.0,
+    "key": 35000000,
+    "metrics": {
+     "venue": 35.0,
+     "form": 35.00000000000001,
+     "season_over": 35.0,
+     "season_goals": 35.00000000000001,
+     "h2h": 35.0
+    },
+    "samples": {
+     "home_home": 0,
+     "away_away": 0,
+     "home_last": 0,
+     "away_last": 0,
+     "home_season": 0,
+     "away_season": 0,
+     "h2h": 0
+    },
+    "lambda0": 2.098634763837664
+   }
+  },
+  {
+   "name": "fotbal: chybi ID tymu -> neutralni i s daty",
+   "k": 3,
+   "p0": 0.6,
+   "home": null,
+   "away": 2,
+   "season": 2026,
+   "now": 10000000,
+   "matches": [
+    {
+     "id": 1,
+     "ts": 9000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 3,
+     "hg": 2,
+     "ag": 1
+    },
+    {
+     "id": 2,
+     "ts": 8000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 4,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 3,
+     "ts": 7000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 5,
+     "hg": 3,
+     "ag": 1
+    },
+    {
+     "id": 4,
+     "ts": 8500000,
+     "league": 100,
+     "season": 2026,
+     "home": 6,
+     "away": 1,
+     "hg": 1,
+     "ag": 1
+    },
+    {
+     "id": 5,
+     "ts": 6000000,
+     "league": 100,
+     "season": 2026,
+     "home": 7,
+     "away": 1,
+     "hg": 2,
+     "ag": 2
+    },
+    {
+     "id": 6,
+     "ts": 9500000,
+     "league": 100,
+     "season": 2026,
+     "home": 3,
+     "away": 2,
+     "hg": 1,
+     "ag": 0
+    },
+    {
+     "id": 7,
+     "ts": 7500000,
+     "league": 100,
+     "season": 2026,
+     "home": 4,
+     "away": 2,
+     "hg": 2,
+     "ag": 3
+    },
+    {
+     "id": 8,
+     "ts": 8200000,
+     "league": 100,
+     "season": 2026,
+     "home": 2,
+     "away": 5,
+     "hg": 4,
+     "ag": 0
+    },
+    {
+     "id": 9,
+     "ts": 5000000,
+     "league": 100,
+     "season": 2025,
+     "home": 1,
+     "away": 2,
+     "hg": 1,
+     "ag": 2
+    },
+    {
+     "id": 10,
+     "ts": 4000000,
+     "league": 100,
+     "season": 2025,
+     "home": 2,
+     "away": 1,
+     "hg": 0,
+     "ag": 1
+    },
+    {
+     "id": 11,
+     "ts": 4500000,
+     "league": 100,
+     "season": 2025,
+     "home": 1,
+     "away": 8,
+     "hg": 2,
+     "ag": 0
+    },
+    {
+     "id": 12,
+     "ts": 4200000,
+     "league": 100,
+     "season": 2025,
+     "home": 8,
+     "away": 2,
+     "hg": 3,
+     "ag": 3
+    },
+    {
+     "id": 13,
+     "ts": 11000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 5,
+     "ag": 5
+    },
+    {
+     "id": 14,
+     "ts": 1000000,
+     "league": 100,
+     "season": 2024,
+     "home": 1,
+     "away": 3,
+     "hg": 4,
+     "ag": 4
+    }
+   ],
+   "h2h": [
+    {
+     "id": 9,
+     "ts": 5000000,
+     "league": 100,
+     "season": 2025,
+     "home": 1,
+     "away": 2,
+     "hg": 1,
+     "ag": 2
+    },
+    {
+     "id": 10,
+     "ts": 4000000,
+     "league": 100,
+     "season": 2025,
+     "home": 2,
+     "away": 1,
+     "hg": 0,
+     "ag": 1
+    },
+    {
+     "id": 13,
+     "ts": 11000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 5,
+     "ag": 5
+    }
+   ],
+   "expected": {
+    "score": 60.0,
+    "key": 60000000,
+    "metrics": {
+     "venue": 60.0,
+     "form": 60.00000000000001,
+     "season_over": 60.0,
+     "season_goals": 60.00000000000001,
+     "h2h": 60.0
+    },
+    "samples": {
+     "home_home": 0,
+     "away_away": 0,
+     "home_last": 0,
+     "away_last": 0,
+     "home_season": 0,
+     "away_season": 0,
+     "h2h": 0
+    },
+    "lambda0": 3.10537859726335
+   }
+  },
+  {
+   "name": "fotbal: same 0:0 -> 0 bodu",
+   "k": 3,
+   "p0": 0.5,
+   "home": 1,
+   "away": 2,
+   "season": 2026,
+   "now": 10000000,
+   "matches": [
+    {
+     "id": 40,
+     "ts": 9000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 41,
+     "ts": 8999999,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 42,
+     "ts": 8999998,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 43,
+     "ts": 8999997,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 44,
+     "ts": 8999996,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 45,
+     "ts": 8999995,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    }
+   ],
+   "h2h": [
+    {
+     "id": 40,
+     "ts": 9000000,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 41,
+     "ts": 8999999,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 42,
+     "ts": 8999998,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 43,
+     "ts": 8999997,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 44,
+     "ts": 8999996,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    },
+    {
+     "id": 45,
+     "ts": 8999995,
+     "league": 100,
+     "season": 2026,
+     "home": 1,
+     "away": 2,
+     "hg": 0,
+     "ag": 0
+    }
+   ],
+   "expected": {
+    "score": 0.0,
+    "key": 0,
+    "metrics": {
+     "venue": 0.0,
+     "form": 0.0,
+     "season_over": 0.0,
+     "season_goals": 0.0,
+     "h2h": 0.0
+    },
+    "samples": {
+     "home_home": 5,
+     "away_away": 5,
+     "home_last": 5,
+     "away_last": 5,
+     "home_season": 6,
+     "away_season": 6,
+     "h2h": 5
+    },
+    "lambda0": 2.67406031372356
+   }
+  },
+  {
+   "name": "hokej REG60: plna ukazka (k = 6)",
+   "k": 6,
+   "p0": 0.55,
+   "home": 11,
+   "away": 12,
+   "season": 2025,
+   "now": 9500000,
+   "matches": [
+    {
+     "id": 21,
+     "ts": 9000000,
+     "league": 100,
+     "season": 2025,
+     "home": 11,
+     "away": 13,
+     "hg": 4,
+     "ag": 3
+    },
+    {
+     "id": 22,
+     "ts": 8900000,
+     "league": 100,
+     "season": 2025,
+     "home": 14,
+     "away": 11,
+     "hg": 2,
+     "ag": 2
+    },
+    {
+     "id": 23,
+     "ts": 8800000,
+     "league": 100,
+     "season": 2025,
+     "home": 11,
+     "away": 15,
+     "hg": 3,
+     "ag": 2
+    },
+    {
+     "id": 24,
+     "ts": 8700000,
+     "league": 100,
+     "season": 2025,
+     "home": 16,
+     "away": 12,
+     "hg": 1,
+     "ag": 4
+    },
+    {
+     "id": 25,
+     "ts": 8600000,
+     "league": 100,
+     "season": 2025,
+     "home": 12,
+     "away": 13,
+     "hg": 5,
+     "ag": 3
+    },
+    {
+     "id": 26,
+     "ts": 8500000,
+     "league": 100,
+     "season": 2025,
+     "home": 17,
+     "away": 12,
+     "hg": 2,
+     "ag": 1
+    },
+    {
+     "id": 27,
+     "ts": 8400000,
+     "league": 100,
+     "season": 2025,
+     "home": 11,
+     "away": 12,
+     "hg": 3,
+     "ag": 3
+    },
+    {
+     "id": 28,
+     "ts": 8300000,
+     "league": 100,
+     "season": 2025,
+     "home": 12,
+     "away": 11,
+     "hg": 2,
+     "ag": 1
+    },
+    {
+     "id": 29,
+     "ts": 8200000,
+     "league": 100,
+     "season": 2025,
+     "home": 11,
+     "away": 16,
+     "hg": 6,
+     "ag": 1
+    },
+    {
+     "id": 30,
+     "ts": 8100000,
+     "league": 100,
+     "season": 2025,
+     "home": 13,
+     "away": 12,
+     "hg": 0,
+     "ag": 2
+    },
+    {
+     "id": 31,
+     "ts": 8000000,
+     "league": 100,
+     "season": 2025,
+     "home": 18,
+     "away": 11,
+     "hg": 4,
+     "ag": 4
+    },
+    {
+     "id": 32,
+     "ts": 7900000,
+     "league": 100,
+     "season": 2025,
+     "home": 12,
+     "away": 17,
+     "hg": 3,
+     "ag": 4
+    }
+   ],
+   "h2h": [
+    {
+     "id": 27,
+     "ts": 8400000,
+     "league": 100,
+     "season": 2025,
+     "home": 11,
+     "away": 12,
+     "hg": 3,
+     "ag": 3
+    },
+    {
+     "id": 28,
+     "ts": 8300000,
+     "league": 100,
+     "season": 2025,
+     "home": 12,
+     "away": 11,
+     "hg": 2,
+     "ag": 1
+    }
+   ],
+   "expected": {
+    "score": 46.71159178723343,
+    "key": 46711592,
+    "metrics": {
+     "venue": 51.0,
+     "form": 38.40393451669368,
+     "season_over": 50.0,
+     "season_goals": 43.40405438706676,
+     "h2h": 53.0
+    },
+    "samples": {
+     "home_home": 4,
+     "away_away": 4,
+     "home_last": 5,
+     "away_last": 5,
+     "home_season": 7,
+     "away_season": 7,
+     "h2h": 2
+    },
+    "lambda0": 5.973162176348199
+   }
+  },
+  {
+   "name": "hokej: bez historie = neutralni 100*p0",
+   "k": 6,
+   "p0": 0.4366,
+   "home": 11,
+   "away": 12,
+   "season": 2025,
+   "now": 9500000,
+   "matches": [],
+   "h2h": [],
+   "expected": {
+    "score": 43.66,
+    "key": 43660000,
+    "metrics": {
+     "venue": 43.66,
+     "form": 43.66,
+     "season_over": 43.66,
+     "season_goals": 43.66,
+     "h2h": 43.66
+    },
+    "samples": {
+     "home_home": 0,
+     "away_away": 0,
+     "home_last": 0,
+     "away_last": 0,
+     "home_season": 0,
+     "away_season": 0,
+     "h2h": 0
+    },
+    "lambda0": 5.300421908492883
+   }
+  }
+ ],
+ "poisson_over": [
+  {
+   "lam": 0.0,
+   "k": 3,
+   "value": 0.0
+  },
+  {
+   "lam": 1.0,
+   "k": 3,
+   "value": 0.08030139707139416
+  },
+  {
+   "lam": 2.5,
+   "k": 3,
+   "value": 0.4561868841166705
+  },
+  {
+   "lam": 3.2,
+   "k": 3,
+   "value": 0.6200962589216269
+  },
+  {
+   "lam": 6.0,
+   "k": 6,
+   "value": 0.5543203586353888
+  },
+  {
+   "lam": 5.5,
+   "k": 6,
+   "value": 0.47108131347413795
+  },
+  {
+   "lam": 12.0,
+   "k": 6,
+   "value": 0.9796589705830716
+  }
+ ],
+ "neutral_goals": [
+  {
+   "p0": 0.35,
+   "k": 3,
+   "lambda0": 2.098634763837664
+  },
+  {
+   "p0": 0.5,
+   "k": 3,
+   "lambda0": 2.67406031372356
+  },
+  {
+   "p0": 0.85,
+   "k": 3,
+   "lambda0": 4.723051563394666
+  },
+  {
+   "p0": 0.3,
+   "k": 6,
+   "lambda0": 4.517138294070087
+  },
+  {
+   "p0": 0.55,
+   "k": 6,
+   "lambda0": 5.973162176348199
+  },
+  {
+   "p0": 0.9221,
+   "k": 6,
+   "lambda0": 9.73267640655449
+  }
+ ]
+}

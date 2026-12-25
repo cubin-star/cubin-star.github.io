@@ -8,7 +8,9 @@ pfo/generate_tips.py a stejny zebricek pfo/league_ranking.json (527 soutezi).
   - vylouceno Rusko, Belorusko, Ukrajina, zeny, mladez, rezervy, pohary, play-off
     a pratelska utkani (stejne jako PFO),
   - median kurzu Over 2.5 (bet 5) pres min. 3 ruzne bookmakery v rozmezi 1.70-2.00 vcetne,
-  - max. 1 zapas ze souteze; v soutezi zapas s nejvyssim medianem (pri shode drivejsi vykop),
+  - max. 1 zapas ze souteze; jediny vyhovujici zapas souteze se vybere primo, z 2+ vyhovujicich
+    zapas s nejvyssim OVER SCORE (over_score.py, OVER_SCORE.md; pri shode vyssi median,
+    drivejsi vykop, nizsi fixture ID),
   - zadne dalsi statisticke filtry a zadne uvolnovani podminek.
 Navic: nikdy se nevybere zapas, ktery je v tips.json (Profi Football Overs). Porovnava se
 podle normalizovanych nazvu tymu (diakritika, velikost pismen, interpunkce, zkratky typu
@@ -362,7 +364,7 @@ def main(argv=None):
         picks = pfo.select(ranking, by_league,
                            lambda fid: pfo.over25_odds(api.get("odds", {"fixture": fid, "bet": pfo.BET_ID})
                                                        .get("response")),
-                           stats)
+                           stats, scorer=pfo.make_scorer(api, now))
         if any(is_pfo_match(p, pfo_tips) for p in picks):
             raise RuntimeError("vyber obsahuje zapas z tips.json")
         if any(p["league_id"] in pfo_league_ids for p in picks):
@@ -382,7 +384,8 @@ def main(argv=None):
         r = p["ranking"]
         print(f"    #{p['position']} {p['country']} / {p['league']} (Over 2.5 {pfo.over_pct(r):.2f} %, "
               f"{r['over']}/{r['played']}) | {t['Match']} | {t['Date']} | median {p['median']} -> "
-              f"{t['Odds']} | bookmakeru {p['bookmakers']}{' | locked' if t.get('locked') else ''}")
+              f"{t['Odds']} | bookmakeru {p['bookmakers']}{pfo.over_score.label(p)}"
+              f"{' | locked' if t.get('locked') else ''}")
     pfo.print_usage(api)
     if dry_run:
         print("\nDRY-RUN - fotbal.json se nezapisuje. Obsah by byl:\n" + dumps_tips(tips))

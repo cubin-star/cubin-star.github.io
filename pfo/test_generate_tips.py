@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -9,6 +11,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_tips as g  # noqa: E402
+import over_score  # noqa: E402
 
 NOW = datetime(2026, 12, 18, 6, 30, tzinfo=timezone.utc)
 
@@ -22,10 +25,23 @@ ORIGINAL = (
 
 
 def fixture(fid, league_id, kickoff, status="NS", name="League", country="Spain", rnd="Regular Season - 10",
-            home="Home", away="Away"):
-    return {"fixture": {"id": fid, "timestamp": int(kickoff.timestamp()), "status": {"short": status}},
-            "league": {"id": league_id, "name": name, "country": country, "round": rnd},
-            "teams": {"home": {"name": home}, "away": {"name": away}}}
+            home="Home", away="Away", home_id=None, away_id=None, season=2026, goals=None):
+    f = {"fixture": {"id": fid, "timestamp": int(kickoff.timestamp()), "status": {"short": status}},
+         "league": {"id": league_id, "name": name, "country": country, "round": rnd, "season": season},
+         "teams": {"home": {"name": home, "id": home_id}, "away": {"name": away, "id": away_id}}}
+    if goals is not None:
+        f["score"] = {"fulltime": {"home": goals[0], "away": goals[1]}}
+        f["goals"] = {"home": goals[0], "away": goals[1]}
+    return f
+
+
+def neutral_scorer(calls=None):
+    """Scorer bez historie: vsichni kandidati souteze maji neutralni skore 100 * p0 (shoda)."""
+    def scorer(lg, cands):
+        if calls is not None:
+            calls.append((lg["league_id"], [c["fixture_id"] for c in cands]))
+        return [over_score.compute(3, lg["over"] / lg["played"], None, None, None, [], [], 0) for _ in cands]
+    return scorer
 
 
 def odds_response(*odds, bet_id=5, value="Over 2.5"):
@@ -101,19 +117,25 @@ class FilterTests(unittest.TestCase):
         stats = {}
         result = g.filter_fixtures(fixtures, {10}, NOW, stats)
         self.assertEqual([c["fixture_id"] for c in result[10]], [1, 11])
+        self.assertEqual({k: result[10][0][k] for k in ("season", "home_id", "away_id")},
+                         {"season": 2026, "home_id": None, "away_id": None})
+        with_ids = g.filter_fixtures([fixture(1, 10, t, home_id=7, away_id=8, season=2025)], {10}, NOW, {})
+        self.assertEqual({k: with_ids[10][0][k] for k in ("season", "home_id", "away_id")},
+                         {"season": 2025, "home_id": 7, "away_id": 8})
         self.assertEqual(stats, {"postupuje ke kurzum": 2, "stav neni NS": 1, "mimo 24h okno": 2,
                                  "soutez mimo zebricek": 1, "vyloucena zeme": 1, "vyloucena soutez": 3,
                                  "play-off / vyrazovaci kolo": 1})
 
 
 class SelectionTests(unittest.TestCase):
-    def run_select(self, ranking, by_league, odds_by_fixture):
+    def run_select(self, ranking, by_league, odds_by_fixture, scorer=None):
         calls = []
+        self.scored = []
 
         def fetch(fid):
             calls.append(fid)
             return g.over25_odds(odds_response(*odds_by_fixture.get(fid, [])))
-        picks = g.select(ranking, by_league, fetch, {}, log=lambda *_: None)
+        picks = g.select(ranking, by_league, fetch, {}, log=lambda *_: None, scorer=scorer or neutral_scorer(self.scored))
         return picks, calls
 
     def cand(self, fid, league_id, hours):
@@ -126,8 +148,25 @@ class SelectionTests(unittest.TestCase):
                      2: [self.cand(21, 2, 2)], 3: [self.cand(31, 3, 2)]}
         odds = {11: ["1.90"] * 3, 12: ["1.95"] * 3, 13: ["1.95"] * 3, 21: ["1.75"] * 3, 31: ["1.80"] * 3}
         picks, calls = self.run_select(ranking, by_league, odds)
-        self.assertEqual([p["fixture_id"] for p in picks], [13, 21])  # shoda medianu -> drivejsi vykop
+        self.assertEqual([p["fixture_id"] for p in picks], [13, 21])  # shoda skore i medianu -> drivejsi vykop
         self.assertNotIn(31, calls)
+        self.assertEqual(self.scored, [(1, [13, 11, 12])])            # liga 2 ma jediny vyhovujici zapas
+        self.assertIsNone(picks[1]["over_score"])
+
+    def test_score_beats_odds_and_scorer_gets_only_qualifying(self):
+        ranking = [league(1, 80)]
+        by_league = {1: [self.cand(11, 1, 2), self.cand(12, 1, 3), self.cand(13, 1, 4)]}
+        odds = {11: ["1.99"] * 3, 12: ["1.71"] * 3, 13: ["2.10"] * 3}
+        seen = []
+
+        def scorer(lg, cands):
+            seen.append([c["fixture_id"] for c in cands])
+            return [over_score.compute(3, 0.8, None, None, None, [], [], 0) | {"key": key, "score": key / 1e6}
+                    for key in (50_000_000 if c["fixture_id"] == 11 else 71_000_000 for c in cands)]
+        picks, _ = self.run_select(ranking, by_league, odds, scorer)
+        self.assertEqual(seen, [[11, 12]])                            # 13 nesplnil kurz -> neni kandidat
+        self.assertEqual(picks[0]["fixture_id"], 12)                 # nizsi kurz, vyssi OVER SCORE
+        self.assertEqual(g.to_tip(picks[0])["odds"], "1.71")
 
     def test_skips_league_without_valid_odds(self):
         ranking = [league(1, 80), league(2, 70), league(3, 60)]
@@ -158,6 +197,197 @@ class RankingTests(unittest.TestCase):
             self.assertGreaterEqual(l["played"], 30)
             self.assertNotIn(l["country"].lower(), g.EXCLUDED_COUNTRIES)
             self.assertIsNone(g.EXCLUDED_LEAGUE.search(l["league"]), l["league"])
+
+
+class FixedDateTime(datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return NOW.astimezone(tz) if tz else NOW.replace(tzinfo=None)
+
+
+def team_history(league_id, home_id, away_id, goals, start, season=2026):
+    """5 domacich zapasu tymu home_id a 5 venkovnich zapasu tymu away_id (souper 99) pred NOW."""
+    out = []
+    for i in range(5):
+        ts = NOW - timedelta(days=7 * (i + 1))
+        out.append(fixture(start + i, league_id, ts, status="FT", home_id=home_id, away_id=99, season=season, goals=goals))
+        out.append(fixture(start + 10 + i, league_id, ts, status="FT", home_id=99, away_id=away_id, season=season, goals=goals))
+    return out
+
+
+class MainOverScoreTests(unittest.TestCase):
+    """End-to-end main() s falesnym API (fixtures dne, odds, historie souteze, H2H)."""
+    RANKING = [league(1, 85), league(2, 35), league(3, 60)]
+
+    def run_main(self, fixtures, odds, seasons=None, h2h=None, fail_on=None, ranking=None, old_tips=None):
+        calls = []
+
+        class FakeApi(g.Api):
+            def get(self, path, params):
+                self.count += 1
+                calls.append((path, dict(params)))
+                if fail_on and fail_on(path, params):
+                    raise g.ApiError("HTTP 500 (po 3 pokusech)")
+                if path == "fixtures" and "date" in params:
+                    return {"response": fixtures if params["date"] == NOW.date().isoformat() else []}
+                if path == "fixtures":
+                    return {"response": (seasons or {}).get((params["league"], params["season"]), [])}
+                if path == "fixtures/headtohead":
+                    return {"response": (h2h or {}).get(params["h2h"], [])}
+                if path == "odds":
+                    return {"response": odds_response(*odds.get(params["fixture"], []))}
+                raise AssertionError(path)
+
+        with tempfile.TemporaryDirectory() as d:
+            tips = Path(d) / "tips.json"
+            if old_tips is not None:
+                tips.write_text(g.dumps_tips(old_tips), encoding="utf-8")
+            with mock.patch.object(g, "TIPS_FILE", tips), mock.patch.object(g, "Api", FakeApi), \
+                    mock.patch.object(g, "datetime", FixedDateTime), \
+                    mock.patch.object(g, "load_ranking", lambda: list(ranking or self.RANKING)), \
+                    mock.patch.dict("os.environ", {"API_FOOTBALL_KEY1": "test", "DRY_RUN": ""}), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                code = g.main([])
+            self.log = out.getvalue()
+            raw = tips.read_text(encoding="utf-8") if tips.exists() else None
+        history = [c for c in calls if c[0] == "fixtures/headtohead" or (c[0] == "fixtures" and "league" in c[1])]
+        return code, raw, calls, history
+
+    def match(self, fid, league_id, hours, home_id, away_id):
+        return fixture(fid, league_id, NOW + timedelta(hours=hours), home=f"T{home_id}", away=f"T{away_id}",
+                       home_id=home_id, away_id=away_id)
+
+    def standard(self):
+        """Liga 1 (85 %) i liga 2 (35 %): dva vyhovujici zapasy, golovejsi par ma NIZSI kurz.
+        Liga 3 ma take dva vyhovujici zapasy, ale po naplneni PICK_COUNT se uz nezpracuje."""
+        fixtures = [self.match(101, 1, 3, 1, 2), self.match(102, 1, 4, 3, 4),
+                    self.match(201, 2, 3, 11, 12), self.match(202, 2, 4, 13, 14),
+                    self.match(301, 3, 3, 21, 22), self.match(302, 3, 4, 23, 24)]
+        odds = {101: ["1.72"] * 3, 102: ["1.98"] * 3, 201: ["1.80"] * 3, 202: ["1.99"] * 3,
+                301: ["1.90"] * 3, 302: ["1.95"] * 3}
+        seasons = {(1, 2026): team_history(1, 1, 2, (3, 1), 1000) + team_history(1, 3, 4, (1, 0), 1100),
+                   (2, 2026): team_history(2, 11, 12, (2, 2), 2000) + team_history(2, 13, 14, (0, 0), 2100)}
+        return fixtures, odds, seasons
+
+    def test_highest_over_score_beats_highest_odds_in_high_and_low_league(self):
+        fixtures, odds, seasons = self.standard()
+        code, raw, calls, history = self.run_main(fixtures, odds, seasons)
+        self.assertEqual(code, 0)
+        tips = json.loads(raw)
+        self.assertEqual([t["match"] for t in tips], ["T1 - T2", "T11 - T12"])
+        self.assertEqual([t["odds"] for t in tips], ["1.72", "1.80"])
+        # presne poradi pozadavku: 2x fixtures dne, kurzy ligy 1, historie ligy 1, kurzy ligy 2, historie ligy 2
+        self.assertEqual(calls[2:], [
+            ("odds", {"fixture": 101, "bet": 5}), ("odds", {"fixture": 102, "bet": 5}),
+            ("fixtures", {"league": 1, "season": 2026}),
+            ("fixtures/headtohead", {"h2h": "1-2"}), ("fixtures/headtohead", {"h2h": "3-4"}),
+            ("odds", {"fixture": 201, "bet": 5}), ("odds", {"fixture": 202, "bet": 5}),
+            ("fixtures", {"league": 2, "season": 2026}),
+            ("fixtures/headtohead", {"h2h": "11-12"}), ("fixtures/headtohead", {"h2h": "13-14"})])
+        self.assertFalse(any(c[1].get("league") == 3 or c[1].get("fixture") in (301, 302) for c in calls))
+        # JSON kontrakt beze zmen
+        self.assertEqual(raw, g.dumps_tips(tips))
+        for t in tips:
+            self.assertEqual(list(t), ["league", "match", "kickoff", "tip", "odds"])
+            self.assertEqual(t["tip"], "Over 2.5")
+
+    def test_single_qualifying_candidate_without_history_requests(self):
+        fixtures, odds, seasons = self.standard()
+        odds[102] = ["2.05"] * 3           # mimo 1.70-2.00
+        odds[202] = ["1.80", "1.80"]       # jen 2 bookmakeri
+        code, raw, calls, history = self.run_main(fixtures, odds, seasons)
+        self.assertEqual(code, 0)
+        self.assertEqual([t["match"] for t in json.loads(raw)], ["T1 - T2", "T11 - T12"])
+        self.assertEqual(history, [])
+        self.assertEqual(len(calls), 6)                               # 2x fixtures + 4x odds
+
+    def test_empty_history_neutral_then_original_tie_break(self):
+        fixtures, odds, _ = self.standard()
+        code, raw, _, history = self.run_main(fixtures, odds, seasons={})
+        self.assertEqual(code, 0)
+        # bez historie shodne neutralni skore -> vyssi median jako drive
+        self.assertEqual([t["match"] for t in json.loads(raw)], ["T3 - T4", "T13 - T14"])
+        self.assertIn(("fixtures", {"league": 1, "season": 2025}), history)   # kratka sezona -> predchozi
+
+    def test_original_conditions_kept(self):
+        fixtures, odds, seasons = self.standard()
+        fixtures += [fixture(401, 4, NOW + timedelta(hours=2), country="Russia", home_id=1, away_id=2),
+                     fixture(102, 1, NOW + timedelta(hours=4), home="T3", away="T4", home_id=3, away_id=4)]
+        odds.update({101: ["1.69"] * 3, 102: ["2.01"] * 3})
+        code, raw, calls, _ = self.run_main(fixtures, odds, seasons, ranking=self.RANKING + [league(4, 99)])
+        self.assertEqual(code, 0)
+        tips = json.loads(raw)
+        self.assertEqual(len(tips), g.PICK_COUNT)
+        self.assertEqual([t["match"] for t in tips], ["T11 - T12", "T23 - T24"])   # liga 3 bez historie -> median
+        self.assertTrue(all("1.70" <= t["odds"] <= "2.00" for t in tips))
+        self.assertNotIn(("fixtures", {"league": 1, "season": 2026}), calls)
+
+    def test_technical_error_in_history_fails_closed(self):
+        fixtures, odds, seasons = self.standard()
+        old = [{"league": "A", "match": "a - b", "kickoff": "2026-12-18T07:00:00+01:00", "tip": "Over 2.5", "odds": "1.80"},
+               {"league": "B", "match": "c - d", "kickoff": "2999-01-01T10:00:00+01:00", "tip": "Over 2.5", "odds": "1.90"}]
+        for fail_on in (lambda p, q: p == "fixtures/headtohead", lambda p, q: p == "fixtures" and "league" in q):
+            code, raw, _, _ = self.run_main(fixtures, odds, seasons, fail_on=fail_on, old_tips=old)
+            self.assertEqual(code, 1)
+            self.assertEqual(json.loads(raw), [old[1]])               # zadny novy vyber, jen odstraneni zahajenych
+
+    def test_invalid_history_response_is_error_not_zero(self):
+        fixtures, odds, seasons = self.standard()
+        seasons[(1, 2026)] = None
+        code, raw, _, _ = self.run_main(fixtures, odds, seasons)
+        self.assertEqual(code, 1)
+        self.assertIsNone(raw)
+
+    def test_real_api_limit_counts_history_requests(self):
+        """Skutecne Api.get (bez site): MAX_REQUESTS a rate limiter plati i pro historii."""
+        fixtures, odds, seasons = self.standard()
+        urls = []
+
+        class Resp:
+            headers = {"x-ratelimit-requests-remaining": "7000", "x-ratelimit-requests-limit": "7500"}
+
+            def __init__(self, body):
+                self.body = body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return json.dumps(self.body).encode("utf-8")
+
+        def urlopen(request, timeout):
+            url = request.full_url
+            urls.append(url)
+            q = dict(p.split("=", 1) for p in url.split("?", 1)[1].split("&"))
+            if "/odds?" in url:
+                return Resp({"errors": [], "response": odds_response(*odds[int(q["fixture"])])})
+            if "/fixtures/headtohead?" in url:
+                return Resp({"errors": [], "response": []})
+            if "date" in q:
+                return Resp({"errors": [], "response": fixtures if q["date"] == NOW.date().isoformat() else []})
+            return Resp({"errors": [], "response": seasons.get((int(q["league"]), int(q["season"])), [])})
+
+        def run(limit):
+            urls.clear()
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(g, "TIPS_FILE", Path(d) / "tips.json"), \
+                    mock.patch.object(g, "MAX_REQUESTS", limit), mock.patch.object(g, "MIN_INTERVAL", 0), \
+                    mock.patch.object(g.urllib.request, "urlopen", urlopen), \
+                    mock.patch.object(g, "datetime", FixedDateTime), \
+                    mock.patch.object(g, "load_ranking", lambda: list(self.RANKING)), \
+                    mock.patch.dict("os.environ", {"API_FOOTBALL_KEY1": "test", "DRY_RUN": ""}), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                return g.main([]), out.getvalue(), (Path(d) / "tips.json").exists()
+
+        code, log, written = run(12)
+        self.assertEqual((code, len(urls), written), (0, 12, True))
+        self.assertIn("API pozadavku v tomto behu: 12 | zbyva 7000/7500 za den", log)
+        self.assertTrue(any("/fixtures/headtohead?h2h=1-2" in u for u in urls))
+        code, log, written = run(11)
+        self.assertEqual((code, len(urls), written), (1, 11, False))
+        self.assertIn("prekrocen limit 11 pozadavku", log)
 
 
 class FailureTests(unittest.TestCase):
