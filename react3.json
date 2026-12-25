@@ -1,74 +1,74 @@
 [
   {
-    "fixtureId": 1607497,
-    "league": "Ligue 1",
-    "match": "Olympique Béja - CS Sfaxien",
-    "kickoff": "2026-12-24T14:00:00+01:00",
-    "tip": "Away win",
-    "odds": "2.00",
+    "fixtureId": 1660714,
+    "league": "Premier League",
+    "match": "Gendrim - Nouakchott King's",
+    "kickoff": "2026-12-25T20:50:00+01:00",
+    "tip": "Home win",
+    "odds": "2.24",
     "group": 1
   },
   {
-    "fixtureId": 1634514,
-    "league": "Division 2",
-    "match": "Al Taraji - Al Rayan",
-    "kickoff": "2026-12-24T12:55:00+01:00",
+    "fixtureId": 1651273,
+    "league": "Premier League",
+    "match": "Al Ittifaq Maqaba - A'Ali",
+    "kickoff": "2026-12-25T16:00:00+01:00",
     "tip": "Home win",
-    "odds": "2.05",
-    "group": 1
-  },
-  {
-    "fixtureId": 1647261,
-    "league": "Senior Shield",
-    "match": "Wofoo Tai Po - Eastern",
-    "kickoff": "2026-12-25T08:00:00+01:00",
-    "tip": "Home win",
-    "odds": "2.16",
-    "group": 2
-  },
-  {
-    "fixtureId": 1648071,
-    "league": "State Cup",
-    "match": "Maccabi Yavne - Maccabi Herzliya",
-    "kickoff": "2026-12-24T18:00:00+01:00",
-    "tip": "Away win",
     "odds": "1.78",
+    "group": 1
+  },
+  {
+    "fixtureId": 1621440,
+    "league": "Liga Alef",
+    "match": "Maccabi K. Ata Bialik - Beitar Nahariya",
+    "kickoff": "2026-12-25T10:30:00+01:00",
+    "tip": "Away win",
+    "odds": "2.12",
     "group": 2
   },
   {
-    "fixtureId": 1590128,
-    "league": "Superliga",
-    "match": "Teuta Durrës - Egnatia Rrogozhinë",
-    "kickoff": "2026-12-24T18:30:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.13",
-    "group": 3
-  },
-  {
-    "fixtureId": 1598123,
-    "league": "Thai League 1",
-    "match": "Lamphun Warrior - Ratchaburi",
-    "kickoff": "2026-12-24T13:00:00+01:00",
+    "fixtureId": 1595155,
+    "league": "Second League",
+    "match": "Mega Sport - El Mansura",
+    "kickoff": "2026-12-25T13:30:00+01:00",
     "tip": "Away win",
-    "odds": "1.92",
+    "odds": "1.85",
+    "group": 2
+  },
+  {
+    "fixtureId": 1659799,
+    "league": "Ligue 2",
+    "match": "WA Tlemcen - WA Mostaganem",
+    "kickoff": "2026-12-25T15:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.80",
     "group": 3
   },
   {
-    "fixtureId": 1649623,
-    "league": "Persian Gulf Pro League",
-    "match": "ZOB Ahan - Kheybar Khorramabad",
-    "kickoff": "2026-12-24T12:30:00+01:00",
+    "fixtureId": 1648064,
+    "league": "State Cup",
+    "match": "Hapoel Kfar Shalem - Hapoel Afula",
+    "kickoff": "2026-12-25T13:00:00+01:00",
     "tip": "Home win",
-    "odds": "2.10",
+    "odds": "2.15",
+    "group": 3
+  },
+  {
+    "fixtureId": 1649327,
+    "league": "Premier League",
+    "match": "Al Watan - Al-Magd",
+    "kickoff": "2026-12-25T14:30:00+01:00",
+    "tip": "Home win",
+    "odds": "2.01",
     "group": 4
   },
   {
-    "fixtureId": 1643089,
-    "league": "Pro League",
-    "match": "Sharjah FC - Al Ain",
-    "kickoff": "2026-12-24T16:35:00+01:00",
-    "tip": "Away win",
-    "odds": "1.85",
+    "fixtureId": 1649628,
+    "league": "Persian Gulf Pro League",
+    "match": "Foolad FC - Gol Gohar",
+    "kickoff": "2026-12-25T14:30:00+01:00",
+    "tip": "Home win",
+    "odds": "2.05",
     "group": 4
   }
 ]

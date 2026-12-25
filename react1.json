@@ -1,58 +1,58 @@
 [
   {
-    "fixtureId": 1590125,
-    "league": "Superliga",
-    "match": "Dinamo Tirana - Tirana",
-    "kickoff": "2026-12-24T18:30:00+01:00",
-    "tip": "Home win",
-    "odds": "1.99"
+    "fixtureId": 1659797,
+    "league": "Ligue 2",
+    "match": "JSM Skikda - MO Constantine",
+    "kickoff": "2026-12-25T15:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.31"
   },
   {
-    "fixtureId": 1621727,
-    "league": "Liga Alef",
-    "match": "Hapoel Ramat HaSharon - Hapoel Hadera",
-    "kickoff": "2026-12-24T15:00:00+01:00",
-    "tip": "Home win",
-    "odds": "2.22"
-  },
-  {
-    "fixtureId": 1648072,
+    "fixtureId": 1648063,
     "league": "State Cup",
-    "match": "Maccabi Kiryat Malachi - Ironi Tiberias",
-    "kickoff": "2026-12-24T18:00:00+01:00",
+    "match": "Hapoel Katamon - Hapoel Haifa",
+    "kickoff": "2026-12-25T13:00:00+01:00",
     "tip": "Away win",
+    "odds": "2.18"
+  },
+  {
+    "fixtureId": 1634516,
+    "league": "Division 2",
+    "match": "Mudhar Club - Afif",
+    "kickoff": "2026-12-25T16:40:00+01:00",
+    "tip": "Home win",
     "odds": "1.80"
   },
   {
-    "fixtureId": 1659622,
-    "league": "Premier League",
-    "match": "Tru-Juice - Montego Bay United",
-    "kickoff": "2026-12-24T21:00:00+01:00",
+    "fixtureId": 1628081,
+    "league": "Iraqi League",
+    "match": "Al Shorta - Al Quwa Al Jawiya",
+    "kickoff": "2026-12-25T12:00:00+01:00",
+    "tip": "Home win",
+    "odds": "1.75"
+  },
+  {
+    "fixtureId": 1644319,
+    "league": "Division 1",
+    "match": "Emirates Club - Dibba Al Hisn",
+    "kickoff": "2026-12-25T13:45:00+01:00",
     "tip": "Away win",
     "odds": "2.25"
   },
   {
-    "fixtureId": 1598122,
-    "league": "Thai League 1",
-    "match": "Pattani - Chonburi FC",
-    "kickoff": "2026-12-24T12:00:00+01:00",
+    "fixtureId": 1621436,
+    "league": "Liga Alef",
+    "match": "Hapoel Migdal HaEmek - Tira",
+    "kickoff": "2026-12-25T11:30:00+01:00",
     "tip": "Away win",
-    "odds": "2.02"
+    "odds": "2.22"
   },
   {
-    "fixtureId": 1628082,
-    "league": "Iraqi League",
-    "match": "Al Talaba - Erbil",
-    "kickoff": "2026-12-24T16:30:00+01:00",
-    "tip": "Away win",
-    "odds": "2.10"
-  },
-  {
-    "fixtureId": 1649334,
-    "league": "Premier League",
-    "match": "Darnes - Al-Akhdar",
-    "kickoff": "2026-12-24T14:00:00+01:00",
+    "fixtureId": 1594957,
+    "league": "Second League",
+    "match": "Proxy - El Dakhleya",
+    "kickoff": "2026-12-25T13:30:00+01:00",
     "tip": "Home win",
-    "odds": "2.00"
+    "odds": "2.25"
   }
 ]
