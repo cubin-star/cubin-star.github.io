@@ -1,6 +1,16 @@
 [
   {
     "sport": "basketball",
+    "league": "B League",
+    "match": "Levanga Hokkaido vs Gunma",
+    "tip": "Over 164.5",
+    "odds": "1.30",
+    "date": "2026-12-25T10:05:00+00:00",
+    "score": "83:81",
+    "result": "✗"
+  },
+  {
+    "sport": "basketball",
     "league": "Eurocup",
     "match": "Venezia vs Maxima Roma",
     "tip": "Over 160.5",
@@ -1988,15 +1998,5 @@
     "date": "2026-10-25T14:00:00+00:00",
     "score": "0:1",
     "result": "✗"
-  },
-  {
-    "sport": "football",
-    "league": "Premier League",
-    "match": "Manchester United vs Bournemouth",
-    "tip": "Over 1.5",
-    "odds": "1.19",
-    "date": "2026-10-25T14:00:00+00:00",
-    "score": "0:3",
-    "result": "✓"
   }
 ]
