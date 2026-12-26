@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-25T05:30:00Z",
+    "matches": [
+      {
+        "league": "Liga Alef",
+        "match": "Shimshon Tel Aviv - Hapoel Herzliya",
+        "tip": "Over 2.5",
+        "odds": "1.91",
+        "score": "0:2",
+        "result": "✗"
+      },
+      {
+        "league": "Thai League 2",
+        "match": "Chainat - Police Tero",
+        "tip": "Over 2.5",
+        "odds": "1.78",
+        "score": "2:0",
+        "result": "✗"
+      }
+    ]
+  },
+  {
     "date": "2026-12-24T05:30:00Z",
     "matches": [
       {
