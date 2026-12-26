@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "league": "Premier League",
+    "match": "Everton - Sunderland",
+    "kickoff": "2026-12-26T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.22"
+  },
+  {
+    "league": "Championship",
+    "match": "Lincoln - West Brom",
+    "kickoff": "2026-12-26T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.25"
+  },
+  {
+    "league": "Championship",
+    "match": "Portsmouth - Watford",
+    "kickoff": "2026-12-26T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.08"
+  },
+  {
+    "league": "Championship",
+    "match": "Preston - Derby",
+    "kickoff": "2026-12-26T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.98"
+  },
+  {
+    "league": "Championship",
+    "match": "Stoke City - Wrexham",
+    "kickoff": "2026-12-26T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.52"
+  }
+]

@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1643087,
-    "league": "Pro League",
-    "match": "Shabab Al Ahli Dubai - Al Wahda FC",
-    "kickoff": "2026-12-25T16:35:00+01:00",
-    "tip": "Home win",
-    "odds": "1.88",
-    "group": 1
-  },
-  {
-    "fixtureId": 1634521,
-    "league": "Division 2",
-    "match": "Hetten FC - Al Qwarah",
-    "kickoff": "2026-12-25T13:35:00+01:00",
-    "tip": "Away win",
-    "odds": "2.07",
-    "group": 1
-  },
-  {
-    "fixtureId": 1628911,
-    "league": "Liga Alef",
-    "match": "Holon Yermiyahu - Ironi Beit Shemesh",
-    "kickoff": "2026-12-25T11:40:00+01:00",
-    "tip": "Home win",
-    "odds": "1.88",
-    "group": 2
-  },
-  {
-    "fixtureId": 1628080,
-    "league": "Iraqi League",
-    "match": "Al Minaa Basra - Al-Jolan SC",
-    "kickoff": "2026-12-25T16:00:00+01:00",
-    "tip": "Home win",
+    "fixtureId": 1576050,
+    "league": "Premier League",
+    "match": "Llandudno - Colwyn Bay",
+    "kickoff": "2026-12-26T15:30:00+01:00",
+    "tip": "Over 2.5",
     "odds": "2.05",
+    "group": 1
+  },
+  {
+    "fixtureId": 1557531,
+    "league": "Premier League",
+    "match": "Fulham - Brighton",
+    "kickoff": "2026-12-26T16:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.84",
+    "group": 1
+  },
+  {
+    "fixtureId": 1593727,
+    "league": "A-League",
+    "match": "Melbourne City - Auckland",
+    "kickoff": "2026-12-27T08:00:00+01:00",
+    "tip": "Home win",
+    "odds": "2.00",
     "group": 2
   },
   {
-    "fixtureId": 1649626,
-    "league": "Persian Gulf Pro League",
-    "match": "Nassaji Mazandaran - Sanat Naft",
-    "kickoff": "2026-12-25T12:30:00+01:00",
+    "fixtureId": 1558722,
+    "league": "Jupiler Pro League",
+    "match": "OH Leuven - KVC Westerlo",
+    "kickoff": "2026-12-26T18:15:00+01:00",
     "tip": "Home win",
-    "odds": "1.85",
+    "odds": "2.00",
+    "group": 2
+  },
+  {
+    "fixtureId": 1563353,
+    "league": "Championship",
+    "match": "Preston - Derby",
+    "kickoff": "2026-12-26T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.98",
     "group": 3
   },
   {
-    "fixtureId": 1659800,
-    "league": "Ligue 2",
-    "match": "US Chaouia - Azazga",
-    "kickoff": "2026-12-25T15:00:00+01:00",
+    "fixtureId": 1634522,
+    "league": "Division 2",
+    "match": "Al Jubail - Al Shoalah",
+    "kickoff": "2026-12-26T13:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.20",
+    "odds": "2.05",
     "group": 3
   }
 ]
