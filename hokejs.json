@@ -1,9 +1,16 @@
 [
   {
-    "league": "SHL",
-    "match": "Malmo vs Linkoping",
+    "league": "DEL",
+    "match": "Straubing Tigers vs Krefeld Pinguine",
     "tip": "Over 3.5",
-    "odds": "1.27",
-    "date": "2026-12-26T14:15:00+00:00"
+    "odds": "1.18",
+    "date": "2026-12-27T15:30:00+00:00"
+  },
+  {
+    "league": "Elite League",
+    "match": "Guildford vs Manchester",
+    "tip": "Over 3.5",
+    "odds": "1.22",
+    "date": "2026-12-27T18:00:00+00:00"
   }
 ]
