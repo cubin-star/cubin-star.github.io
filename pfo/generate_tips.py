@@ -13,10 +13,11 @@ Pravidla vyberu:
 - kurz Over 2.5 z API-Football (bet 5): median pres min. 3 ruzne bookmakery
   v rozmezi 1.70-2.00 vcetne, porovnava se pred zaokrouhlenim,
 - max. 1 zapas ze souteze; zebricek se prochazi od 1. mista a vyber konci
-  po 2 zapasech. Jediny vyhovujici zapas souteze se vybere bez dalsich
-  statistik; z 2+ vyhovujicich zapas s nejvyssim OVER SCORE (over_score.py,
-  OVER_SCORE.md), pri shode vyssi nezaokrouhleny median, drivejsi vykop,
-  nizsi fixture ID.
+  po 2 zapasech. Pro vsechny vyhovujici zapasy souteze (1 i vice) se spocita
+  OVER SCORE (over_score.py, OVER_SCORE.md); nejlepsi = nejvyssi skore, pri shode
+  vyssi nezaokrouhleny median, drivejsi vykop, nizsi fixture ID. Vybere se jen
+  kdyz OVER SCORE >= golovost souteze (100 * over / played) + 4.0 b., jinak se
+  cela soutez preskoci a pokracuje se dalsi.
 
 Vysledek je 2, 1 nebo 0 tipu (prazdne pole). Pri technicke chybe se novy vyber
 nezapise; z tips.json se pouze odstrani jiz zahajene zapasy a skript skonci kodem 1.
@@ -239,20 +240,32 @@ def evaluate_odds(odds):
 
 
 def make_scorer(api, now):
-    """OVER SCORE pro soutez s 2+ vyhovujicimi zapasy. Historie souteze (fixtures league+season)
-    a H2H dvojice se v ramci jednoho behu stahuji nejvyse jednou; chyba API = ApiError."""
+    """OVER SCORE pro soutez s 1+ vyhovujicimi zapasy. Historie souteze (fixtures league+season)
+    a H2H dvojice se v ramci jednoho behu stahuji nejvyse jednou; chyba API = ApiError.
+    scorer.requests = HTTP pozadavky na historii (vcetne opakovani) v tomto behu."""
+    def fetch(path, params):
+        before = api.count
+        try:
+            return api.get(path, params).get("response")
+        finally:
+            scorer.requests += api.count - before
+
     history = over_score.History(
         over_score.FOOTBALL,
-        lambda league_id, season: api.get("fixtures", {"league": league_id, "season": season}).get("response"),
-        lambda league_id, home, away: api.get("fixtures/headtohead", {"h2h": f"{home}-{away}"}).get("response"),
+        lambda league_id, season: fetch("fixtures", {"league": league_id, "season": season}),
+        lambda league_id, home, away: fetch("fixtures/headtohead", {"h2h": f"{home}-{away}"}),
         now)
-    return lambda league, candidates: over_score.score_league(history, league, candidates)
+
+    def scorer(league, candidates):
+        return over_score.score_league(history, league, candidates)
+    scorer.requests = 0
+    return scorer
 
 
-def select(ranking, by_league, fetch_odds, stats, log=print, *, scorer):
+def select(ranking, by_league, fetch_odds, stats, log=print, *, scorer, tally=None):
     """Jeden zapas ze souteze v poradi zebricku. Ze vsech zapasu souteze, ktere splni kurzova
-    pravidla: jediny -> vybran hned, 2+ -> nejvyssi OVER SCORE (scorer), pri shode vyssi median,
-    drivejsi vykop, nizsi fixture_id."""
+    pravidla, nejvyssi OVER SCORE (scorer; pri shode vyssi median, drivejsi vykop, nizsi
+    fixture_id) - jen kdyz splni hranici golovost souteze + 4.0 b., jinak dalsi soutez."""
     picks = []
     for position, league in enumerate(ranking, 1):
         candidates = by_league.get(league["league_id"])
@@ -270,7 +283,7 @@ def select(ranking, by_league, fetch_odds, stats, log=print, *, scorer):
                 f"bookmakeru {len(odds)} | median {med_text} | {reason}")
             if med is not None:
                 qualifying.append(dict(c, median=med, bookmakers=len(odds), position=position, ranking=league))
-        best = over_score.choose(qualifying, scorer, league, "fixture_id", log)
+        best = over_score.choose(qualifying, scorer, league, "fixture_id", log, tally)
         if best:
             picks.append(best)
             if len(picks) == PICK_COUNT:
@@ -327,6 +340,8 @@ def main(argv=None):
 
     api = Api(os.environ.get("API_FOOTBALL_KEY1", "").strip())
     stats = {}
+    tally = over_score.new_tally()
+    scorer = make_scorer(api, now)
     try:
         if not api.key:
             raise ApiError("chybi promenna API_FOOTBALL_KEY1")
@@ -337,7 +352,7 @@ def main(argv=None):
         print(f"Zapasy z /fixtures: {len(fixtures)} | soutezi s kandidaty: {len(by_league)}\n")
         picks = select(ranking, by_league,
                        lambda fid: over25_odds(api.get("odds", {"fixture": fid, "bet": BET_ID}).get("response")),
-                       stats, scorer=make_scorer(api, now))
+                       stats, scorer=scorer, tally=tally)
     except Exception as e:
         print(f"\nTECHNICKA CHYBA: {type(e).__name__}: {e}")
         old = read_tips(TIPS_FILE)
@@ -345,6 +360,7 @@ def main(argv=None):
         print(f"Novy vyber se nezapisuje. tips.json: {len(old)} tipu -> po odstraneni zahajenych {len(kept)}.")
         if not dry_run and kept != old:
             write_tips(TIPS_FILE, kept)
+        print(over_score.summary(tally, scorer.requests))
         print_usage(api)
         return 1
 
@@ -358,6 +374,7 @@ def main(argv=None):
         print(f"    #{p['position']} {p['country']} / {p['league']} (Over 2.5 {over_pct(r):.2f} %, "
               f"{r['over']}/{r['played']}) | {t['match']} | {t['kickoff']} | median {p['median']} -> "
               f"{t['odds']} | bookmakeru {p['bookmakers']}{over_score.label(p)}")
+    print(over_score.summary(tally, scorer.requests))
     print_usage(api)
     if dry_run:
         print("\nDRY-RUN - tips.json se nezapisuje. Obsah by byl:\n" + dumps_tips(tips))

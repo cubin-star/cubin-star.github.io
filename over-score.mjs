@@ -1,12 +1,17 @@
 // OVER SCORE pro Kombik / ACCA (acca-hot.mjs) - aritmeticky shodna implementace
 // over_score.py (PFO, UFO, PHO). Vzorec, neutralni hodnoty a priklady: OVER_SCORE.md.
 //
-// Rozhoduje VYHRADNE mezi vice zapasy jedne souteze, ktere uz splnily vsechny stavajici
-// podminky (vcetne kurzu): 1 zapas -> vybran bez statistik, 2+ -> nejvyssi OVER SCORE,
-// pri shode (6 des. mist) vyssi nezaokrouhleny median, drivejsi vykop, nizsi ID.
+// Hodnoti VYHRADNE zapasy jedne souteze, ktere uz splnily vsechny stavajici podminky
+// (vcetne kurzu): 1+ zapasu -> OVER SCORE pro vsechny, nejlepsi = nejvyssi skore, pri shode
+// (6 des. mist) vyssi nezaokrouhleny median, drivejsi vykop, nizsi ID. Vybran je JEN kdyz
+// OVER SCORE >= 100 * over / played + OVER_SCORE_MIN_MARGIN (4.0 b., inkluzivne, bez stropu 100),
+// jinak se cela soutez preskoci.
 // Technicka chyba API se nikdy nepovazuje za chybejici data ani za nulovou golovost.
 
 export const SAMPLE = 5;
+export const OVER_SCORE_MIN_MARGIN = 4.0;   // absolutni procentni body nad historickou golovosti souteze
+// Jen pro nepresnost IEEE 754 (napr. 63.99999999999999 misto 64.0 u souctu vah); 63.999 neprojde.
+export const MARGIN_TOLERANCE = 1e-9;
 export const WEIGHTS = Object.freeze([['venue', 0.30], ['form', 0.25], ['season_over', 0.20], ['season_goals', 0.15], ['h2h', 0.10]]);
 export const SCORE_DECIMALS = 6;
 const SCORE_SCALE = 10 ** SCORE_DECIMALS;
@@ -169,7 +174,7 @@ function needsPrevious(matches, home, away, nowTs) {
         || n(m => m.home === home || m.away === home) < SAMPLE || n(m => m.home === away || m.away === away) < SAMPLE;
 }
 
-// OVER SCORE pro vsechny vyhovujici kandidaty jedne souteze (volat jen pro 2+ kandidatu).
+// OVER SCORE pro vsechny vyhovujici kandidaty jedne souteze (1 i vice kandidatu).
 // league = { leagueId, over, played }; kandidat = { season, homeId, awayId }.
 export async function scoreLeague(history, league, candidates) {
     const k = history.sport.overGoals, p0 = league.over / league.played, nowTs = history.nowTs;
@@ -192,27 +197,65 @@ export async function scoreLeague(history, league, candidates) {
     return results;
 }
 
-export function describe(r) {
-    const m = r.metrics, n = r.samples;
-    return 'OVER SCORE ' + r.score.toFixed(2) + ' | doma/venku ' + m.venue.toFixed(1) + ' (' + n.home_home + '+' + n.away_away + ') | forma '
-        + m.form.toFixed(1) + ' (' + n.home_last + '+' + n.away_last + ') | sezona ' + m.season_over.toFixed(1) + ' (' + n.home_season + '+'
-        + n.away_season + ') | goly sezony ' + m.season_goals.toFixed(1) + ' | H2H ' + m.h2h.toFixed(1) + ' (' + n.h2h + '/' + SAMPLE + ')';
+// Historicka golovost souteze v % (nezaokrouhlena) a minimalni OVER SCORE (bez omezeni na 100).
+export const leaguePct = league => 100 * league.over / league.played;
+export const requiredScore = league => leaguePct(league) + OVER_SCORE_MIN_MARGIN;
+// Inkluzivni porovnani nezaokrouhlenych hodnot (tolerance jen pro chybu plovouci carky).
+export const passes = (score, required) => score + MARGIN_TOLERANCE >= required;
+export const newTally = () => ({ leagues: 0, candidates: 0, passed: 0, skipped: 0, picked: 0 });
+
+export function summary(t, requests = null) {
+    return 'OVER SCORE souhrn: hodnocenych soutezi ' + t.leagues + ' | hodnocenych kandidatu ' + t.candidates + ' (PASS ' + t.passed + ', SKIP '
+        + (t.candidates - t.passed) + ') | preskocenych soutezi ' + t.skipped + ' | vybranych zapasu ' + t.picked
+        + ' | dodatecnych API pozadavku na OVER SCORE ' + (requests === null ? 'neevidovano' : requests);
 }
+
+export function metricsText(r) {
+    const m = r.metrics, n = r.samples;
+    return 'M1 doma/venku ' + m.venue.toFixed(2) + ' (' + n.home_home + '+' + n.away_away + ') | M2 forma ' + m.form.toFixed(2) + ' (' + n.home_last + '+'
+        + n.away_last + ') | M3 Over sezony ' + m.season_over.toFixed(2) + ' (' + n.home_season + '+' + n.away_season + ') | M4 goly sezony '
+        + m.season_goals.toFixed(2) + ' | M5 H2H ' + m.h2h.toFixed(2) + ' (' + n.h2h + '/' + SAMPLE + ')';
+}
+
+export function describe(r) {
+    return 'OVER SCORE ' + r.score.toFixed(2) + ' | ' + metricsText(r);
+}
+
+const sign = v => (v >= 0 ? '+' : '') + v.toFixed(4);
 
 // Vyber zapasu ze souteze. qualifying = kandidati, kteri splnili VSECHNY stavajici podminky.
 // pick = { median, kickoffMs, id, label } - pristup k udajum kandidata pro rozhodnuti pri shode.
-export async function chooseBest(qualifying, scorer, league, pick, log = () => {}) {
+// Vrati { item, overScore, required } jen kdyz nejlepsi kandidat splni hranici, jinak null.
+export async function chooseBest(qualifying, scorer, league, pick, log = () => {}, tally = null) {
     if (!qualifying.length) return null;
-    if (qualifying.length === 1) { log('    -> jediny vyhovujici zapas, vybran bez dalsich statistik'); return { item: qualifying[0], overScore: null }; }
+    const pct = leaguePct(league), required = requiredScore(league);
+    log('    OVER SCORE | ' + (league.country ?? '?') + ' / ' + (league.league ?? '?') + ' | golovost souteze ' + pct.toFixed(4) + ' % | pozadovane min. OVER SCORE '
+        + required.toFixed(4) + ' (golovost + ' + OVER_SCORE_MIN_MARGIN.toFixed(1) + ' b.) | vyhovujicich kandidatu ' + qualifying.length);
     const results = await scorer(league, qualifying);
     if (!Array.isArray(results) || results.length !== qualifying.length) throw new Error('OVER SCORE: pocet vysledku neodpovida poctu kandidatu');
-    const scored = qualifying.map((item, i) => ({ item, overScore: results[i] }));
-    for (const s of scored) log('    ' + pick.label(s.item) + ' | ' + describe(s.overScore) + ' | median ' + pick.median(s.item));
+    const scored = qualifying.map((item, i) => ({ item, overScore: results[i], required }));
     const best = scored.reduce((a, b) => {
         const d = (b.overScore.key - a.overScore.key) || (pick.median(b.item) - pick.median(a.item))
             || (pick.kickoffMs(a.item) - pick.kickoffMs(b.item)) || (pick.id(a.item) - pick.id(b.item));
         return d > 0 ? b : a;
     });
-    log('    -> vybran nejvyssi OVER SCORE (' + scored.length + ' vyhovujicich): ' + pick.label(best.item));
+    const selected = passes(best.overScore.score, required);
+    for (const s of scored) {
+        log('      ' + pick.label(s.item) + ' | median ' + pick.median(s.item) + ' | ' + metricsText(s.overScore) + ' | OVER SCORE ' + s.overScore.score.toFixed(4)
+            + ' | rozdil vs golovost ' + sign(s.overScore.score - pct) + ' b. | ' + (passes(s.overScore.score, required) ? 'PASS' : 'SKIP') + ' | '
+            + (selected && s === best ? 'VYBRAN' : 'nevybran'));
+    }
+    if (tally) {
+        tally.leagues++;
+        tally.candidates += scored.length;
+        tally.passed += scored.filter(s => passes(s.overScore.score, required)).length;
+        if (selected) tally.picked++; else tally.skipped++;
+    }
+    if (!selected) {
+        log('    -> SOUTEZ PRESKOCENA: nejvyssi OVER SCORE ' + best.overScore.score.toFixed(4) + ' (' + pick.label(best.item) + ') < pozadovane ' + required.toFixed(4)
+            + ' (golovost ' + pct.toFixed(4) + ' % + ' + OVER_SCORE_MIN_MARGIN.toFixed(1) + ' b.), pokracuje se dalsi soutezi');
+        return null;
+    }
+    log('    -> vybran nejvyssi OVER SCORE (' + scored.length + ' vyhovujicich): ' + pick.label(best.item) + ' | ' + best.overScore.score.toFixed(4) + ' >= ' + required.toFixed(4));
     return best;
 }

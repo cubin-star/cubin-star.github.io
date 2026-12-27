@@ -1,15 +1,17 @@
-"""OVER SCORE - rozhodnuti mezi vice vyhovujicimi zapasy uvnitr jedne souteze.
+"""OVER SCORE - hodnoceni vyhovujicich zapasu uvnitr jedne souteze a minimalni hranice.
 
 Pouzivaji: PFO (pfo/generate_tips.py), UFO (generate_tips1.py pres pravidla PFO)
 a PHO (pho/generate_tips.py). Kombik / ACCA (acca-hot.mjs) pouziva aritmeticky
 shodnou implementaci over-score.mjs. Podrobny popis a priklady: OVER_SCORE.md.
 
 Pouziti (zebricky soutezi, kurzova pasma ani ostatni filtry se nemeni):
-- 0 vyhovujicich zapasu v soutezi -> dalsi soutez,
-- 1 vyhovujici zapas -> vybran bez stahovani statistik,
-- 2+ vyhovujicich zapasu -> OVER SCORE pro vsechny, vybran nejvyssi. Pri shode
-  (po zaokrouhleni na 6 des. mist) vyssi nezaokrouhleny median kurzu, pak drivejsi
-  vykop, pak nizsi ID zapasu. Zadna minimalni hranice skore ani golovosti.
+- 0 vyhovujicich zapasu v soutezi -> dalsi soutez (zadna historie se nestahuje),
+- 1+ vyhovujicich zapasu -> OVER SCORE pro vsechny; nejlepsi kandidat = nejvyssi skore,
+  pri shode (po zaokrouhleni na 6 des. mist) vyssi nezaokrouhleny median kurzu, pak
+  drivejsi vykop, pak nizsi ID zapasu. Vybran je JEN kdyz splni minimalni hranici
+      OVER SCORE >= 100 * over / played + OVER_SCORE_MIN_MARGIN   (4.0 procentni body),
+  jinak se cela soutez preskoci a pokracuje se dalsi soutezi zebricku. Hranice je
+  inkluzivni, z nezaokrouhlenych hodnot, nikdy se nesnizuje ani neomezuje na 100.
 
 Over = fotbal aspon 3 goly za 90 minut (score.fulltime), hokej aspon 6 golu
 v zakladni hraci dobe 60 minut (soucet 1.-3. tretiny, REG60).
@@ -48,6 +50,9 @@ import math
 import re
 
 SAMPLE = 5
+OVER_SCORE_MIN_MARGIN = 4.0   # absolutni procentni body nad historickou golovosti souteze
+# Jen pro nepresnost IEEE 754 (napr. 63.99999999999999 misto 64.0 u souctu vah); 63.999 neprojde.
+MARGIN_TOLERANCE = 1e-9
 WEIGHTS = (("venue", 0.30), ("form", 0.25), ("season_over", 0.20), ("season_goals", 0.15), ("h2h", 0.10))
 SCORE_DECIMALS = 6
 SCORE_SCALE = 10 ** SCORE_DECIMALS
@@ -270,7 +275,7 @@ def _needs_previous(matches, home, away, now_ts):
 
 
 def score_league(history, league, candidates):
-    """OVER SCORE pro vsechny vyhovujici kandidaty jedne souteze (volat jen pro 2+ kandidatu).
+    """OVER SCORE pro vsechny vyhovujici kandidaty jedne souteze (1 i vice kandidatu).
     league = radek zebricku (league_id, over, played); kandidat = home_id, away_id, season."""
     league_id, k = league["league_id"], history.sport["over_goals"]
     p0 = league["over"] / league["played"]
@@ -292,34 +297,84 @@ def score_league(history, league, candidates):
     return results
 
 
-def describe(result):
+def league_pct(league):
+    """Historicka golovost souteze v % (nezaokrouhlena): 100 * over / played."""
+    return 100 * league["over"] / league["played"]
+
+
+def required_score(league):
+    """Minimalni OVER SCORE pro vyber ze souteze: golovost + 4.0 b. (bez omezeni na 100)."""
+    return league_pct(league) + OVER_SCORE_MIN_MARGIN
+
+
+def passes(score, required):
+    """Inkluzivni porovnani nezaokrouhlenych hodnot (tolerance jen pro chybu plovouci carky)."""
+    return score + MARGIN_TOLERANCE >= required
+
+
+def new_tally():
+    """Pocitadla jednoho behu pro souhrn v logu."""
+    return {"leagues": 0, "candidates": 0, "passed": 0, "skipped": 0, "picked": 0}
+
+
+def summary(tally, requests=None):
+    req = "neevidovano" if requests is None else str(requests)
+    return (f"OVER SCORE souhrn: hodnocenych soutezi {tally['leagues']} | hodnocenych kandidatu {tally['candidates']} "
+            f"(PASS {tally['passed']}, SKIP {tally['candidates'] - tally['passed']}) | preskocenych soutezi "
+            f"{tally['skipped']} | vybranych zapasu {tally['picked']} | dodatecnych API pozadavku na OVER SCORE {req}")
+
+
+def metrics_text(result):
     m, n = result["metrics"], result["samples"]
-    return (f"OVER SCORE {result['score']:.2f} | doma/venku {m['venue']:.1f} ({n['home_home']}+{n['away_away']}) | "
-            f"forma {m['form']:.1f} ({n['home_last']}+{n['away_last']}) | sezona {m['season_over']:.1f} "
-            f"({n['home_season']}+{n['away_season']}) | goly sezony {m['season_goals']:.1f} | "
-            f"H2H {m['h2h']:.1f} ({n['h2h']}/{SAMPLE})")
+    return (f"M1 doma/venku {m['venue']:.2f} ({n['home_home']}+{n['away_away']}) | M2 forma {m['form']:.2f} "
+            f"({n['home_last']}+{n['away_last']}) | M3 Over sezony {m['season_over']:.2f} "
+            f"({n['home_season']}+{n['away_season']}) | M4 goly sezony {m['season_goals']:.2f} | "
+            f"M5 H2H {m['h2h']:.2f} ({n['h2h']}/{SAMPLE})")
+
+
+def describe(result):
+    return f"OVER SCORE {result['score']:.2f} | {metrics_text(result)}"
 
 
 def label(pick):
     """Doplnek radku logu vybraneho zapasu."""
-    result = pick.get("over_score")
-    return " | jediny vyhovujici zapas souteze" if result is None else f" | OVER SCORE {result['score']:.2f}"
+    result, required = pick.get("over_score"), pick.get("over_score_required")
+    if result is None or required is None:
+        return ""
+    return f" | OVER SCORE {result['score']:.2f} >= min. {required:.2f} (PASS)"
 
 
-def choose(qualifying, scorer, league, id_key, log=print):
+def choose(qualifying, scorer, league, id_key, log=print, tally=None):
     """Vyber zapasu ze souteze. qualifying = kandidati, kteri splnili VSECHNY stavajici podminky
-    (vcetne kurzu), s klici median, kickoff a id_key. scorer(league, kandidati) -> vysledky compute."""
+    (vcetne kurzu), s klici median, kickoff, home, away a id_key. scorer(league, kandidati) ->
+    vysledky compute. Vrati nejlepsiho kandidata, jen kdyz splni minimalni hranici, jinak None."""
     if not qualifying:
         return None
-    if len(qualifying) == 1:
-        log("    -> jediny vyhovujici zapas, vybran bez dalsich statistik")
-        return dict(qualifying[0], over_score=None)
+    pct, required = league_pct(league), required_score(league)
+    log(f"    OVER SCORE | {league.get('country', '?')} / {league.get('league', '?')} | golovost souteze "
+        f"{pct:.4f} % | pozadovane min. OVER SCORE {required:.4f} (golovost + {OVER_SCORE_MIN_MARGIN} b.) | "
+        f"vyhovujicich kandidatu {len(qualifying)}")
     results = scorer(league, qualifying)
     if len(results) != len(qualifying):
         raise ValueError("OVER SCORE: pocet vysledku neodpovida poctu kandidatu")
-    scored = [dict(c, over_score=r) for c, r in zip(qualifying, results)]
-    for c in scored:
-        log(f"    {c['home']} - {c['away']} | {describe(c['over_score'])} | median {c['median']}")
+    scored = [dict(c, over_score=r, over_score_required=required) for c, r in zip(qualifying, results)]
     best = min(scored, key=lambda c: (-c["over_score"]["key"], -c["median"], c["kickoff"], c[id_key]))
-    log(f"    -> vybran nejvyssi OVER SCORE ({len(scored)} vyhovujicich): {best['home']} - {best['away']}")
+    selected = passes(best["over_score"]["score"], required)
+    for c in scored:
+        r = c["over_score"]
+        log(f"      {c['home']} - {c['away']} | median {c['median']} | {metrics_text(r)} | OVER SCORE {r['score']:.4f} "
+            f"| rozdil vs golovost {r['score'] - pct:+.4f} b. | {'PASS' if passes(r['score'], required) else 'SKIP'} | "
+            f"{'VYBRAN' if selected and c is best else 'nevybran'}")
+    if tally is not None:
+        tally["leagues"] += 1
+        tally["candidates"] += len(scored)
+        tally["passed"] += sum(1 for c in scored if passes(c["over_score"]["score"], required))
+        tally["picked" if selected else "skipped"] += 1
+    if not selected:
+        log(f"    -> SOUTEZ PRESKOCENA: nejvyssi OVER SCORE {best['over_score']['score']:.4f} "
+            f"({best['home']} - {best['away']}) < pozadovane {required:.4f} (golovost {pct:.4f} % + "
+            f"{OVER_SCORE_MIN_MARGIN} b.), pokracuje se dalsi soutezi")
+        return None
+    log(f"    -> vybran nejvyssi OVER SCORE ({len(scored)} vyhovujicich): {best['home']} - {best['away']} "
+        f"| {best['over_score']['score']:.4f} >= {required:.4f}")
     return best

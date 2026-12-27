@@ -327,7 +327,54 @@ class HistoryTests(unittest.TestCase):
         self.assertAlmostEqual(r["score"], 0.40 * 100 * o.poisson_over(4, 6), places=9)
 
 
+class ThresholdTests(unittest.TestCase):
+    """Minimalni hranice OVER SCORE >= 100 * over / played + OVER_SCORE_MIN_MARGIN (4.0 b.)."""
+
+    def test_constants(self):
+        self.assertEqual(o.OVER_SCORE_MIN_MARGIN, 4.0)
+        self.assertEqual(o.MARGIN_TOLERANCE, 1e-9)
+
+    def test_absolute_points_examples(self):
+        for over, required in ((70, 74.0), (55, 59.0), (35, 39.0), (60, 64.0)):
+            self.assertEqual(o.required_score({"over": over, "played": 100}), required)
+        self.assertNotAlmostEqual(o.required_score({"over": 70, "played": 100}), 70 * 1.04)   # ne relativne +4 %
+        self.assertEqual(o.league_pct({"over": 33, "played": 47}), 100 * 33 / 47)               # nezaokrouhlene
+
+    def test_shared_vectors(self):
+        self.assertGreaterEqual(len(VECTORS["threshold"]), 16)
+        for c in VECTORS["threshold"]:
+            required = o.required_score(c)
+            self.assertEqual(required, c["required"], c["name"])
+            self.assertEqual(c["margin"], o.OVER_SCORE_MIN_MARGIN)
+            self.assertIs(o.passes(c["score"], required), c["pass"], c["name"])
+
+    def test_inclusive_unrounded_boundary(self):
+        req = o.required_score({"over": 60, "played": 100})
+        self.assertTrue(o.passes(64.0, req))
+        self.assertFalse(o.passes(63.999, req))
+        self.assertEqual(o.score_key(63.9999995), o.score_key(64.0))   # po zaokrouhleni shoda ...
+        self.assertFalse(o.passes(63.9999995, req))                     # ... ale rozhoduje nezaokrouhlena hodnota
+        sum62 = 0.0
+        for _, w in o.WEIGHTS:
+            sum62 += w * 62.0
+        self.assertLess(sum62, 62.0)                                    # 61.99999999999999 (IEEE)
+        self.assertTrue(o.passes(sum62, o.required_score({"over": 58, "played": 100})))
+
+    def test_required_above_100_not_capped(self):
+        req = o.required_score({"over": 97, "played": 100})
+        self.assertEqual(req, 101.0)
+        self.assertFalse(o.passes(100.0, req))
+
+    def test_neutral_candidate_never_passes(self):
+        """Kandidat zcela bez historie = prumerny tym souteze (100 * p0) -> nikdy nesplni p0 + 4 b."""
+        for over, played, k in ((85, 100, 3), (35, 100, 3), (55, 100, 6), (157, 240, 3)):
+            r = o.compute(k, over / played, 1, 2, 2026, [], [], NOW_TS)
+            self.assertFalse(o.passes(r["score"], o.required_score({"over": over, "played": played})))
+
+
 class ChooseTests(unittest.TestCase):
+    LEAGUE = {"league_id": 7, "country": "C", "league": "L7", "over": 60, "played": 100}   # min. 64.0
+
     def cand(self, cid, median, hours=1):
         return {"id": cid, "home": f"H{cid}", "away": f"A{cid}", "median": median, "kickoff": NOW_TS + hours * 3600}
 
@@ -342,31 +389,109 @@ class ChooseTests(unittest.TestCase):
         scorer.calls = calls
         return scorer
 
-    def test_zero_and_one_candidate_without_scorer(self):
-        s = self.scorer_by({})
-        self.assertIsNone(o.choose([], s, {}, "id", log=lambda *_: None))
-        one = o.choose([self.cand(1, 1.8)], s, {}, "id", log=lambda *_: None)
-        self.assertEqual((one["id"], one["over_score"]), (1, None))
-        self.assertEqual(s.calls, [])
+    def choose(self, cands, scores, league=None, tally=None):
+        s, lines = self.scorer_by(scores), []
+        best = o.choose(cands, s, league or self.LEAGUE, "id", log=lines.append, tally=tally)
+        return best, s.calls, "\n".join(lines)
+
+    def test_zero_candidates_without_scorer(self):
+        best, calls, log = self.choose([], {})
+        self.assertIsNone(best)
+        self.assertEqual((calls, log), ([], ""))
+
+    def test_single_candidate_scored_and_passes(self):
+        best, calls, log = self.choose([self.cand(1, 1.8)], {1: 70.0})
+        self.assertEqual((best["id"], best["over_score"]["score"], best["over_score_required"]), (1, 70.0, 64.0))
+        self.assertEqual(calls, [[1]])
+        self.assertIn("PASS | VYBRAN", log)
+
+    def test_single_candidate_below_threshold_skips_league(self):
+        best, calls, log = self.choose([self.cand(1, 1.8)], {1: 63.999})
+        self.assertIsNone(best)
+        self.assertEqual(calls, [[1]])
+        self.assertIn("SKIP | nevybran", log)
+        self.assertIn("-> SOUTEZ PRESKOCENA: nejvyssi OVER SCORE 63.9990 (H1 - A1) < pozadovane 64.0000 "
+                      "(golovost 60.0000 % + 4.0 b.)", log)
 
     def test_highest_score_not_highest_odds(self):
-        s = self.scorer_by({1: 70.0, 2: 55.5, 3: 70.1})
-        best = o.choose([self.cand(1, 1.99), self.cand(2, 2.00), self.cand(3, 1.71)], s, {}, "id", log=lambda *_: None)
+        best, calls, _ = self.choose([self.cand(1, 1.99), self.cand(2, 2.00), self.cand(3, 1.71)], {1: 70.0, 2: 55.5, 3: 70.1})
         self.assertEqual(best["id"], 3)
-        self.assertEqual(s.calls, [[1, 2, 3]])
+        self.assertEqual(calls, [[1, 2, 3]])
+
+    def test_best_passes_others_below(self):
+        best, _, log = self.choose([self.cand(1, 1.99), self.cand(2, 1.80)], {1: 63.0, 2: 64.0})
+        self.assertEqual(best["id"], 2)                                   # presne 64.0 = hranice -> vyhovuje
+        self.assertIn("H1 - A1 | median 1.99", log)
+        self.assertRegex(log, r"H2 - A2 \| .*\| OVER SCORE 64\.0000 \| rozdil vs golovost \+4\.0000 b\. \| PASS \| VYBRAN")
+        self.assertRegex(log, r"H1 - A1 \| .*\| rozdil vs golovost \+3\.0000 b\. \| SKIP \| nevybran")
+
+    def test_multiple_none_pass_skips_league(self):
+        best, calls, log = self.choose([self.cand(1, 1.99), self.cand(2, 1.80)], {1: 63.99, 2: 50.0})
+        self.assertIsNone(best)
+        self.assertEqual(calls, [[1, 2]])
+        self.assertIn("SOUTEZ PRESKOCENA: nejvyssi OVER SCORE 63.9900 (H1 - A1)", log)
+
+    def test_unrounded_values_decide(self):
+        best, _, _ = self.choose([self.cand(1, 1.8)], {1: 63.9999995})    # 6 des. mist = 64.000000
+        self.assertIsNone(best)
+        best, _, _ = self.choose([self.cand(1, 1.8)], {1: 64.0000001})
+        self.assertEqual(best["id"], 1)
+
+    def test_high_and_low_league_same_rule(self):
+        high = dict(self.LEAGUE, over=85)                                 # min. 89
+        low = dict(self.LEAGUE, over=35)                                  # min. 39
+        self.assertIsNone(self.choose([self.cand(1, 1.8)], {1: 88.99}, high)[0])
+        self.assertEqual(self.choose([self.cand(1, 1.8)], {1: 89.0}, high)[0]["id"], 1)
+        self.assertIsNone(self.choose([self.cand(1, 1.8)], {1: 38.99}, low)[0])
+        self.assertEqual(self.choose([self.cand(1, 1.8)], {1: 39.0}, low)[0]["id"], 1)
+
+    def test_required_above_100(self):
+        best, _, log = self.choose([self.cand(1, 1.8), self.cand(2, 1.9)], {1: 100.0, 2: 99.0}, dict(self.LEAGUE, over=97))
+        self.assertIsNone(best)
+        self.assertIn("pozadovane min. OVER SCORE 101.0000", log)
 
     def test_tie_breaks(self):
-        s = self.scorer_by({1: 60.0, 2: 60.0000004, 3: 60.0, 4: 60.0})
-        best = o.choose([self.cand(1, 1.80), self.cand(2, 1.85)], s, {}, "id", log=lambda *_: None)
-        self.assertEqual(best["id"], 2)                                   # shoda skore -> vyssi median
-        best = o.choose([self.cand(3, 1.85, hours=2), self.cand(2, 1.85, hours=3)], s, {}, "id", log=lambda *_: None)
-        self.assertEqual(best["id"], 3)                                   # -> drivejsi vykop
-        best = o.choose([self.cand(4, 1.85, hours=2), self.cand(3, 1.85, hours=2)], s, {}, "id", log=lambda *_: None)
-        self.assertEqual(best["id"], 3)                                   # -> nizsi ID
+        s = {1: 70.0, 2: 70.0000004, 3: 70.0, 4: 70.0}
+        self.assertEqual(self.choose([self.cand(1, 1.80), self.cand(2, 1.85)], s)[0]["id"], 2)     # shoda -> vyssi median
+        self.assertEqual(self.choose([self.cand(3, 1.85, hours=2), self.cand(2, 1.85, hours=3)], s)[0]["id"], 3)  # vykop
+        self.assertEqual(self.choose([self.cand(4, 1.85, hours=2), self.cand(3, 1.85, hours=2)], s)[0]["id"], 3)  # nizsi ID
+        self.assertIsNone(self.choose([self.cand(1, 1.80), self.cand(2, 1.85)], {1: 63.0, 2: 63.0})[0])  # shoda pod hranici
+
+    def test_audit_values_2026_12_26(self):
+        for c in (v for v in VECTORS["threshold"] if v["name"].startswith("audit")):
+            league = dict(self.LEAGUE, over=c["over"], played=c["played"])
+            best, _, log = self.choose([self.cand(1, 1.8)], {1: c["score"]}, league)
+            self.assertEqual(best is not None, c["pass"], c["name"])
+            self.assertIn(f"golovost souteze {100 * c['over'] / c['played']:.4f} %", log)
+
+    def test_log_header_tally_summary_and_label(self):
+        tally = o.new_tally()
+        best, _, log = self.choose([self.cand(1, 1.8), self.cand(2, 1.9)], {1: 70.0, 2: 50.0}, tally=tally)
+        self.assertIn("OVER SCORE | C / L7 | golovost souteze 60.0000 % | pozadovane min. OVER SCORE 64.0000 "
+                      "(golovost + 4.0 b.) | vyhovujicich kandidatu 2", log)
+        for text in ("M1 doma/venku 0.00", "M2 forma 0.00", "M3 Over sezony 0.00", "M4 goly sezony 0.00", "M5 H2H 0.00",
+                     "OVER SCORE 70.0000", "rozdil vs golovost +10.0000 b.", "rozdil vs golovost -10.0000 b.",
+                     "-> vybran nejvyssi OVER SCORE (2 vyhovujicich): H1 - A1 | 70.0000 >= 64.0000"):
+            self.assertIn(text, log)
+        self.choose([self.cand(3, 1.8)], {3: 10.0}, tally=tally)
+        self.assertEqual(tally, {"leagues": 2, "candidates": 3, "passed": 1, "skipped": 1, "picked": 1})
+        self.assertEqual(o.summary(tally, 7), "OVER SCORE souhrn: hodnocenych soutezi 2 | hodnocenych kandidatu 3 "
+                         "(PASS 1, SKIP 2) | preskocenych soutezi 1 | vybranych zapasu 1 | dodatecnych API pozadavku na OVER SCORE 7")
+        self.assertIn("na OVER SCORE neevidovano", o.summary(tally))
+        self.assertEqual(o.label(best), " | OVER SCORE 70.00 >= min. 64.00 (PASS)")
+        self.assertEqual(o.label({"id": 1}), "")
 
     def test_wrong_result_count(self):
         with self.assertRaises(ValueError):
-            o.choose([self.cand(1, 1.8), self.cand(2, 1.8)], lambda league, c: [], {}, "id", log=lambda *_: None)
+            o.choose([self.cand(1, 1.8), self.cand(2, 1.8)], lambda league, c: [], self.LEAGUE, "id", log=lambda *_: None)
+        with self.assertRaises(ValueError):
+            o.choose([self.cand(1, 1.8)], lambda league, c: [], self.LEAGUE, "id", log=lambda *_: None)
+
+    def test_technical_error_propagates_from_single_candidate(self):
+        def broken(league, cands):
+            raise RuntimeError("HTTP 500 (po 3 pokusech)")
+        with self.assertRaisesRegex(RuntimeError, "HTTP 500"):
+            o.choose([self.cand(1, 1.8)], broken, self.LEAGUE, "id", log=lambda *_: None)
 
 
 if __name__ == "__main__":

@@ -2,13 +2,14 @@
 // a hokej Over 5.5 (bet 52, zakladni hraci doba 60 min bez prodlouzeni a najezdu).
 // Souteze obou sportu tvori JEDEN zebricek podle presneho podilu over/played
 // (sestupne, pri shode vetsi vzorek, pak sport a league_id). Vyber postupuje od
-// nejvyse umistene souteze dolu a ze souteze bere jeden zapas: jediny vyhovujici
-// primo, z vice vyhovujicich ten s nejvyssim OVER SCORE (over-score.mjs; pri shode
-// vyssi median, drivejsi vykop, nizsi ID). Zadny nahodny prvek, zadne kvoty sportu.
+// nejvyse umistene souteze dolu a ze souteze bere jeden zapas: ze vsech vyhovujicich
+// (1 i vice) ten s nejvyssim OVER SCORE (over-score.mjs; pri shode vyssi median, drivejsi
+// vykop, nizsi ID), ale jen kdyz OVER SCORE >= golovost souteze + 4.0 b. - jinak se
+// soutez preskoci. Zadny nahodny prvek, zadne kvoty sportu.
 // Pri nedostatku vyhovujicich zapasu se podminky NEUVOLNUJI - vysledek je prazdny.
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { OVER_SPORTS, History, scoreLeague, chooseBest } from './over-score.mjs';
+import { OVER_SPORTS, History, scoreLeague, chooseBest, newTally, summary } from './over-score.mjs';
 
 export const ACCA = Object.freeze({
     count: 6,
@@ -20,7 +21,7 @@ export const ACCA = Object.freeze({
     leagueGlobalCap: 2,          // globalni limit ligy hlavni skupiny (jen fotbal), nikdy se neuvolnuje
     windowMs: 24 * 3600e3,
     minIntervalMs: 260,          // max. 4 req/s a max. 231 req/min (limit API 240/min)
-    overScoreMaxRequests: 200,   // pojistka: max. pozadavku na historii OVER SCORE za beh pro kazdy sport
+    overScoreMaxRequests: 500,   // pojistka: max. pozadavku na historii OVER SCORE za beh pro kazdy sport
     timeZone: 'Europe/Prague',
 });
 
@@ -163,8 +164,8 @@ export function createFootballGuard({ isExternalDuplicate = () => false, blocked
 }
 
 // --- Vyber ------------------------------------------------------------------
-// scorer(lg, kandidati) - OVER SCORE, vola se jen pro soutez s 2+ vyhovujicimi zapasy.
-export async function selectMixed({ ranking, fixtures, fetchOdds, nowMs, guard = () => null, scorer, log = () => {} }) {
+// scorer(lg, kandidati) - OVER SCORE, vola se pro kazdou soutez s 1+ vyhovujicimi zapasy.
+export async function selectMixed({ ranking, fixtures, fetchOdds, nowMs, guard = () => null, scorer, log = () => {}, tally = newTally() }) {
     if (typeof scorer !== 'function') throw new Error('selectMixed: chybi scorer (OVER SCORE)');
     const endMs = nowMs + ACCA.windowMs;
     const stats = {};
@@ -199,13 +200,13 @@ export async function selectMixed({ ranking, fixtures, fetchOdds, nowMs, guard =
             if (ev.ok) qualifying.push({ c, ev });
         }
         const chosen = await chooseBest(qualifying, scorer, lg, { median: q => q.ev.median, kickoffMs: q => Date.parse(q.c.kickoff),
-            id: q => q.c.id, label: q => q.c.home + ' - ' + q.c.away }, log);
+            id: q => q.c.id, label: q => q.c.home + ' - ' + q.c.away }, log, tally);
         if (!chosen) continue;
         const best = chosen.item;
         countries.set(ck, (countries.get(ck) || 0) + 1);
         picks.push({ ...best.c, rank: i + 1, ranking: lg, median: best.ev.median, odds: best.ev.odds, bookmakers: best.ev.bookmakers, tip: sp.tip, overScore: chosen.overScore });
     }
-    return { ok: picks.length === ACCA.count, picks, stats };
+    return { ok: picks.length === ACCA.count, picks, stats, overScore: tally };
 }
 
 export function leagueLabel(p) {
@@ -301,18 +302,26 @@ export function pragueDates(fromMs, toMs, timeZone = ACCA.timeZone) {
 }
 
 // OVER SCORE nad API obou sportu. Historie souteze (league+season) a H2H dvojice se
-// v ramci behu stahuji nejvyse jednou a jen pro souteze s 2+ vyhovujicimi zapasy.
+// v ramci behu stahuji nejvyse jednou a jen pro souteze s 1+ vyhovujicimi zapasy.
+// requests() = logicke pozadavky History (pojistka maxRequests), http() = HTTP pokusy vcetne opakovani.
 export function createScorer({ fb, hk, nowMs, maxRequests = ACCA.overScoreMaxRequests }) {
+    const http = { football: 0, hockey: 0 };
+    const get = async (api, sport, path) => {
+        const before = api.count;
+        try { return (await api.get(path)).response; }
+        finally { http[sport] += typeof api.count === 'number' ? api.count - before : 1; }
+    };
     const histories = {
         football: new History(OVER_SPORTS.football,
-            async (l, s) => (await fb.get('/fixtures?league=' + l + '&season=' + s)).response,
-            async (l, h, a) => (await fb.get('/fixtures/headtohead?h2h=' + h + '-' + a)).response, nowMs, { maxRequests }),
+            (l, s) => get(fb, 'football', '/fixtures?league=' + l + '&season=' + s),
+            (l, h, a) => get(fb, 'football', '/fixtures/headtohead?h2h=' + h + '-' + a), nowMs, { maxRequests }),
         hockey: new History(OVER_SPORTS.hockey,
-            async (l, s) => (await hk.get('/games?league=' + l + '&season=' + s)).response,
-            async (l, h, a) => (await hk.get('/games/h2h?h2h=' + h + '-' + a)).response, nowMs, { maxRequests }),
+            (l, s) => get(hk, 'hockey', '/games?league=' + l + '&season=' + s),
+            (l, h, a) => get(hk, 'hockey', '/games/h2h?h2h=' + h + '-' + a), nowMs, { maxRequests }),
     };
     const scorer = (lg, qualifying) => scoreLeague(histories[lg.sport], lg, qualifying.map(q => q.c));
     scorer.requests = () => ({ football: histories.football.requests, hockey: histories.hockey.requests });
+    scorer.http = () => ({ ...http });
     return scorer;
 }
 
@@ -337,7 +346,13 @@ export async function generateMixedHot({ footballFixtures, nowMs, footballKey, h
         ? (await fb.get('/odds?fixture=' + c.id + '&bet=' + SPORTS.football.bet)).response
         : (await hk.get('/odds?game=' + c.id + '&bet=' + SPORTS.hockey.bet)).response;
     const scorer = createScorer({ fb, hk, nowMs });
-    const res = await selectMixed({ ranking, fixtures, fetchOdds, nowMs, guard, scorer, log });
+    const tally = newTally();
+    let res;
+    try { res = await selectMixed({ ranking, fixtures, fetchOdds, nowMs, guard, scorer, log, tally }); }
+    finally {
+        const h = scorer.http();
+        log(summary(tally, h.football + h.hockey) + ' (fotbal ' + h.football + ', hokej ' + h.hockey + ')');
+    }
     const output = res.ok ? buildMixedOutput(res.picks, groupFn) : null;
     return { ...res, output, ranking, requests: { football: fb.count, hockey: hk.count }, remaining: { football: fb.remaining, hockey: hk.remaining },
         overScoreRequests: scorer.requests() };

@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -67,13 +69,36 @@ def fx(fid, league_id, name, country, home, away, kickoff, status="NS", rnd="Reg
     return f
 
 
-def neutral_scorer(calls=None):
-    """Scorer bez historie: vsichni kandidati souteze maji neutralni skore (shoda -> puvodni poradi)."""
+def passing_scorer(calls=None, margin=1.0):
+    """Vsichni kandidati souteze maji shodne skore hranice + margin (shoda -> puvodni poradi);
+    margin < 0 = nikdo hranici nesplni."""
     def scorer(lg, cands):
         if calls is not None:
             calls.append((lg["league_id"], [c["fixture_id"] for c in cands]))
-        return [over_score.compute(3, lg["over"] / lg["played"], None, None, None, [], [], 0) for _ in cands]
+        base = over_score.compute(3, lg["over"] / lg["played"], None, None, None, [], [], 0)
+        score = over_score.required_score(lg) + margin
+        return [dict(base, score=score, key=over_score.score_key(score)) for _ in cands]
     return scorer
+
+
+def over_history(fixtures, now, under=()):
+    """Sezona 2026: domaci tym kazdeho zapasu 5 domacich a hostujici 5 venkovnich zapasu 4:2 (Over 2.5);
+    tymy v under hraji 1:0 (Under 2.5)."""
+    seasons, n = {}, 50000
+    for f in fixtures:
+        h, a = f["teams"]["home"].get("id"), f["teams"]["away"].get("id")
+        if h is None:
+            continue
+        lid = f["league"]["id"]
+        for i in range(5):
+            ts = now - timedelta(days=7 * (i + 1))
+            seasons.setdefault((lid, 2026), []).extend([
+                fx(n, lid, "x", "x", "x", "y", ts, status="FT", ids=(h, 99), season=2026,
+                   goals=(1, 0) if h in under else (4, 2)),
+                fx(n + 1, lid, "x", "x", "x", "y", ts, status="FT", ids=(98, a), season=2026,
+                   goals=(0, 1) if a in under else (2, 4))])
+            n += 2
+    return seasons
 
 
 def pfo_tip(league_name, match, kickoff, odds="1.80"):
@@ -314,9 +339,9 @@ class SelectionTests(unittest.TestCase):
 
         u.exclude_pfo_matches(by_league, PFO_TIPS, {}, log=lambda *_: None)
         scored = []
-        picks = u.pfo.select(ranking, by_league, fetch, {}, log=lambda *_: None, scorer=neutral_scorer(scored))
+        picks = u.pfo.select(ranking, by_league, fetch, {}, log=lambda *_: None, scorer=passing_scorer(scored))
         self.assertEqual([p["fixture_id"] for p in picks], [12, 21, 41])
-        self.assertEqual(scored, [])  # v kazde soutezi nejvyse 1 vyhovujici zapas -> bez statistik
+        self.assertEqual(scored, [(1, [12]), (2, [21]), (4, [41])])  # hodnoti se i jediny vyhovujici zapas
         self.assertNotIn(11, calls)  # zapas z tips.json se vubec neposuzuje
         self.assertNotIn(51, calls)  # po 3 tipech vyber konci
         tips = u.fmt(picks)
@@ -342,9 +367,10 @@ class SelectionTests(unittest.TestCase):
         u.exclude_pfo_matches(by_league, PFO_TIPS, stats, log=lambda *_: None)
         u.exclude_pfo_leagues(by_league, [pfo_league(1)], stats, log=lambda *_: None)
         scored = []
-        picks = u.pfo.select(ranking, by_league, fetch, stats, log=lambda *_: None, scorer=neutral_scorer(scored))
+        picks = u.pfo.select(ranking, by_league, fetch, stats, log=lambda *_: None, scorer=passing_scorer(scored))
         self.assertEqual([p["fixture_id"] for p in picks], [21, 31, 41])
-        self.assertEqual(scored, [(4, [41, 42])])  # soutez z tips.json se neskoruje; shoda -> drivejsi vykop
+        # soutez z tips.json se neskoruje; shoda -> drivejsi vykop
+        self.assertEqual(scored, [(2, [21]), (3, [31]), (4, [41, 42])])
         self.assertEqual(len({p["league_id"] for p in picks}), len(picks))  # max. 1 zapas ze souteze
         self.assertFalse({11, 12} & set(calls))
         self.assertEqual(stats["soutez je v tips.json (PFO)"], 2)
@@ -359,8 +385,36 @@ class SelectionTests(unittest.TestCase):
         odds = {11: ["1.85"] * 3, 21: ["1.85"] * 3, 22: ["1.80"] * 3, 31: ["2.10"] * 3}
         u.exclude_pfo_leagues(by_league, [pfo_league(1)], {}, log=lambda *_: None)
         picks = u.pfo.select(ranking, by_league, lambda fid: u.pfo.over25_odds(odds_response(*odds[fid])), {},
-                             log=lambda *_: None, scorer=neutral_scorer())
+                             log=lambda *_: None, scorer=passing_scorer())
         self.assertEqual([p["fixture_id"] for p in picks], [21])  # 2. zapas ze stejne souteze se nepridava
+        tips = u.fmt(picks)
+        self.assertEqual(len(tips), 1)
+        self.assertNotIn("locked", tips[0])
+
+    def test_threshold_skip_continue_and_underfill_with_pfo_rules(self):
+        """Soutez PFO vyloucena; soutez 2 (80 %, min. 84): nejlepsi 83.999 -> preskocena; soutez 3 (min. 74)
+        jediny zapas presne 74.0 -> vybran; soutez 4: 63.9 < 64 -> preskocena; mene nez 3 tipy bez uvolneni."""
+        ranking = [league(1, 90), league(2, 80), league(3, 70), league(4, 60)]
+        by_league = {1: [cand(11, 1, "Jong PSV", "Helmond Sport", 2)],
+                     2: [cand(21, 2, "X", "Y", 2), cand(22, 2, "Z", "W", 3)],
+                     3: [cand(31, 3, "Q", "R", 2)], 4: [cand(41, 4, "S", "T", 2)]}
+        scores = {21: 83.999, 22: 70.0, 31: 74.0, 41: 63.9}
+        scored, lines, tally = [], [], over_score.new_tally()
+
+        def scorer(lg, cands):
+            scored.append((lg["league_id"], [c["fixture_id"] for c in cands]))
+            base = over_score.compute(3, lg["over"] / lg["played"], None, None, None, [], [], 0)
+            return [dict(base, score=scores[c["fixture_id"]], key=over_score.score_key(scores[c["fixture_id"]]))
+                    for c in cands]
+        u.exclude_pfo_leagues(by_league, [pfo_league(1)], {}, log=lambda *_: None)
+        picks = u.pfo.select(ranking, by_league, lambda fid: u.pfo.over25_odds(odds_response("1.85", "1.85", "1.85")),
+                             {}, log=lines.append, scorer=scorer, tally=tally)
+        self.assertEqual([p["fixture_id"] for p in picks], [31])
+        self.assertEqual(scored, [(2, [21, 22]), (3, [31]), (4, [41])])
+        self.assertEqual(tally, {"leagues": 3, "candidates": 4, "passed": 1, "skipped": 2, "picked": 1})
+        log = "\n".join(lines)
+        self.assertIn("SOUTEZ PRESKOCENA: nejvyssi OVER SCORE 83.9990 (X - Y) < pozadovane 84.0000", log)
+        self.assertIn("vybran nejvyssi OVER SCORE (1 vyhovujicich): Q - R | 74.0000 >= 74.0000", log)
         tips = u.fmt(picks)
         self.assertEqual(len(tips), 1)
         self.assertNotIn("locked", tips[0])
@@ -450,12 +504,14 @@ class MainTests(unittest.TestCase):
         self.tips.write_text(json.dumps(tips, indent=2, ensure_ascii=False), encoding="utf-8")
 
     def default_fixtures(self):
-        return [fx(1, self.ids[0], "L0", "Spain", "M.V.V.", "Oss", self.k)] + [
-            fx(i + 2, lid, f"L{i}", "Spain", f"Home{i}", f"Away{i}", self.k) for i, lid in enumerate(self.ids)]
+        return [fx(1, self.ids[0], "L0", "Spain", "M.V.V.", "Oss", self.k, ids=(90, 91), season=2026)] + [
+            fx(i + 2, lid, f"L{i}", "Spain", f"Home{i}", f"Away{i}", self.k, ids=(10 * i + 1, 10 * i + 2), season=2026)
+            for i, lid in enumerate(self.ids)]
 
     def fake_api(self, fail=False, fixtures=None, odds=None, seasons=None, h2h=None, fail_history=False):
         test = self
         fixtures = self.default_fixtures() if fixtures is None else fixtures
+        seasons = over_history(fixtures, self.now) if seasons is None else seasons
         odds = odds or {}
 
         class FakeApi(u.pfo.Api):
@@ -483,7 +539,8 @@ class MainTests(unittest.TestCase):
 
     def over_score_setup(self):
         """ids[0] = soutez z tips.json (2 zapasy, nesmi se skorovat), ids[1] = 2 vyhovujici (golovejsi
-        ma nizsi kurz), ids[2] = jediny vyhovujici, ids[3] = 2 vyhovujici bez historie, ids[4] = nezpracovana."""
+        ma nizsi kurz), ids[2] = jediny vyhovujici bez historie (neutralni -> pod hranici), ids[3] = 2 vyhovujici
+        bez historie (pod hranici), ids[4] = 2 vyhovujici, T13-T14 s Over historii."""
         k, ids = self.k, self.ids
 
         def m(fid, i, h, a, hours=0):
@@ -499,15 +556,21 @@ class MainTests(unittest.TestCase):
             ts = self.now - timedelta(days=7 * (i + 1))
             for fid, h, a, g in ((1000, 1, 99, (3, 1)), (1010, 99, 2, (2, 2)), (1020, 3, 99, (1, 0)), (1030, 99, 4, (0, 0))):
                 hist.append(fx(fid + i, ids[1], "L1", "Spain", "x", "y", ts, status="FT", ids=(h, a), season=2026, goals=g))
-        return fixtures, odds, {(ids[1], 2026): hist}
+        seasons = over_history([m(401, 4, 13, 14)], self.now)
+        seasons[(ids[1], 2026)] = hist
+        return fixtures, odds, seasons
 
     def run_main(self, api, env=None, first_live=date(2000, 1, 1), argv=()):
         environ = {"API_FOOTBALL_KEY1": "test", "DRY_RUN": ""}
         environ.update(env or {})
         with mock.patch.object(u, "OUTPUT_APP1", self.fotbal), mock.patch.object(u, "PFO_TIPS_FILE", self.tips), \
                 mock.patch.object(u.pfo, "Api", api), mock.patch.object(u, "FIRST_LIVE_DATE", first_live), \
-                mock.patch.dict("os.environ", environ), mock.patch("builtins.print"):
-            return u.main(list(argv))
+                mock.patch.dict("os.environ", environ), mock.patch("builtins.print") as printed, \
+                contextlib.redirect_stdout(io.StringIO()) as log:
+            code = u.main(list(argv))
+        # log vyberu jde pres vychozi log=print (puvodni print) -> stdout
+        self.out = "\n".join(" ".join(map(str, c.args)) for c in printed.call_args_list) + "\n" + log.getvalue()
+        return code
 
     def published(self):
         return json.loads(self.fotbal.read_text(encoding="utf-8"))
@@ -536,7 +599,8 @@ class MainTests(unittest.TestCase):
         self.write_pfo([pfo_tip("Eerste Divisie", "MVV - FC Oss", self.k)])
         fixtures = [fx(1, 89, "Eerste Divisie", "Netherlands", "MVV", "FC Oss", self.k),
                     fx(2, 89, "Eerste Divisie", "Netherlands", "Jong PSV", "Helmond Sport", self.k),
-                    fx(3, 568, "Eerste Divisie", "Suriname", "Inter Moengotapoe", "Robinhood", self.k)]
+                    fx(3, 568, "Eerste Divisie", "Suriname", "Inter Moengotapoe", "Robinhood", self.k, ids=(5, 6),
+                       season=2026)]
         self.assertEqual(self.run_main(self.fake_api(fixtures=fixtures)), 0)
         self.assertEqual(self.published(), [{"League": "Eerste Divisie", "Match": "Inter Moengotapoe vs Robinhood",
                                              "Tip": "Over 2.5", "Odds": "1.85", "Date": self.k.isoformat()}])
@@ -583,19 +647,24 @@ class MainTests(unittest.TestCase):
         self.assertEqual(self.run_main(self.fake_api(fixtures=fixtures, odds=odds, seasons=seasons)), 0)
         raw = self.fotbal.read_text(encoding="utf-8")
         tips = json.loads(raw)
-        # ids[1]: vyssi OVER SCORE (kurz 1.72) misto vyssiho kurzu 1.98; ids[2]: jediny; ids[3]: shoda -> median
-        self.assertEqual([t["Match"] for t in tips], ["T1 vs T2", "T5 vs T6", "T11 vs T12"])
-        self.assertEqual([t["Odds"] for t in tips], ["1.72", "1.80", "1.90"])
-        self.assertEqual([list(t) for t in tips], [["League", "Match", "Tip", "Odds", "Date"]] * 2
-                         + [["League", "Match", "Tip", "Odds", "Date", "locked"]])
+        # ids[1]: vyssi OVER SCORE (kurz 1.72) misto vyssiho kurzu 1.98; ids[2] a ids[3] bez historie pod hranici
+        # -> preskoceny; ids[4]: T13-T14 s Over historii
+        self.assertEqual([t["Match"] for t in tips], ["T1 vs T2", "T13 vs T14"])
+        self.assertEqual([t["Odds"] for t in tips], ["1.72", "1.85"])
+        self.assertEqual([list(t) for t in tips], [["League", "Match", "Tip", "Odds", "Date"]] * 2)  # bez locked
         self.assertEqual(raw, u.dumps_tips(tips))
         ids = self.ids
+        # predchozi sezona jen pro souteze, kde nekteremu tymu chybi poslednich 5 zapasu
         self.assertEqual(self.history_calls(), [
             ("fixtures", {"league": ids[1], "season": 2026}),
             ("fixtures/headtohead", {"h2h": "1-2"}), ("fixtures/headtohead", {"h2h": "3-4"}),
+            ("fixtures", {"league": ids[2], "season": 2026}), ("fixtures", {"league": ids[2], "season": 2025}),
+            ("fixtures/headtohead", {"h2h": "5-6"}),
             ("fixtures", {"league": ids[3], "season": 2026}), ("fixtures", {"league": ids[3], "season": 2025}),
-            ("fixtures/headtohead", {"h2h": "9-10"}), ("fixtures/headtohead", {"h2h": "11-12"})])
-        self.assertFalse({1, 2, 401, 402} & self.odds_calls())  # soutez PFO ani po naplneni 3 tipu
+            ("fixtures/headtohead", {"h2h": "9-10"}), ("fixtures/headtohead", {"h2h": "11-12"}),
+            ("fixtures", {"league": ids[4], "season": 2026}), ("fixtures", {"league": ids[4], "season": 2025}),
+            ("fixtures/headtohead", {"h2h": "13-14"}), ("fixtures/headtohead", {"h2h": "15-16"})])
+        self.assertFalse({1, 2} & self.odds_calls())  # zapas ani soutez PFO se neposuzuji
 
     def test_over_score_history_error_keeps_fotbal_json(self):
         fixtures, odds, seasons = self.over_score_setup()
@@ -603,13 +672,25 @@ class MainTests(unittest.TestCase):
                                                      fail_history=True)), 1)
         self.assertEqual(self.fotbal.read_text(encoding="utf-8"), ORIGINAL)
         self.assertEqual(len(self.history_calls()), 1)
+        self.assertIn("dodatecnych API pozadavku na OVER SCORE 1", self.out)  # souhrn i pri technicke chybe
 
-    def test_single_candidates_need_no_history(self):
+    def test_single_candidates_scored_against_threshold(self):
+        """Jediny vyhovujici zapas se nove hodnoti: T1-T2 (Over historie) splni hranici, T5-T6 a T9-T10
+        bez historie (neutralni = golovost souteze) nesplni -> souteze preskoceny, pokracuje se ids[4]."""
         fixtures, odds, seasons = self.over_score_setup()
         odds.update({102: ["2.01"] * 3, 302: ["1.90", "1.90"]})
         self.assertEqual(self.run_main(self.fake_api(fixtures=fixtures, odds=odds, seasons=seasons)), 0)
-        self.assertEqual([t["Match"] for t in self.published()], ["T1 vs T2", "T5 vs T6", "T9 vs T10"])
-        self.assertEqual(self.history_calls(), [])
+        self.assertEqual([t["Match"] for t in self.published()], ["T1 vs T2", "T13 vs T14"])
+        self.assertRegex(self.out, r"T5 - T6 \| median 1\.80 \| .* \| SKIP \| nevybran")
+        self.assertIn("SOUTEZ PRESKOCENA: nejvyssi OVER SCORE", self.out)
+        self.assertIn("OVER SCORE souhrn: hodnocenych soutezi 4 | hodnocenych kandidatu 5 (PASS 2, SKIP 3) | "
+                      "preskocenych soutezi 2 | vybranych zapasu 2 | dodatecnych API pozadavku na OVER SCORE "
+                      f"{len(self.history_calls())}", self.out)
+        ids = self.ids
+        self.assertEqual(self.history_calls()[:2], [("fixtures", {"league": ids[1], "season": 2026}),
+                                                    ("fixtures/headtohead", {"h2h": "1-2"})])
+        self.assertIn(("fixtures/headtohead", {"h2h": "9-10"}), self.history_calls())
+        self.assertNotIn(("fixtures/headtohead", {"h2h": "11-12"}), self.history_calls())  # 302: 2 bookmakeri
 
     def test_invalid_or_missing_tips_json_blocks_publication(self):
         self.tips.write_text("{", encoding="utf-8")

@@ -18,10 +18,11 @@ Pravidla vyberu (stejny princip jako PFO, pfo/generate_tips.py):
   a zenske/mladeznicke tymy (napr. "Frolunda J20", "Lulea Dam"),
 - kurz Over 5.5 z bet 52 "Over/Under (Reg Time)": median pres min. 3 ruzne bookmakery
   v rozmezi 1.70-2.00 vcetne, porovnava se nezaokrouhleny median,
-- max. 1 zapas ze souteze (league ID); jediny vyhovujici zapas souteze se vybere primo,
-  z 2+ vyhovujicich zapas s nejvyssim OVER SCORE REG60 (over_score.py, OVER_SCORE.md),
-  pri shode vyssi nezaokrouhleny median, drivejsi vykop, pak nizsi game ID; vyber konci
-  po 2 zapasech.
+- max. 1 zapas ze souteze (league ID); pro vsechny vyhovujici zapasy souteze (1 i vice)
+  se spocita OVER SCORE REG60 (over_score.py, OVER_SCORE.md), nejlepsi = nejvyssi skore,
+  pri shode vyssi nezaokrouhleny median, drivejsi vykop, pak nizsi game ID. Vybere se jen
+  kdyz OVER SCORE >= golovost souteze (100 * over / played) + 4.0 b., jinak se cela
+  soutez preskoci a pokracuje se dalsi; vyber konci po 2 zapasech.
 
 Vysledek je 2, 1 nebo 0 tipu (prazdne pole). Podminky se nikdy neuvolnuji.
 Pri technicke chybe (API, sit, chybejici klic, limit pozadavku) se hokey.json
@@ -323,20 +324,32 @@ def evaluate_odds(odds):
 
 
 def make_scorer(api, now):
-    """OVER SCORE (REG60) pro soutez s 2+ vyhovujicimi zapasy. Historie souteze (games league+season)
-    a H2H dvojice se v ramci jednoho behu stahuji nejvyse jednou; chyba API = ApiError."""
+    """OVER SCORE (REG60) pro soutez s 1+ vyhovujicimi zapasy. Historie souteze (games league+season)
+    a H2H dvojice se v ramci jednoho behu stahuji nejvyse jednou; chyba API = ApiError.
+    scorer.requests = HTTP pozadavky na historii (vcetne opakovani) v tomto behu."""
+    def fetch(path, params):
+        before = api.count
+        try:
+            return api.get(path, params)["response"]
+        finally:
+            scorer.requests += api.count - before
+
     history = over_score.History(
         over_score.HOCKEY,
-        lambda league_id, season: api.get("games", {"league": league_id, "season": season})["response"],
-        lambda league_id, home, away: api.get("games/h2h", {"h2h": f"{home}-{away}"})["response"],
+        lambda league_id, season: fetch("games", {"league": league_id, "season": season}),
+        lambda league_id, home, away: fetch("games/h2h", {"h2h": f"{home}-{away}"}),
         now)
-    return lambda league, candidates: over_score.score_league(history, league, candidates)
+
+    def scorer(league, candidates):
+        return over_score.score_league(history, league, candidates)
+    scorer.requests = 0
+    return scorer
 
 
-def select(ranking, by_league, fetch_odds, stats, log=print, *, scorer):
+def select(ranking, by_league, fetch_odds, stats, log=print, *, scorer, tally=None):
     """Jeden zapas ze souteze v poradi zebricku. Ze vsech zapasu souteze, ktere splni kurzova
-    pravidla: jediny -> vybran hned, 2+ -> nejvyssi OVER SCORE REG60 (scorer), pri shode vyssi
-    median, drivejsi vykop, nizsi game_id."""
+    pravidla, nejvyssi OVER SCORE REG60 (scorer; pri shode vyssi median, drivejsi vykop, nizsi
+    game_id) - jen kdyz splni hranici golovost souteze + 4.0 b., jinak dalsi soutez."""
     picks = []
     for position, league in enumerate(ranking, 1):
         candidates = by_league.get(league["league_id"])
@@ -354,7 +367,7 @@ def select(ranking, by_league, fetch_odds, stats, log=print, *, scorer):
                 f"bookmakeru {len(odds)} | median {med_text} | {reason}")
             if med is not None:
                 qualifying.append(dict(c, median=med, bookmakers=len(odds), position=position, ranking=league))
-        best = over_score.choose(qualifying, scorer, league, "game_id", log)
+        best = over_score.choose(qualifying, scorer, league, "game_id", log, tally)
         if best:
             picks.append(best)
             if len(picks) == PICK_COUNT:
@@ -406,6 +419,8 @@ def main(argv=None):
 
     api = Api(os.environ.get("API_HOCKEY_KEY", "").strip())
     stats = {}
+    tally = over_score.new_tally()
+    scorer = make_scorer(api, now)
     try:
         if not api.key:
             raise ApiError("chybi promenna API_HOCKEY_KEY")
@@ -416,11 +431,12 @@ def main(argv=None):
         print(f"Zapasy z /games: {len(games)} | soutezi s kandidaty: {len(by_league)}\n")
         picks = select(ranking, by_league,
                        lambda gid: over55_odds(api.get("odds", {"game": gid, "bet": BET_ID})["response"]),
-                       stats, scorer=make_scorer(api, now))
+                       stats, scorer=scorer, tally=tally)
         assert_picks(picks)
     except Exception as e:
         print(f"\nTECHNICKA CHYBA: {type(e).__name__}: {e}")
         print("Novy vyber se nezapisuje, hokey.json zustava beze zmeny.")
+        print(over_score.summary(tally, scorer.requests))
         print_usage(api)
         return 1
 
@@ -435,6 +451,7 @@ def main(argv=None):
               f"{over_pct(r):.2f} %, {r['over']}/{r['played']}) | {t['match']} | game {p['game_id']} | "
               f"{p['kickoff']:%Y-%m-%d %H:%M} UTC | median {p['median']} -> {t['odds']} | bookmakeru {p['bookmakers']}"
               f"{over_score.label(p)}")
+    print(over_score.summary(tally, scorer.requests))
     print_usage(api)
     if dry_run:
         print("\nDRY-RUN - hokey.json se nezapisuje. Obsah by byl:\n" + dumps_tips(tips))

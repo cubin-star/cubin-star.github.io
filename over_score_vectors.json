@@ -1,5 +1,5 @@
 {
- "description": "Spolecne testovaci vektory OVER SCORE pro over_score.py a over-score.mjs (generovano referencni implementaci over_score.py).",
+ "description": "Spolecne testovaci vektory OVER SCORE pro over_score.py a over-score.mjs (generovano referencni implementaci over_score.py; threshold = minimalni hranice 100 * over / played + OVER_SCORE_MIN_MARGIN).",
  "compute": [
   {
    "name": "fotbal: plna ukazka (5 metrik, S i S-1, budouci a S-2 ignorovany)",
@@ -901,6 +901,152 @@
    "p0": 0.9221,
    "k": 6,
    "lambda0": 9.73267640655449
+  }
+ ],
+ "threshold": [
+  {
+   "name": "presna rovnost: golovost 60 % -> min. 64, skore 64.0 PASS",
+   "over": 60,
+   "played": 100,
+   "score": 64.0,
+   "margin": 4.0,
+   "required": 64.0,
+   "pass": true
+  },
+  {
+   "name": "tesne pod: golovost 60 %, skore 63.999 SKIP",
+   "over": 60,
+   "played": 100,
+   "score": 63.999,
+   "margin": 4.0,
+   "required": 64.0,
+   "pass": false
+  },
+  {
+   "name": "nezaokrouhlene: 63.9999995 (na 6 des. mist 64.000000) SKIP",
+   "over": 60,
+   "played": 100,
+   "score": 63.9999995,
+   "margin": 4.0,
+   "required": 64.0,
+   "pass": false
+  },
+  {
+   "name": "tesne nad: 64.0000001 PASS",
+   "over": 60,
+   "played": 100,
+   "score": 64.0000001,
+   "margin": 4.0,
+   "required": 64.0,
+   "pass": true
+  },
+  {
+   "name": "IEEE: golovost 58 % -> min. 62, soucet vah metrik 62 = 61.99999999999999 PASS",
+   "over": 58,
+   "played": 100,
+   "score": 61.99999999999999,
+   "margin": 4.0,
+   "required": 62.0,
+   "pass": true
+  },
+  {
+   "name": "vysoka golovost 70 % -> min. 74, skore 74.0 PASS",
+   "over": 70,
+   "played": 100,
+   "score": 74.0,
+   "margin": 4.0,
+   "required": 74.0,
+   "pass": true
+  },
+  {
+   "name": "vysoka golovost 70 %, skore 73.99 SKIP",
+   "over": 70,
+   "played": 100,
+   "score": 73.99,
+   "margin": 4.0,
+   "required": 74.0,
+   "pass": false
+  },
+  {
+   "name": "stredni golovost 55 % -> min. 59, skore 59.0 PASS",
+   "over": 55,
+   "played": 100,
+   "score": 59.0,
+   "margin": 4.0,
+   "required": 59.0,
+   "pass": true
+  },
+  {
+   "name": "nizka golovost 35 % -> min. 39, skore 39.0 PASS",
+   "over": 35,
+   "played": 100,
+   "score": 39.0,
+   "margin": 4.0,
+   "required": 39.0,
+   "pass": true
+  },
+  {
+   "name": "nizka golovost 35 %, skore 38.9999 SKIP",
+   "over": 35,
+   "played": 100,
+   "score": 38.9999,
+   "margin": 4.0,
+   "required": 39.0,
+   "pass": false
+  },
+  {
+   "name": "bez stropu: golovost 97 % -> min. 101, skore 100 SKIP",
+   "over": 97,
+   "played": 100,
+   "score": 100.0,
+   "margin": 4.0,
+   "required": 101.0,
+   "pass": false
+  },
+  {
+   "name": "audit 26.12.2026: City Club - Abahani, 33/47 = 70.21 %, skore 81.19 PASS",
+   "over": 33,
+   "played": 47,
+   "score": 81.19,
+   "margin": 4.0,
+   "required": 74.2127659574468,
+   "pass": true
+  },
+  {
+   "name": "audit 26.12.2026: Hyde - Ashton, 157/240 = 65.42 %, skore 60.47 SKIP",
+   "over": 157,
+   "played": 240,
+   "score": 60.47,
+   "margin": 4.0,
+   "required": 69.41666666666667,
+   "pass": false
+  },
+  {
+   "name": "audit 26.12.2026: St Johnstone - Aberdeen, 67/105 = 63.81 %, skore 63.80 SKIP",
+   "over": 67,
+   "played": 105,
+   "score": 63.8,
+   "margin": 4.0,
+   "required": 67.80952380952381,
+   "pass": false
+  },
+  {
+   "name": "audit 26.12.2026: RAAL - Beveren, 80/126 = 63.49 %, skore 61.18 SKIP",
+   "over": 80,
+   "played": 126,
+   "score": 61.18,
+   "margin": 4.0,
+   "required": 67.4920634920635,
+   "pass": false
+  },
+  {
+   "name": "audit 26.12.2026: Portsmouth - Watford, 141/252 = 55.95 %, skore 48.62 SKIP",
+   "over": 141,
+   "played": 252,
+   "score": 48.62,
+   "margin": 4.0,
+   "required": 59.95238095238095,
+   "pass": false
   }
  ]
 }
