@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 441294,
+    "fixtureId": 445212,
+    "league": "HOCKEY | USA – NHL",
+    "match": "Montreal Canadiens - Dallas Stars",
+    "kickoff": "2026-12-28T01:00:00+01:00",
+    "tip": "Over 5.5",
+    "odds": "1.87",
+    "group": 1
+  },
+  {
+    "fixtureId": 441302,
     "league": "HOCKEY | Kazakhstan – Championship",
     "match": "Torpedo - Karaganda",
-    "kickoff": "2026-12-26T13:00:00+01:00",
+    "kickoff": "2026-12-27T13:00:00+01:00",
     "tip": "Over 5.5",
-    "odds": "1.98",
+    "odds": "2.06",
     "group": 1
   },
   {
-    "fixtureId": 1557104,
-    "league": "FOOTBALL | Scotland – League One",
-    "match": "Hamilton Academical - Airdrie United",
-    "kickoff": "2026-12-26T16:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.89",
-    "group": 1
-  },
-  {
-    "fixtureId": 1563352,
-    "league": "FOOTBALL | England – Championship",
-    "match": "Portsmouth - Watford",
-    "kickoff": "2026-12-26T16:00:00+01:00",
+    "fixtureId": 1575588,
+    "league": "FOOTBALL | Portugal – Primeira Liga",
+    "match": "Santa Clara - Estrela",
+    "kickoff": "2026-12-27T16:30:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.04",
     "group": 2
   },
   {
-    "fixtureId": 1562156,
-    "league": "FOOTBALL | Northern Ireland – Premiership",
-    "match": "Glentoran - Linfield",
-    "kickoff": "2026-12-26T16:00:00+01:00",
+    "fixtureId": 1602798,
+    "league": "FOOTBALL | Thailand – Thai League 2",
+    "match": "Esan Pattaya - Nakhon Pathom",
+    "kickoff": "2026-12-27T13:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.85",
+    "odds": "1.90",
     "group": 2
   },
   {
-    "fixtureId": 434215,
-    "league": "HOCKEY | Germany – DEL 2",
-    "match": "Kassel - Lausitzer Fuchse",
-    "kickoff": "2026-12-26T17:00:00+01:00",
+    "fixtureId": 435086,
+    "league": "HOCKEY | USA – AHL",
+    "match": "Rockford IceHogs - Iowa Wild",
+    "kickoff": "2026-12-27T23:00:00+01:00",
     "tip": "Over 5.5",
-    "odds": "2.02",
+    "odds": "1.93",
     "group": 3
   },
   {
-    "fixtureId": 1564486,
-    "league": "FOOTBALL | England – League One",
-    "match": "Stevenage - Reading",
-    "kickoff": "2026-12-26T16:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.85",
+    "fixtureId": 436767,
+    "league": "HOCKEY | United Kingdom – Elite League",
+    "match": "Cardiff - Coventry",
+    "kickoff": "2026-12-27T18:00:00+01:00",
+    "tip": "Over 5.5",
+    "odds": "1.96",
     "group": 3
   }
 ]
