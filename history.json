@@ -1,6 +1,36 @@
 [
   {
     "sport": "basketball",
+    "league": "Pro B",
+    "match": "Antibes vs Levallois",
+    "tip": "Over 158.5",
+    "odds": "1.29",
+    "date": "2026-12-26T18:00:00+00:00",
+    "score": "81:74",
+    "result": "✗"
+  },
+  {
+    "sport": "football",
+    "league": "Premier League",
+    "match": "Tottenham vs Bournemouth",
+    "tip": "Over 1.5",
+    "odds": "1.23",
+    "date": "2026-12-26T15:00:00+00:00",
+    "score": "1:0",
+    "result": "✗"
+  },
+  {
+    "sport": "hockey",
+    "league": "SHL",
+    "match": "Malmo vs Linkoping",
+    "tip": "Over 3.5",
+    "odds": "1.27",
+    "date": "2026-12-26T14:15:00+00:00",
+    "score": "2:0",
+    "result": "✗"
+  },
+  {
+    "sport": "basketball",
     "league": "B League",
     "match": "Levanga Hokkaido vs Gunma",
     "tip": "Over 164.5",
@@ -1968,35 +1998,5 @@
     "date": "2026-10-27T17:00:00+00:00",
     "score": "2:3",
     "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Primeira Liga",
-    "match": "Santa Clara vs Benfica",
-    "tip": "Over 1.5",
-    "odds": "1.25",
-    "date": "2026-10-26T18:45:00+00:00",
-    "score": "1:2",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Metal Ligaen",
-    "match": "Frederikshavn vs Odense Bulldogs",
-    "tip": "Over 3.5",
-    "odds": "1.25",
-    "date": "2026-10-26T18:00:00+00:00",
-    "score": "5:2",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Serie D - Girone A",
-    "match": "Valenzana vs Ligorna",
-    "tip": "Over 1.5",
-    "odds": "1.24",
-    "date": "2026-10-25T14:00:00+00:00",
-    "score": "0:1",
-    "result": "✗"
   }
 ]
