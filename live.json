@@ -1,23 +1,16 @@
 [
   {
-    "League": "Premiership",
-    "Match": "Heart Of Midlothian vs Hibernian",
+    "League": "Liga 1",
+    "Match": "Arema FC vs Persita",
     "Tip": "Over 1.5",
-    "Odds": "1.17",
-    "Date": "2026-12-27T12:00:00+00:00"
+    "Odds": "1.16",
+    "Date": "2026-12-28T08:30:00+00:00"
   },
   {
-    "League": "Jupiler Pro League",
-    "Match": "Anderlecht vs St. Truiden",
+    "League": "Non League Premier - Isthmian",
+    "Match": "Dartford vs Dulwich Hamlet",
     "Tip": "Over 1.5",
-    "Odds": "1.14",
-    "Date": "2026-12-27T12:30:00+00:00"
-  },
-  {
-    "League": "Premier League",
-    "Match": "Crystal Palace vs Arsenal",
-    "Tip": "Over 1.5",
-    "Odds": "1.17",
-    "Date": "2026-12-27T19:00:00+00:00"
+    "Odds": "1.13",
+    "Date": "2026-12-28T15:00:00+00:00"
   }
 ]
