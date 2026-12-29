@@ -1,5 +1,55 @@
 [
   {
+    "sport": "basketball",
+    "league": "BBL",
+    "match": "Bayern vs Ludwigsburg",
+    "tip": "Over 156.5",
+    "odds": "1.29",
+    "date": "2026-12-28T19:00:00+00:00",
+    "score": "96:90",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "Primeira Liga",
+    "match": "GIL Vicente vs Arouca",
+    "tip": "Over 1.5",
+    "odds": "1.35",
+    "date": "2026-12-28T18:45:00+00:00",
+    "score": "1:1",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "HockeyEttan Sodra",
+    "match": "Nykoping vs Vita Hasten",
+    "tip": "Over 3.5",
+    "odds": "1.21",
+    "date": "2026-12-28T18:00:00+00:00",
+    "score": "4:1",
+    "result": "✓"
+  },
+  {
+    "sport": "hockey",
+    "league": "Liiga",
+    "match": "JYP vs IFK Helsinki",
+    "tip": "Over 3.5",
+    "odds": "1.23",
+    "date": "2026-12-28T16:30:00+00:00",
+    "score": "3:2",
+    "result": "✓"
+  },
+  {
+    "sport": "football",
+    "league": "A-League",
+    "match": "Sydney vs Macarthur",
+    "tip": "Over 1.5",
+    "odds": "1.20",
+    "date": "2026-12-28T08:00:00+00:00",
+    "score": "1:1",
+    "result": "✓"
+  },
+  {
     "sport": "football",
     "league": "Jupiler Pro League",
     "match": "KV Mechelen vs Zulte Waregem",
@@ -1948,55 +1998,5 @@
     "date": "2026-10-30T16:00:00+00:00",
     "score": "1:5",
     "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Serie A",
-    "match": "Vasco DA Gama vs Flamengo",
-    "tip": "Over 1.5",
-    "odds": "1.24",
-    "date": "2026-10-29T23:00:00+00:00",
-    "score": "1:4",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "National League",
-    "match": "Lugano vs Lausanne",
-    "tip": "Over 3.5",
-    "odds": "1.20",
-    "date": "2026-10-29T19:00:00+00:00",
-    "score": "4:0",
-    "result": "✓"
-  },
-  {
-    "sport": "football",
-    "league": "Major League Soccer",
-    "match": "Seattle Sounders vs Houston Dynamo",
-    "tip": "Over 1.5",
-    "odds": "1.19",
-    "date": "2026-10-29T02:30:00+00:00",
-    "score": "0:1",
-    "result": "✗"
-  },
-  {
-    "sport": "football",
-    "league": "Serie A",
-    "match": "Monza vs Napoli",
-    "tip": "Over 1.5",
-    "odds": "1.20",
-    "date": "2026-10-28T19:45:00+00:00",
-    "score": "1:4",
-    "result": "✓"
-  },
-  {
-    "sport": "hockey",
-    "league": "Liiga",
-    "match": "IFK Helsinki vs Ilves",
-    "tip": "Over 3.5",
-    "odds": "1.27",
-    "date": "2026-10-28T16:30:00+00:00",
-    "score": "2:1",
-    "result": "✗"
   }
 ]
