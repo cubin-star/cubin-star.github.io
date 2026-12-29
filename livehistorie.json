@@ -1,11 +1,11 @@
 [
   {
-    "league": "League Two",
-    "homeTeam": "Crewe",
-    "awayTeam": "Tranmere",
-    "tip": "Over 1.5",
+    "league": "League One",
+    "homeTeam": "Plymouth",
+    "awayTeam": "Milton Keynes Dons",
+    "tip": "Over 2.5",
     "odds": "",
-    "halftimeScore": "1:0",
+    "halftimeScore": "0:2",
     "liveOdds": "",
     "finalScore": "",
     "result": "",
@@ -13,12 +13,12 @@
     "kickoff": "2026-12-29T19:45:00.000Z",
     "resolvedAt": "",
     "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 1.35 | Shots: 14/4 | winXG: 0.86 | losingXG: 0.49 losingSOT: 2 | @HT | Pre O2.5: 1.67",
-    "apiFixtureId": 1563937,
-    "tipSource": "C",
-    "tipEvalA": false,
+    "scoutStats": "Whisper xG-rate surge | HT 0:2 | xG: 1.24 | Shots: 11/5 | winXG: 0.91 | losingXG: 0.33 losingSOT: 2 | @HT | Pre O2.5: 1.65",
+    "apiFixtureId": 1564493,
+    "tipSource": "A",
+    "tipEvalA": true,
     "tipEvalB": false,
-    "tipEvalC": true
+    "tipEvalC": false
   },
   {
     "league": "Premier League",
