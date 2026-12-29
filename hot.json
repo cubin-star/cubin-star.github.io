@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 435092,
-    "league": "HOCKEY | USA – AHL",
-    "match": "Milwaukee Admirals - Rockford IceHogs",
-    "kickoff": "2026-12-29T01:30:00+01:00",
-    "tip": "Over 5.5",
-    "odds": "1.94",
+    "fixtureId": 1562162,
+    "league": "FOOTBALL | Northern Ireland – Premiership",
+    "match": "Linfield - Coleraine FC",
+    "kickoff": "2026-12-29T20:45:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.10",
     "group": 1
   },
   {
-    "fixtureId": 426011,
-    "league": "HOCKEY | Finland – Liiga",
-    "match": "SaiPa - Pelicans",
-    "kickoff": "2026-12-28T17:30:00+01:00",
-    "tip": "Over 5.5",
-    "odds": "2.01",
+    "fixtureId": 1667371,
+    "league": "FOOTBALL | Oman – Professional League",
+    "match": "Al Nasr - Smail",
+    "kickoff": "2026-12-29T14:15:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.86",
     "group": 1
   },
   {
-    "fixtureId": 435921,
-    "league": "HOCKEY | Slovakia – Extraliga",
-    "match": "Michalovce - Poprad",
-    "kickoff": "2026-12-28T17:30:00+01:00",
+    "fixtureId": 427598,
+    "league": "HOCKEY | Sweden – Hockey Allsvenskan",
+    "match": "BIK Karlskoga - Kalmar",
+    "kickoff": "2026-12-29T19:00:00+01:00",
     "tip": "Over 5.5",
+    "odds": "2.05",
+    "group": 2
+  },
+  {
+    "fixtureId": 1563940,
+    "league": "FOOTBALL | England – League Two",
+    "match": "Newport County - Shrewsbury",
+    "kickoff": "2026-12-29T20:45:00+01:00",
+    "tip": "Over 2.5",
     "odds": "2.03",
     "group": 2
   },
   {
-    "fixtureId": 1604109,
+    "fixtureId": 1604112,
     "league": "FOOTBALL | Saudi Arabia – Division 1",
-    "match": "Al Taee - Al Jeel",
-    "kickoff": "2026-12-28T13:30:00+01:00",
+    "match": "Al Okhdood - Al Orubah",
+    "kickoff": "2026-12-29T13:45:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.91",
-    "group": 2
-  },
-  {
-    "fixtureId": 1628659,
-    "league": "FOOTBALL | Nigeria – NPFL",
-    "match": "Ranchers Bees - Sporting Lagos",
-    "kickoff": "2026-12-28T16:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.10",
+    "odds": "1.85",
     "group": 3
   },
   {
-    "fixtureId": 426471,
-    "league": "HOCKEY | Czech Republic – Extraliga",
-    "match": "Liberec - Trinec",
-    "kickoff": "2026-12-28T18:00:00+01:00",
-    "tip": "Over 5.5",
-    "odds": "1.89",
+    "fixtureId": 1659808,
+    "league": "FOOTBALL | Algeria – Ligue 2",
+    "match": "Tiaret - Hussein Dey",
+    "kickoff": "2026-12-29T14:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.15",
     "group": 3
   }
 ]

@@ -1,56 +1,56 @@
 [
   {
-    "fixtureId": 1575585,
+    "fixtureId": 1575582,
     "league": "Primeira Liga",
-    "match": "GIL Vicente - Arouca",
-    "kickoff": "2026-12-28T19:45:00+01:00",
+    "match": "Casa Pia - Famalicao",
+    "kickoff": "2026-12-29T19:45:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.17",
+    "odds": "2.14",
     "group": 1
   },
   {
-    "fixtureId": 1661438,
-    "league": "Première Division",
-    "match": "Djoliba - Bakaridjan",
-    "kickoff": "2026-12-28T17:00:00+01:00",
+    "fixtureId": 1562162,
+    "league": "Premiership",
+    "match": "Linfield - Coleraine FC",
+    "kickoff": "2026-12-29T20:45:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.15",
+    "odds": "2.10",
     "group": 1
   },
   {
-    "fixtureId": 1635385,
-    "league": "Premier League",
-    "match": "NEC - Vipers",
-    "kickoff": "2026-12-28T14:00:00+01:00",
+    "fixtureId": 1563944,
+    "league": "League Two",
+    "match": "Swindon Town - Exeter City",
+    "kickoff": "2026-12-29T20:45:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.59",
+    "odds": "2.05",
     "group": 2
   },
   {
-    "fixtureId": 1588537,
-    "league": "National League - South",
-    "match": "Dagenham & Redbridge - Maidstone Utd",
-    "kickoff": "2026-12-28T16:00:00+01:00",
+    "fixtureId": 1600853,
+    "league": "Ligi kuu Bara",
+    "match": "Kagera Sugar - Pamba Jiji",
+    "kickoff": "2026-12-29T16:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.44",
+    "group": 2
+  },
+  {
+    "fixtureId": 1564489,
+    "league": "League One",
+    "match": "Blackpool - Bradford",
+    "kickoff": "2026-12-29T20:45:00+01:00",
     "tip": "Over 2.5",
     "odds": "1.95",
-    "group": 2
-  },
-  {
-    "fixtureId": 1588544,
-    "league": "National League - South",
-    "match": "Weston-super-Mare - Truro City",
-    "kickoff": "2026-12-28T16:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.00",
     "group": 3
   },
   {
-    "fixtureId": 1661440,
-    "league": "Première Division",
-    "match": "CS Bamako - Afrique Football Élite",
-    "kickoff": "2026-12-28T19:30:00+01:00",
+    "fixtureId": 1659806,
+    "league": "Ligue 2",
+    "match": "CR Béni Thour - JSM Skikda",
+    "kickoff": "2026-12-29T14:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.31",
+    "odds": "2.44",
     "group": 3
   }
 ]
