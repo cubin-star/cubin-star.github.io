@@ -1,74 +1,74 @@
 [
   {
-    "fixtureId": 1555589,
-    "league": "Ligat Ha'al",
-    "match": "Ironi Kiryat Shmona - Hapoel Katamon",
-    "kickoff": "2026-12-29T18:30:00+01:00",
-    "tip": "Home win",
-    "odds": "2.25",
-    "group": 1
-  },
-  {
-    "fixtureId": 1649584,
-    "league": "Persian Gulf Pro League",
-    "match": "Kheybar Khorramabad - Esteghlal FC",
-    "kickoff": "2026-12-29T13:00:00+01:00",
+    "fixtureId": 1657490,
+    "league": "Botola Pro",
+    "match": "Widad Témara - Raja Casablanca",
+    "kickoff": "2026-12-30T17:00:00+01:00",
     "tip": "Away win",
-    "odds": "1.81",
+    "odds": "2.18",
     "group": 1
   },
   {
-    "fixtureId": 1564491,
-    "league": "League One",
-    "match": "Cambridge United - Doncaster",
-    "kickoff": "2026-12-29T20:45:00+01:00",
+    "fixtureId": 1645909,
+    "league": "Elite One",
+    "match": "Unisport Bafang - Colombe",
+    "kickoff": "2026-12-30T19:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.00",
-    "group": 2
+    "odds": "1.99",
+    "group": 1
   },
   {
-    "fixtureId": 1667372,
-    "league": "Professional League",
-    "match": "Bahla - Al Musannah",
-    "kickoff": "2026-12-29T16:25:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.22",
-    "group": 2
-  },
-  {
-    "fixtureId": 1563370,
-    "league": "Championship",
-    "match": "Wrexham - Blackburn",
-    "kickoff": "2026-12-29T19:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.07",
-    "group": 3
-  },
-  {
-    "fixtureId": 1659802,
-    "league": "Ligue 2",
-    "match": "RC Arba - Sidi Benali",
-    "kickoff": "2026-12-29T14:00:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "2.20",
-    "group": 3
-  },
-  {
-    "fixtureId": 1576581,
-    "league": "Segunda Liga",
-    "match": "Penafiel - Amarante",
-    "kickoff": "2026-12-29T19:00:00+01:00",
+    "fixtureId": 1555590,
+    "league": "Ligat Ha'al",
+    "match": "Maccabi Tel Aviv - Hapoel Beer Sheva",
+    "kickoff": "2026-12-30T19:30:00+01:00",
     "tip": "Home win",
-    "odds": "2.22",
+    "odds": "1.89",
+    "group": 2
+  },
+  {
+    "fixtureId": 1600855,
+    "league": "Ligi kuu Bara",
+    "match": "Fountain Gate - Geita Gold",
+    "kickoff": "2026-12-30T14:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.45",
+    "group": 2
+  },
+  {
+    "fixtureId": 1576578,
+    "league": "Segunda Liga",
+    "match": "Feirense - Tondela",
+    "kickoff": "2026-12-30T19:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.84",
+    "group": 3
+  },
+  {
+    "fixtureId": 1659817,
+    "league": "Ligue 2",
+    "match": "WA Mostaganem - Usm El Harrach",
+    "kickoff": "2026-12-30T14:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.55",
+    "group": 3
+  },
+  {
+    "fixtureId": 1667375,
+    "league": "Professional League",
+    "match": "Al Seeb - Al-Shabab",
+    "kickoff": "2026-12-30T16:15:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.98",
     "group": 4
   },
   {
-    "fixtureId": 1611474,
-    "league": "Ligue 1",
-    "match": "Témouchent - USM Alger",
-    "kickoff": "2026-12-29T17:45:00+01:00",
-    "tip": "Away win",
-    "odds": "2.04",
+    "fixtureId": 1556748,
+    "league": "Premiership",
+    "match": "Aberdeen - Motherwell",
+    "kickoff": "2026-12-30T20:45:00+01:00",
+    "tip": "Home win",
+    "odds": "2.22",
     "group": 4
   }
 ]
