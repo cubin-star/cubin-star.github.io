@@ -30,5 +30,13 @@
     "tip": "Over 3.5",
     "odds": "1.25",
     "date": "2026-12-13T12:00:00+00:00"
+  },
+  {
+    "sport": "basketball",
+    "league": "NCAA",
+    "match": "UCLA vs San Diego State",
+    "tip": "Over 138.5",
+    "odds": "1.23",
+    "date": "2026-12-30T03:00:00+00:00"
   }
 ]
