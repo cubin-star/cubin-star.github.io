@@ -3,7 +3,22 @@
     "League": "Professional League",
     "Match": "Al Seeb vs Al-Shabab",
     "Tip": "Over 2.5",
-    "Odds": "1.94",
+    "Odds": "1.93",
     "Date": "2026-12-30T15:15:00+00:00"
+  },
+  {
+    "League": "Ligi kuu Bara",
+    "Match": "Young Africans vs Azam",
+    "Tip": "Over 2.5",
+    "Odds": "1.99",
+    "Date": "2026-12-30T16:00:00+00:00"
+  },
+  {
+    "League": "National Soccer League",
+    "Match": "Al Hilal Omdurman vs Amagaju",
+    "Tip": "Over 2.5",
+    "Odds": "1.80",
+    "Date": "2026-12-30T13:00:00+00:00",
+    "locked": true
   }
 ]
