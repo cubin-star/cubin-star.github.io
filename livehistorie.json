@@ -1,5 +1,26 @@
 [
   {
+    "league": "Premier League",
+    "homeTeam": "Coventry",
+    "awayTeam": "Brentford",
+    "tip": "Over 3.5",
+    "odds": "",
+    "halftimeScore": "1:2",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-30T19:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:2 | xG: 2.16 | Shots: 16/9 | winXG: 1.45 | losingXG: 0.71 losingSOT: 5 | @HT | Pre O2.5: 1.625",
+    "apiFixtureId": 1557538,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "Championship",
     "homeTeam": "Derby",
     "awayTeam": "Sheffield Utd",
