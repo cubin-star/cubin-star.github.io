@@ -34,22 +34,5 @@
         "result": "✓"
       }
     ]
-  },
-  {
-    "date": "2026-12-28T05:30:00Z",
-    "matches": [
-      {
-        "league": "League One",
-        "match": "Cambridge United - Doncaster",
-        "tip": "Over 2.5",
-        "odds": "1.95"
-      },
-      {
-        "league": "Division 2",
-        "match": "Al-Kawkab - Jerash",
-        "tip": "Over 2.5",
-        "odds": "1.85"
-      }
-    ]
   }
 ]
