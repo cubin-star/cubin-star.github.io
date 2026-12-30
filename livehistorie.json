@@ -1,11 +1,11 @@
 [
   {
     "league": "Premier League",
-    "homeTeam": "Coventry",
-    "awayTeam": "Brentford",
-    "tip": "Over 3.5",
+    "homeTeam": "Newcastle",
+    "awayTeam": "Nottingham Forest",
+    "tip": "Over 2.5",
     "odds": "",
-    "halftimeScore": "1:2",
+    "halftimeScore": "2:0",
     "liveOdds": "",
     "finalScore": "",
     "result": "",
@@ -13,12 +13,12 @@
     "kickoff": "2026-12-30T19:30:00.000Z",
     "resolvedAt": "",
     "source": "whisper-football",
-    "scoutStats": "Whisper xG-rate surge | HT 1:2 | xG: 2.16 | Shots: 16/9 | winXG: 1.45 | losingXG: 0.71 losingSOT: 5 | @HT | Pre O2.5: 1.625",
-    "apiFixtureId": 1557538,
-    "tipSource": "B",
-    "tipEvalA": false,
+    "scoutStats": "Whisper xG-rate surge | HT 2:0 | xG: 1.93 | Shots: 16/10 | winXG: 1.51 | losingXG: 0.42 losingSOT: 3 | @HT | Pre O2.5: 1.79",
+    "apiFixtureId": 1557545,
+    "tipSource": "A+B+C",
+    "tipEvalA": true,
     "tipEvalB": true,
-    "tipEvalC": false
+    "tipEvalC": true
   },
   {
     "league": "Championship",
