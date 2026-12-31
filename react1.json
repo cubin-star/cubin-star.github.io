@@ -1,58 +1,58 @@
 [
   {
-    "fixtureId": 1667374,
-    "league": "Professional League",
-    "match": "Al-Nahda - Fanja",
-    "kickoff": "2026-12-30T13:55:00+01:00",
-    "tip": "Over 2.5",
-    "odds": "1.96"
-  },
-  {
-    "fixtureId": 1557539,
+    "fixtureId": 1660724,
     "league": "Premier League",
-    "match": "Crystal Palace - Bournemouth",
-    "kickoff": "2026-12-30T20:30:00+01:00",
-    "tip": "Away win",
-    "odds": "2.02"
+    "match": "Gendrim - SNIM",
+    "kickoff": "2026-12-31T20:50:00+01:00",
+    "tip": "Home win",
+    "odds": "2.15"
   },
   {
-    "fixtureId": 1556750,
-    "league": "Premiership",
-    "match": "Hibernian - ST Mirren",
-    "kickoff": "2026-12-30T20:45:00+01:00",
+    "fixtureId": 1668233,
+    "league": "Premier League",
+    "match": "Tivoli Gardens - Tru-Juice",
+    "kickoff": "2026-12-31T21:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.85"
+  },
+  {
+    "fixtureId": 1621737,
+    "league": "Liga Alef",
+    "match": "FC Jerusalem - Shimshon Tel Aviv",
+    "kickoff": "2026-12-31T15:30:00+01:00",
+    "tip": "Home win",
+    "odds": "1.85"
+  },
+  {
+    "fixtureId": 1649342,
+    "league": "Premier League",
+    "match": "Al Hilal - Al Ahli Benghazi",
+    "kickoff": "2026-12-31T17:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.77"
+  },
+  {
+    "fixtureId": 1649993,
+    "league": "Cup",
+    "match": "Zamalek SC - Enppi",
+    "kickoff": "2026-12-31T14:00:00+01:00",
     "tip": "Home win",
     "odds": "1.80"
   },
   {
-    "fixtureId": 1657492,
-    "league": "Botola Pro",
-    "match": "Renaissance Berkane - FUS Rabat",
-    "kickoff": "2026-12-30T21:00:00+01:00",
+    "fixtureId": 1628097,
+    "league": "Iraqi League",
+    "match": "Naft Maysan - Karbala",
+    "kickoff": "2026-12-31T17:00:00+01:00",
     "tip": "Home win",
     "odds": "1.76"
   },
   {
-    "fixtureId": 1645917,
-    "league": "Elite One",
-    "match": "PWD Bamenda - Victoria United",
-    "kickoff": "2026-12-30T15:30:00+01:00",
-    "tip": "Home win",
-    "odds": "2.10"
-  },
-  {
-    "fixtureId": 1594958,
-    "league": "Second League",
-    "match": "Baladiyyat Al Mehalla - Proxy",
-    "kickoff": "2026-12-30T13:30:00+01:00",
-    "tip": "Home win",
-    "odds": "2.03"
-  },
-  {
-    "fixtureId": 1628093,
-    "league": "Iraqi League",
-    "match": "Al Quwa Al Jawiya - Al-Jolan SC",
-    "kickoff": "2026-12-30T17:00:00+01:00",
-    "tip": "Home win",
-    "odds": "1.87"
+    "fixtureId": 1564989,
+    "league": "Championship",
+    "match": "Strabane Athletic - Warrenpoint Town",
+    "kickoff": "2026-12-31T16:00:00+01:00",
+    "tip": "Away win",
+    "odds": "1.85"
   }
 ]

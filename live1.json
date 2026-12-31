@@ -1,16 +1,16 @@
 [
   {
-    "league": "Segunda Liga",
-    "match": "Feirense - Tondela",
-    "kickoff": "2026-12-30T19:00:00+01:00",
+    "league": "Taça de Portugal",
+    "match": "Felgueiras 1932 - Estrela",
+    "kickoff": "2026-12-31T12:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.15"
+    "odds": "2.30"
   },
   {
-    "league": "Premier League",
-    "match": "Fulham - Arsenal",
-    "kickoff": "2026-12-30T20:30:00+01:00",
+    "league": "Emperor Cup",
+    "match": "Kashima - Gamba Osaka",
+    "kickoff": "2027-01-01T05:45:00+01:00",
     "tip": "Over 2.5",
-    "odds": "1.95"
+    "odds": "2.00"
   }
 ]
