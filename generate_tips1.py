@@ -21,6 +21,10 @@ tips.json neobsahuje league ID ani zemi, proto se soutez kazdeho tipu PFO urci z
 jinak normalizovana shoda obou tymu pri shodnem vykopu -> API league ID. Vylucuje se podle
 league ID, takze stejnojmenna soutez v jine zemi (napr. Premier League) zustava povolena.
 Pokud soutez tipu PFO nelze urcit jednoznacne, jde o technickou chybu (vyber se nezverejni).
+tips.json (PFO TOP 6) muze obsahovat i hokejove tipy. Sport se urci podle textu tipu:
+"Over 2.5" = fotbal, "Over 5.5" = hokej, jiny text = technicka chyba. Do urcovani a vyrazovani
+zapasu a soutezi (vcetne porovnani nazvu tymu a zaverecnych kontrol) vstupuji pouze fotbalove
+tipy; hokejove tipy PFO se ve fotbalovych /fixtures nehledaji a vyber UFO neovlivnuji.
 
 Workflow .github/workflows/generate-tips.yml bezi v 07:00 UTC, az po PFO (06:30 UTC).
 Pred generovanim `--wait-pfo` overi uspesny dnesni ostry beh PFO; bez nej se novy vyber
@@ -49,6 +53,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUTPUT_APP1 = ROOT / "fotbal.json"
 PFO_TIPS_FILE = ROOT / "tips.json"
+PFO_FOOTBALL_TIP = "Over 2.5"
+PFO_HOCKEY_TIP = "Over 5.5"
 NUM_TIPS = 3
 FIRST_LIVE_DATE = date(2026, 12, 19)  # prvni ostry vyber podle noveho algoritmu
 
@@ -113,6 +119,21 @@ def read_pfo_tips(path=None):
             raise ValueError(f"tips.json obsahuje tip bez souteze: {tip!r}")
         pfo_kickoff(tip)
     return data
+
+
+def split_pfo_tips(pfo_tips):
+    """Rozdeli tipy z tips.json podle sportu (text tipu) na (fotbalove, hokejove).
+    Neznamy text tipu = sport nelze urcit -> technicka chyba."""
+    football, hockey = [], []
+    for tip in pfo_tips:
+        kind = tip.get("tip")
+        if kind == PFO_FOOTBALL_TIP:
+            football.append(tip)
+        elif kind == PFO_HOCKEY_TIP:
+            hockey.append(tip)
+        else:
+            raise ValueError(f"tips.json obsahuje neznamy tip {kind!r}: {tip.get('match')!r}")
+    return football, hockey
 
 
 def pfo_teams(tip):
@@ -346,9 +367,13 @@ def main(argv=None):
     tally = pfo.over_score.new_tally()
     scorer = pfo.make_scorer(api, now)
     try:
-        pfo_tips = read_pfo_tips()
-        print(f"tips.json (PFO): {len(pfo_tips)} tipu, vyrazuji se: "
-              f"{'; '.join(str(t['match']) for t in pfo_tips) or '-'}")
+        all_pfo_tips = read_pfo_tips()
+        pfo_tips, pfo_hockey = split_pfo_tips(all_pfo_tips)  # dale jen fotbalove tipy PFO
+        print(f"tips.json (PFO): {len(all_pfo_tips)} tipu ({len(pfo_tips)} fotbal, {len(pfo_hockey)} hokej), "
+              f"vyrazuji se: {'; '.join(str(t['match']) for t in pfo_tips) or '-'}")
+        if pfo_hockey:
+            print("Hokejove tipy PFO se ve fotbale nehledaji ani nevyrazuji: "
+                  + "; ".join(str(t["match"]) for t in pfo_hockey))
         if not api.key:
             raise pfo.ApiError("chybi promenna API_FOOTBALL_KEY1")
         ranking = pfo.load_ranking()

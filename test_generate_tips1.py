@@ -483,6 +483,40 @@ class PfoGateTests(unittest.TestCase):
             self.assertEqual(u.check_pfo(log=lambda *_: None), 1)
 
 
+def hockey_tip(league_name, match, kickoff, odds="1.80"):
+    """Hokejovy tip PFO TOP 6 ve formatu tips.json (stejna pole, tip Over 5.5)."""
+    return dict(pfo_tip(league_name, match, kickoff, odds), tip="Over 5.5")
+
+
+class PfoSportSplitTests(unittest.TestCase):
+    def test_tip_texts_match_pfo(self):
+        self.assertEqual(u.PFO_FOOTBALL_TIP, u.pfo.TIP)
+        self.assertEqual(u.PFO_FOOTBALL_TIP, pfo_main.TIP)
+        self.assertEqual(u.PFO_HOCKEY_TIP, "Over 5.5")
+
+    def test_split_by_tip_text(self):
+        fb, hk = pfo_tip("L", "A - B", K), hockey_tip("NHL", "Detroit Red Wings - Carolina Hurricanes", K)
+        self.assertEqual(u.split_pfo_tips([fb]), ([fb], []))
+        self.assertEqual(u.split_pfo_tips([hk]), ([], [hk]))
+        self.assertEqual(u.split_pfo_tips([hk, fb, hk]), ([fb], [hk, hk]))
+        self.assertEqual(u.split_pfo_tips([]), ([], []))
+
+    def test_unknown_tip_is_error(self):
+        for bad in ("Over 3.5", "over 2.5", "Over 2.5 ", "Under 5.5", "", None):
+            with self.subTest(tip=bad):
+                with self.assertRaisesRegex(ValueError, "neznamy tip"):
+                    u.split_pfo_tips([pfo_tip("L", "A - B", K), dict(pfo_tip("L", "C - D", K), tip=bad)])
+        with self.assertRaisesRegex(ValueError, "neznamy tip"):
+            u.split_pfo_tips([{k: v for k, v in pfo_tip("L", "A - B", K).items() if k != "tip"}])
+
+    def test_read_pfo_tips_accepts_hockey(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "tips.json"
+            tips = [hockey_tip("NHL", "Detroit Red Wings - Carolina Hurricanes", K), pfo_tip("Premier League", "Ipswich - Chelsea", K)]
+            p.write_text(json.dumps(tips, indent=2, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(u.read_pfo_tips(p), tips)
+
+
 class MainTests(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
@@ -699,6 +733,64 @@ class MainTests(unittest.TestCase):
         self.assertEqual(self.run_main(self.fake_api()), 1)
         self.assertEqual(self.fotbal.read_text(encoding="utf-8"), ORIGINAL)
         self.assertEqual(self.calls, [])
+
+
+    # --- tips.json PFO TOP 6 s hokejovymi tipy: hokej se ve fotbale nehleda a vyber UFO neovlivni ---
+    EXPECTED_EMPTY = ["M.V.V. vs Oss", "Home1 vs Away1", "Home2 vs Away2"]       # bez vyrazeni
+    EXPECTED_FOOTBALL = ["Home1 vs Away1", "Home2 vs Away2", "Home3 vs Away3"]   # vyrazena soutez L0
+
+    def fixture_days(self):
+        return sorted(params["date"] for path, params in self.calls if path == "fixtures" and "date" in params)
+
+    def test_hockey_only_tips_exclude_nothing(self):
+        far = self.k + timedelta(days=3)  # den mimo okno - hokejovy tip nesmi vyvolat stahovani /fixtures
+        self.write_pfo([hockey_tip("NHL", "Detroit Red Wings - Carolina Hurricanes", self.k),
+                        hockey_tip("AHL", "Laval Rocket - Belleville Senators", far)])
+        self.assertEqual(self.run_main(self.fake_api()), 0)
+        self.assertEqual([t["Match"] for t in self.published()], self.EXPECTED_EMPTY)
+        self.assertNotIn(far.astimezone(u.pfo.PRAGUE).date().isoformat(), self.fixture_days())
+        self.assertIn("(0 fotbal, 2 hokej)", self.out)
+
+    def test_mixed_tips_exclude_only_football(self):
+        self.write_pfo([hockey_tip("NHL", "Detroit Red Wings - Carolina Hurricanes", self.k),
+                        pfo_tip("L0", "MVV - FC OSS", self.k)])
+        self.assertEqual(self.run_main(self.fake_api()), 0)
+        self.assertEqual([t["Match"] for t in self.published()], self.EXPECTED_FOOTBALL)
+        self.assertFalse({1, 2} & self.odds_calls())
+        self.assertIn("(1 fotbal, 1 hokej)", self.out)
+
+    def test_hockey_tip_with_same_league_and_team_names_is_ignored(self):
+        # Hokejovy tip se stejnym nazvem souteze (L1) i tymu jako fotbalovy zapas = jina soutez jineho sportu.
+        self.write_pfo([pfo_tip("L0", "MVV - FC OSS", self.k), hockey_tip("L1", "Home1 - Away1", self.k),
+                        hockey_tip("L2", "Home2 HC - Away2 Hockey", self.k)])
+        self.assertEqual(self.run_main(self.fake_api()), 0)
+        self.assertEqual([t["Match"] for t in self.published()], self.EXPECTED_FOOTBALL)
+
+    def test_hockey_tip_identical_to_football_fixture_except_tip(self):
+        # tips.json nema league ID; hokejovy tip shodny se zapasem a soutezi fotbalu (stejne ID by mela jen v API) nevyradi nic.
+        self.write_pfo([hockey_tip("L0", "M.V.V. - Oss", self.k)])
+        self.assertEqual(self.run_main(self.fake_api()), 0)
+        self.assertEqual([t["Match"] for t in self.published()], self.EXPECTED_EMPTY)
+
+    def test_empty_tips_json(self):
+        self.write_pfo([])
+        self.assertEqual(self.run_main(self.fake_api()), 0)
+        self.assertEqual([t["Match"] for t in self.published()], self.EXPECTED_EMPTY)
+        self.assertIn("(0 fotbal, 0 hokej)", self.out)
+
+    def test_unknown_tip_blocks_publication(self):
+        self.write_pfo([pfo_tip("L0", "MVV - FC OSS", self.k), dict(pfo_tip("NHL", "X - Y", self.k), tip="Over 6.5")])
+        self.assertEqual(self.run_main(self.fake_api()), 1)
+        self.assertEqual(self.fotbal.read_text(encoding="utf-8"), ORIGINAL)
+        self.assertEqual(self.calls, [])
+        self.assertIn("neznamy tip", self.out)
+
+    def test_football_tip_still_must_be_identified(self):
+        self.write_pfo([hockey_tip("NHL", "Detroit Red Wings - Carolina Hurricanes", self.k),
+                        pfo_tip("L0", "Sutton Utd - Kidderminster Harriers", self.k)])
+        self.assertEqual(self.run_main(self.fake_api()), 1)
+        self.assertEqual(self.fotbal.read_text(encoding="utf-8"), ORIGINAL)
+        self.assertEqual(self.odds_calls(), set())
 
 
 class WorkflowTests(unittest.TestCase):

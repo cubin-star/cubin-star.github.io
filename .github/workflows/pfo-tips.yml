@@ -1,7 +1,11 @@
-# Profi Football Overs - denni tipy do tips.json
-# Kazde rano v 06:30 UTC vybere az 2 zapasy Over 2.5 (pfo/generate_tips.py)
-# a commitne pouze tips.json. Rucni spusteni: Actions -> PFO Tips -> Run workflow
-# (volba dry_run pouze vypise vyber a nic nezapise).
+# Profi Football Overs - denni tipy do tips.json (PFO TOP 6)
+# Kazde rano v 06:30 UTC vybere az 6 zapasu z 24h okna (pfo/generate-top6.mjs):
+# fotbal Over 2.5 (bet 5) a hokej Over 5.5 REG60 (bet 52), median 1.70-2.60, min. 3 bookmakeri,
+# OVER SCORE >= golovost souteze + 4 b., max. 1 zapas ze souteze, poradi podle zebricku (compareRank).
+# Commitne pouze tips.json. Pri technicke chybe se novy vyber nezverejni (z tips.json se jen
+# odstrani zahajene zapasy) a beh skonci chybou, takze UFO (generate-tips.yml) novy vyber nezverejni.
+# pfo/generate_tips.py zustava - jeho pravidla pouziva UFO (generate_tips1.py).
+# Rucni spusteni: Actions -> PFO Tips -> Run workflow (volba dry_run pouze vypise vyber a nic nezapise).
 
 name: PFO Tips
 
@@ -38,16 +42,27 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Offline testy
         run: python -m unittest discover -s pfo -p 'test_*.py' -v
+
+      - name: Offline testy PFO TOP 6
+        run: |
+          node pfo/test-top6.mjs
+          node test-acca-hot.mjs
 
       - name: Generovat tips.json
         id: gen
         continue-on-error: true
         env:
           API_FOOTBALL_KEY1: ${{ secrets.API_FOOTBALL_KEY1 }}
+          API_HOCKEY_KEY: ${{ secrets.API_HOCKEY_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
-        run: python pfo/generate_tips.py
+        run: node pfo/generate-top6.mjs
 
       - name: Commit a push tips.json
         if: ${{ !inputs.dry_run }}
