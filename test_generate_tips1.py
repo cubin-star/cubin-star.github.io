@@ -164,10 +164,10 @@ class SharedRulesTests(unittest.TestCase):
         self.assertEqual(p.EXCLUDED_LEAGUE.pattern, pfo_main.EXCLUDED_LEAGUE.pattern)
         self.assertEqual(p.EXCLUDED_ROUND.pattern, pfo_main.EXCLUDED_ROUND.pattern)
 
-    def test_same_ranking_527(self):
+    def test_same_ranking_524(self):
         self.assertEqual(u.pfo.RANKING_FILE.resolve(), (ROOT / "pfo" / "league_ranking.json").resolve())
         ranking = u.pfo.load_ranking()
-        self.assertEqual(len(ranking), 527)
+        self.assertEqual(len(ranking), 524)
         self.assertEqual(ranking, pfo_main.load_ranking())
 
 

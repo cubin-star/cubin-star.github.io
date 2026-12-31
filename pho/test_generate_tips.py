@@ -494,7 +494,7 @@ class RankingTests(unittest.TestCase):
         doc = json.loads(g.RANKING_FILE.read_text(encoding="utf-8"))
         self.assertEqual(g.RANKING_FILE, ROOT / "acca" / "hockey_league_ranking.json")
         self.assertEqual(doc["source"], "hockey-over55-reg60-all-leagues.csv")
-        self.assertEqual(doc["source_sha256"], "029914277d52f2da1fe8e4e33b986009dd101541afd5ee6b25fd58696adc4a71")
+        self.assertEqual(doc["source_sha256"], "a510221d45b464a2560fa94a0d3189528693eeee127809425a95ca56e4caefcb")
         ranking = g.load_ranking()
         self.assertEqual(len(ranking), 46)
         self.assertEqual([l["rank"] for l in ranking], list(range(1, 47)))   # poradi = historicka golovost
@@ -704,8 +704,8 @@ class MainTests(unittest.TestCase):
         # Extraliga: jediny vyhovujici zapas se take hodnoti (historie + H2H)
         self.assertEqual(self.history(calls), [("games", {"league": 92, "season": 2026}), ("games/h2h", {"h2h": "1-2"}),
                                                ("games", {"league": 10, "season": 2026}), ("games/h2h", {"h2h": "1-2"})])
-        self.assertIn("pozadovane min. OVER SCORE 88.0000", out)
-        self.assertIn("pozadovane min. OVER SCORE 42.1215", out)
+        self.assertIn("pozadovane min. OVER SCORE 87.5165", out)
+        self.assertIn("pozadovane min. OVER SCORE 43.7321", out)
         self.assertIn("OVER SCORE souhrn: hodnocenych soutezi 2 | hodnocenych kandidatu 3 (PASS 3, SKIP 0) | "
                       "preskocenych soutezi 0 | vybranych zapasu 2 | dodatecnych API pozadavku na OVER SCORE 4", out)
 
@@ -730,7 +730,7 @@ class MainTests(unittest.TestCase):
 
     def test_single_candidate_reg60_threshold(self):
         """Jediny vyhovujici zapas se hodnoti: C-D splni min. 88 a je vybran; Kometa-Sparta ma REG60 5 golu
-        (s prodlouzenim by byl Over) -> pod min. 42.12 -> Extraliga preskocena, SHL bez kurzu -> 1 tip."""
+        (s prodlouzenim by byl Over) -> pod min. 43.73 -> Extraliga preskocena, SHL bez kurzu -> 1 tip."""
         games, odds, seasons = self.reg60_setup()
         odds.update({3: ["2.01"] * 3, 7: ["1.71", "1.71"]})
         code, text, calls, out = self.run_main(self.schedule(odds, games, seasons))
@@ -740,7 +740,7 @@ class MainTests(unittest.TestCase):
                                                ("games", {"league": 10, "season": 2026}), ("games/h2h", {"h2h": "51-52"})])
         self.assertRegex(out, r"Kometa - Sparta \| median 1\.99 \| M1 doma/venku 0\.00 \(5\+5\) .*\| SKIP \| nevybran")
         self.assertIn("-> SOUTEZ PRESKOCENA: nejvyssi OVER SCORE", out)
-        self.assertIn("(Kometa - Sparta) < pozadovane 42.1215 (golovost 38.1215 % + 4.0 b.)", out)
+        self.assertIn("(Kometa - Sparta) < pozadovane 43.7321 (golovost 39.7321 % + 4.0 b.)", out)
         self.assertIn("Vybrano 1/2", out)
         self.assertIn("preskocenych soutezi 1 | vybranych zapasu 1", out)
 
@@ -773,7 +773,7 @@ class MainTests(unittest.TestCase):
         code, text, calls, out = self.run_main(self.schedule({1: ["1.70", "1.70", "1.70"]}, self.games()))
         self.assertEqual((code, text), (0, "[]"), out)
         self.assertIn(("games", {"league": 47, "season": 2025}), self.history(calls))
-        self.assertIn("< pozadovane 39.0318 (golovost 35.0318 % + 4.0 b.)", out)
+        self.assertIn("< pozadovane 39.4497 (golovost 35.4497 % + 4.0 b.)", out)
 
     def test_no_tip_writes_empty_array(self):
         code, text, _, out = self.run_main(self.schedule({}, self.games()))

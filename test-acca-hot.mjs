@@ -59,7 +59,7 @@ ok(1000 / ACCA.minIntervalMs <= 4 && 60000 / ACCA.minIntervalMs <= 240, 'API: ma
     ok(r.every(l => l.played >= 30), 'zebricek: min. 30 zapasu');
     ok(hk.leagues.length === 46 && hk.source === 'hockey-over55-reg60-all-leagues.csv' && /^[0-9a-f]{64}$/.test(hk.source_sha256), 'hokej: 46 lig, zdroj a sha256 zaznamenany');
     ok(hk.leagues.every((l, i) => l.rank === i + 1), 'hokej: poradi rank');
-    const csvPath = 'C:\\App\\_analysis\\global-league-over-statistics\\hockey-over55-reg60-all-leagues.csv';
+    const csvPath = 'C:\\App\\_analysis\\global-league-over-statistics-update-20261231\\hockey-over55-reg60-all-leagues.csv';
     if (existsSync(csvPath)) {
         const rows = readFileSync(csvPath, 'utf-8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).slice(1).map(l => l.split(','));
         const byId = new Map(rows.map(c => [Number(c[11]), { played: Number(c[4]), over: Number(c[5]), rank: Number(c[0]) }]));
