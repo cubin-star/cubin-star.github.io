@@ -1,20 +1,37 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "timeZone": "Europe/Prague",
-  "windowStartUtc": "2026-12-30T06:00:00Z",
-  "windowEndUtc": "2026-12-31T06:00:00Z",
-  "status": "NO_SELECTION",
+  "windowStartUtc": "2026-12-31T06:00:00Z",
+  "windowEndUtc": "2027-01-01T06:00:00Z",
+  "status": "READY",
   "paperOnly": true,
-  "runId": null,
-  "decisionUtc": "2026-12-30T08:00:00Z",
-  "lockedUtc": null,
-  "coverage": null,
-  "calibrationVersion": null,
-  "reasons": [
-    "NoFinalRun"
+  "runId": 52,
+  "decisionUtc": "2026-12-31T08:00:00Z",
+  "lockedUtc": "2026-12-31T08:07:52Z",
+  "coverage": "Complete",
+  "calibrationVersion": "iso-20261105221902",
+  "reasons": [],
+  "picks": [
+    {
+      "fixtureId": 1621443,
+      "leagueId": 496,
+      "home": "Hapoel Tirat HaCarmel",
+      "away": "Hapoel Migdal HaEmek",
+      "kickoffUtc": "2026-12-31T16:00:00Z",
+      "market": "1X2",
+      "selection": "1X2:AWAY",
+      "odds": 2.35,
+      "bookmaker": "Bet365",
+      "oddsQueriedAtUtc": "2026-12-31T07:30:17Z",
+      "modelProbability": 0.5551300282696192,
+      "rawProbability": 0.5551300282696192,
+      "calibrationStatus": "RawValidated",
+      "impliedProbability": 0.425531914893617,
+      "edge": 0.1295981133760022,
+      "expectedValue": 0.30455556643360526
+    }
   ],
-  "picks": [],
-  "generatedAtUtc": "2026-12-30T08:30:02Z",
-  "contentSha256": "b0b7599f85254c0e4ab5f3a3af603bc06b7d700fd369df2fd77cfe52d684133d"
+  "generatedAtUtc": "2026-12-31T08:15:03Z",
+  "contentSha256": "6b2ea93ae3f9db6431169e19f5f23daff476196beca9b49d85d46f432fa2ae1d"
 }
