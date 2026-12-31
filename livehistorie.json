@@ -1,6 +1,27 @@
 [
   {
     "league": "Pro League",
+    "homeTeam": "Al Kholood",
+    "awayTeam": "Al-Hazm",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "0:1",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2026-12-31T15:10:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 0:1 | xG: 0.91 | Shots: 12/6 | winXG: 0.26 | losingXG: 0.65 losingSOT: 3 | @HT | Pre O2.5: 1.67",
+    "apiFixtureId": 1603121,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
+    "league": "Pro League",
     "homeTeam": "Al-Ettifaq",
     "awayTeam": "Al-Fayha",
     "tip": "Over 1.5",
