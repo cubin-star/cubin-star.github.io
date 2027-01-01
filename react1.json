@@ -1,58 +1,58 @@
 [
   {
-    "fixtureId": 1660724,
-    "league": "Premier League",
-    "match": "Gendrim - SNIM",
-    "kickoff": "2026-12-31T20:50:00+01:00",
-    "tip": "Home win",
-    "odds": "2.15"
-  },
-  {
-    "fixtureId": 1668233,
-    "league": "Premier League",
-    "match": "Tivoli Gardens - Tru-Juice",
-    "kickoff": "2026-12-31T21:00:00+01:00",
-    "tip": "Away win",
-    "odds": "1.85"
-  },
-  {
-    "fixtureId": 1621737,
-    "league": "Liga Alef",
-    "match": "FC Jerusalem - Shimshon Tel Aviv",
-    "kickoff": "2026-12-31T15:30:00+01:00",
-    "tip": "Home win",
-    "odds": "1.85"
-  },
-  {
-    "fixtureId": 1649342,
-    "league": "Premier League",
-    "match": "Al Hilal - Al Ahli Benghazi",
-    "kickoff": "2026-12-31T17:00:00+01:00",
-    "tip": "Away win",
-    "odds": "1.77"
-  },
-  {
-    "fixtureId": 1649993,
-    "league": "Cup",
-    "match": "Zamalek SC - Enppi",
-    "kickoff": "2026-12-31T14:00:00+01:00",
-    "tip": "Home win",
-    "odds": "1.80"
-  },
-  {
-    "fixtureId": 1628097,
-    "league": "Iraqi League",
-    "match": "Naft Maysan - Karbala",
-    "kickoff": "2026-12-31T17:00:00+01:00",
-    "tip": "Home win",
-    "odds": "1.76"
-  },
-  {
-    "fixtureId": 1564989,
+    "fixtureId": 1563381,
     "league": "Championship",
-    "match": "Strabane Athletic - Warrenpoint Town",
-    "kickoff": "2026-12-31T16:00:00+01:00",
+    "match": "West Brom - Stoke City",
+    "kickoff": "2027-01-01T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.10"
+  },
+  {
+    "fixtureId": 1563954,
+    "league": "League Two",
+    "match": "Port Vale - Fleetwood Town",
+    "kickoff": "2027-01-01T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.10"
+  },
+  {
+    "fixtureId": 1603124,
+    "league": "Pro League",
+    "match": "NEOM - Al-Ahli Jeddah",
+    "kickoff": "2027-01-01T15:00:00+01:00",
     "tip": "Away win",
-    "odds": "1.85"
+    "odds": "2.10"
+  },
+  {
+    "fixtureId": 1645740,
+    "league": "Premier League",
+    "match": "Al Nawaeir - Qamishli",
+    "kickoff": "2027-01-01T13:00:00+01:00",
+    "tip": "Home win",
+    "odds": "2.05"
+  },
+  {
+    "fixtureId": 1564985,
+    "league": "Championship",
+    "match": "Loughgall - Queen's University",
+    "kickoff": "2027-01-01T20:45:00+01:00",
+    "tip": "Home win",
+    "odds": "1.95"
+  },
+  {
+    "fixtureId": 1660322,
+    "league": "Emir Cup",
+    "match": "Muaither SC - Al Mesaimeer",
+    "kickoff": "2027-01-01T14:15:00+01:00",
+    "tip": "Home win",
+    "odds": "1.94"
+  },
+  {
+    "fixtureId": 1621734,
+    "league": "Liga Alef",
+    "match": "Hapoel Hadera - Holon Yermiyahu",
+    "kickoff": "2027-01-01T11:20:00+01:00",
+    "tip": "Home win",
+    "odds": "1.90"
   }
 ]
