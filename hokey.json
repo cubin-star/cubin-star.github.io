@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "league": "NHL",
+    "match": "Tampa Bay Lightning vs Buffalo Sabres",
+    "tip": "Over 5.5",
+    "odds": "1.71"
+  },
+  {
+    "league": "National League",
+    "match": "Zurich vs Zug",
+    "tip": "Over 5.5",
+    "odds": "1.84"
+  }
+]
