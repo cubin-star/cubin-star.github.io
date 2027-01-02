@@ -1,5 +1,26 @@
 [
   {
+    "league": "Pro League",
+    "homeTeam": "Al-Faisaly FC",
+    "awayTeam": "Al Riyadh",
+    "tip": "Over 1.5",
+    "odds": "",
+    "halftimeScore": "1:0",
+    "liveOdds": "",
+    "finalScore": "",
+    "result": "",
+    "sport": "football",
+    "kickoff": "2027-01-02T13:30:00.000Z",
+    "resolvedAt": "",
+    "source": "whisper-football",
+    "scoutStats": "Whisper xG-rate surge | HT 1:0 | xG: 0.81 | Shots: 12/4 | winXG: 0.25 | losingXG: 0.56 losingSOT: 2 | @HT | Pre O2.5: 1.7",
+    "apiFixtureId": 1603119,
+    "tipSource": "B",
+    "tipEvalA": false,
+    "tipEvalB": true,
+    "tipEvalC": false
+  },
+  {
     "league": "League One",
     "homeTeam": "Bromley",
     "awayTeam": "Stevenage",
