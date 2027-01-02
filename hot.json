@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "fixtureId": 1588549,
+    "league": "FOOTBALL | England – National League - South",
+    "match": "Dagenham & Redbridge - Chelmsford City",
+    "kickoff": "2027-01-02T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.85",
+    "group": 1
+  },
+  {
+    "fixtureId": 1570090,
+    "league": "FOOTBALL | Spain – Segunda División",
+    "match": "Valladolid - Burgos",
+    "kickoff": "2027-01-02T18:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.00",
+    "group": 1
+  },
+  {
+    "fixtureId": 1621441,
+    "league": "FOOTBALL | Israel – Liga Alef",
+    "match": "Hapoel Beit Shean - Hapoel Umm al-Fahm",
+    "kickoff": "2027-01-02T19:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.85",
+    "group": 2
+  },
+  {
+    "fixtureId": 1552559,
+    "league": "FOOTBALL | France – Ligue 2",
+    "match": "Clermont Foot - PAU",
+    "kickoff": "2027-01-02T19:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.91",
+    "group": 2
+  },
+  {
+    "fixtureId": 1564503,
+    "league": "FOOTBALL | England – League One",
+    "match": "Cambridge United - Mansfield Town",
+    "kickoff": "2027-01-02T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.87",
+    "group": 3
+  },
+  {
+    "fixtureId": 1608805,
+    "league": "FOOTBALL | Italy – Serie C - Girone B",
+    "match": "Pianese - Campobasso FC",
+    "kickoff": "2027-01-02T14:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "1.91",
+    "group": 3
+  }
+]

@@ -1,30 +1,72 @@
 [
   {
-    "league": "Championship",
-    "match": "Birmingham - Portsmouth",
-    "kickoff": "2027-01-01T16:00:00+01:00",
+    "league": "Serie A",
+    "match": "Cagliari - Genoa",
+    "kickoff": "2027-01-02T12:30:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.02"
+    "odds": "2.47"
   },
   {
-    "league": "Championship",
-    "match": "West Brom - Stoke City",
-    "kickoff": "2027-01-01T16:00:00+01:00",
+    "league": "Serie A",
+    "match": "Torino - Venezia",
+    "kickoff": "2027-01-02T15:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.08"
+  },
+  {
+    "league": "Premier League",
+    "match": "Nottingham Forest - Fulham",
+    "kickoff": "2027-01-02T16:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.05"
+  },
+  {
+    "league": "Segunda División",
+    "match": "Girona - Sabadell",
+    "kickoff": "2027-01-02T16:15:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.19"
+  },
+  {
+    "league": "Segunda División",
+    "match": "Granada CF - Almeria",
+    "kickoff": "2027-01-02T21:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.08"
+  },
+  {
+    "league": "Segunda División",
+    "match": "Valladolid - Burgos",
+    "kickoff": "2027-01-02T18:30:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.05"
+  },
+  {
+    "league": "La Liga",
+    "match": "Levante - Valencia",
+    "kickoff": "2027-01-02T16:15:00+01:00",
     "tip": "Over 2.5",
     "odds": "2.10"
   },
   {
-    "league": "Championship",
-    "match": "Wrexham - Bolton",
-    "kickoff": "2027-01-01T16:00:00+01:00",
+    "league": "Ligue 1",
+    "match": "Lorient - Auxerre",
+    "kickoff": "2027-01-02T21:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.00"
+    "odds": "2.06"
   },
   {
-    "league": "Premier League",
-    "match": "Leeds - Everton",
-    "kickoff": "2027-01-01T21:00:00+01:00",
+    "league": "Ligue 2",
+    "match": "Clermont Foot - PAU",
+    "kickoff": "2027-01-02T19:00:00+01:00",
     "tip": "Over 2.5",
-    "odds": "2.20"
+    "odds": "1.95"
+  },
+  {
+    "league": "Ligue 2",
+    "match": "Grenoble - Sochaux",
+    "kickoff": "2027-01-02T19:00:00+01:00",
+    "tip": "Over 2.5",
+    "odds": "2.32"
   }
 ]
