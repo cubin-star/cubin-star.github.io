@@ -1,4 +1,21 @@
 {
-  "updated_at": "01.01.2027 08:00",
-  "tips": []
+  "updated_at": "02.01.2027 08:00",
+  "tips": [
+    {
+      "league": "WTA - Brisbane, Australia",
+      "match": "Rakhimova, Kamilla vs Kasatkina, Daria",
+      "tip": "Over22.5",
+      "odds": "1.88",
+      "date": "02.01.2027",
+      "time": "02:00"
+    },
+    {
+      "league": "WTA - Brisbane, Australia",
+      "match": "Paolini, Jasmine vs Kalinina, Anhelina",
+      "tip": "Over20.5",
+      "odds": "1.78",
+      "date": "02.01.2027",
+      "time": "02:00"
+    }
+  ]
 }
